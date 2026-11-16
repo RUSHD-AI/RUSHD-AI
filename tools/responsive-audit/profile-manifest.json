@@ -1,0 +1,16 @@
+{
+    "project":  "RUSHD AI",
+    "version":  3,
+    "profileCount":  200,
+    "marketObservedCount":  8,
+    "compatibilityCount":  192,
+    "viewportUnit":  "CSS pixels",
+    "marketDataPeriod":  "October 2026",
+    "sources":  [
+                    "https://gs.statcounter.com/screen-resolution-stats/desktop/saudi-arabia",
+                    "https://gs.statcounter.com/screen-resolution-stats/desktop/worldwide"
+                ],
+    "purpose":  "Laptop and desktop responsive testing with 200 unique viewport profiles.",
+    "generatedAt":  "2026-11-14T14:12:56.6415152+03:00",
+    "extendedCompatibilityCount":  100
+}

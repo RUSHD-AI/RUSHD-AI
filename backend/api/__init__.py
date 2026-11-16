@@ -1,0 +1,1 @@
+"""RUSHD AI FastAPI application."""

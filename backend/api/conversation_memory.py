@@ -1,0 +1,182 @@
+"""Temporary, bounded conversational memory for RUSHD AI."""
+
+from threading import RLock
+from time import monotonic
+from typing import Any, Callable, Optional
+from uuid import UUID, uuid4
+
+
+class ConversationStore:
+    """Thread-safe in-memory conversation store with bounded retention."""
+
+    def __init__(
+        self,
+        ttl_seconds: int = 1800,
+        max_sessions: int = 500,
+        max_messages: int = 20,
+        clock: Callable[[], float] = monotonic,
+    ):
+        if ttl_seconds <= 0:
+            raise ValueError("ttl_seconds must be positive.")
+
+        if max_sessions <= 0:
+            raise ValueError("max_sessions must be positive.")
+
+        if max_messages < 2:
+            raise ValueError("max_messages must be at least 2.")
+
+        self.ttl_seconds = ttl_seconds
+        self.max_sessions = max_sessions
+        self.max_messages = max_messages
+        self._clock = clock
+        self._lock = RLock()
+        self._sessions: dict[str, dict[str, Any]] = {}
+
+    def _purge_expired(self, now: float) -> None:
+        expired = [
+            conversation_id
+            for conversation_id, session in self._sessions.items()
+            if now - session["last_seen"] >= self.ttl_seconds
+        ]
+
+        for conversation_id in expired:
+            del self._sessions[conversation_id]
+
+    def _create_session(self, now: float) -> str:
+        if len(self._sessions) >= self.max_sessions:
+            oldest_id = min(
+                self._sessions,
+                key=lambda key: self._sessions[key]["last_seen"],
+            )
+            del self._sessions[oldest_id]
+
+        conversation_id = str(uuid4())
+
+        self._sessions[conversation_id] = {
+            "created_at": now,
+            "last_seen": now,
+            "messages": [],
+            "active_context": None,
+        }
+
+        return conversation_id
+
+    def open(
+        self,
+        conversation_id: Optional[UUID | str] = None,
+    ) -> tuple[str, Optional[dict[str, Any]], bool]:
+        """
+        Open an existing session or create a new one.
+
+        Returns:
+            conversation_id,
+            a copy of the active analytical context,
+            whether an unknown or expired ID was replaced.
+        """
+        now = self._clock()
+
+        requested_id = (
+            str(conversation_id) if conversation_id is not None else None
+        )
+
+        with self._lock:
+            self._purge_expired(now)
+
+            session = (
+                self._sessions.get(requested_id)
+                if requested_id is not None
+                else None
+            )
+
+            reset = requested_id is not None and session is None
+
+            if session is None:
+                actual_id = self._create_session(now)
+                session = self._sessions[actual_id]
+            else:
+                actual_id = requested_id
+
+            session["last_seen"] = now
+
+            context = session["active_context"]
+
+            return (
+                actual_id,
+                dict(context) if context is not None else None,
+                reset,
+            )
+
+    def record(
+        self,
+        conversation_id: UUID | str,
+        question: str,
+        answer: str,
+        intent: str,
+        active_context: Optional[dict[str, Any]] = None,
+        clear_context: bool = False,
+    ) -> int:
+        """Record one successful user/assistant exchange."""
+        key = str(conversation_id)
+        now = self._clock()
+
+        with self._lock:
+            session = self._sessions.get(key)
+
+            if session is None:
+                raise KeyError("Conversation session is missing or expired.")
+
+            session["messages"].extend([
+                {
+                    "role": "user",
+                    "content": question,
+                },
+                {
+                    "role": "assistant",
+                    "content": answer,
+                    "intent": intent,
+                },
+            ])
+
+            if len(session["messages"]) > self.max_messages:
+                session["messages"] = session["messages"][
+                    -self.max_messages:
+                ]
+
+            if active_context is not None:
+                session["active_context"] = dict(active_context)
+            elif clear_context:
+                session["active_context"] = None
+
+            session["last_seen"] = now
+
+            return len(session["messages"]) // 2
+
+    def get_messages(
+        self,
+        conversation_id: UUID | str,
+    ) -> list[dict[str, Any]]:
+        """Return a defensive copy of the retained conversation history."""
+        key = str(conversation_id)
+        now = self._clock()
+
+        with self._lock:
+            self._purge_expired(now)
+
+            session = self._sessions.get(key)
+
+            if session is None:
+                return []
+
+            return [
+                dict(message)
+                for message in session["messages"]
+            ]
+
+    def session_count(self) -> int:
+        """Return the number of currently active sessions."""
+        with self._lock:
+            self._purge_expired(self._clock())
+            return len(self._sessions)
+
+
+conversation_store = ConversationStore()
