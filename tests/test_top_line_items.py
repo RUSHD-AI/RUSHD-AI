@@ -112,9 +112,7 @@ def test_top_line_items_helper_builds_normalized_read_only_pipeline():
     assert pipeline[6] == {"$limit": 7}
 
     variant_pipeline = collection.pipelines[1]
-    assert variant_pipeline[0]["$match"] == {
-        "Item Name": {"$type": "string"}
-    }
+    assert variant_pipeline[0]["$match"] == match
     assert variant_pipeline[2]["$match"] == {
         "_normalized_item_name": {"$in": ["medical supplies"]}
     }

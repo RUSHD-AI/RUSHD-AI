@@ -493,11 +493,7 @@ def _top_line_items(
     ]
 
     variant_pipeline = [
-        {
-            "$match": {
-                ITEM_NAME_FIELD: {"$type": "string"},
-            }
-        },
+        {"$match": match_filters},
         {
             "$set": {
                 "_normalized_item_name": {
