@@ -427,6 +427,219 @@ def test_ask_category_details_returns_metrics_and_remembers_category(
     }
 
 
+
+
+def test_ask_restores_category_context_for_follow_up(api_client, monkeypatch):
+    client, _ = api_client
+
+    plans = iter([
+        ({"intent": "category_details", "category": "Office supplies"}, "test"),
+        ({"intent": "unknown"}, "test"),
+    ])
+
+    monkeypatch.setattr(
+        main,
+        "plan_question",
+        lambda question: next(plans),
+    )
+
+    calls = []
+
+    def fake_top_categories(
+        collection,
+        limit,
+        selected_category=None,
+        filters=None,
+    ):
+        calls.append(selected_category)
+        return [{
+            "category": selected_category,
+            "line_items": 120,
+            "order_count": 40,
+            "total_spending": 5000.0,
+        }]
+
+    monkeypatch.setattr(main, "_top_categories", fake_top_categories)
+
+    first = client.post(
+        "/api/ask",
+        json={"question": "Show details for Office supplies"},
+    )
+    assert first.status_code == 200
+
+    conversation_id = first.json()["conversation_id"]
+
+    second = client.post(
+        "/api/ask",
+        json={
+            "question": "How many orders were there in this category?",
+            "conversation_id": conversation_id,
+        },
+    )
+
+    assert second.status_code == 200
+    payload = second.json()
+
+    assert payload["intent"] == "category_details"
+    assert payload["conversation_id"] == conversation_id
+    assert payload["data"]["selected_category"]["category"] == "Office supplies"
+    assert payload["data"]["selected_category"]["order_count"] == 40
+    assert calls == ["Office supplies", "Office supplies"]
+
+
+def test_dashboard_category_selection_overrides_remembered_quarter(
+    api_client,
+    monkeypatch,
+):
+    client, _ = api_client
+
+    plans = iter([
+        ({"intent": "highest_spending_quarter"}, "test"),
+        ({"intent": "unknown"}, "test"),
+    ])
+
+    monkeypatch.setattr(
+        main,
+        "plan_question",
+        lambda question: next(plans),
+    )
+
+    quarter_calls = []
+
+    def fake_quarterly_spending(collection, filters=None):
+        quarter_calls.append(True)
+        return [{
+            "year": 2014,
+            "quarter": 2,
+            "total_spending": 200.0,
+            "order_count": 5,
+            "line_items": 9,
+        }]
+
+    monkeypatch.setattr(
+        main,
+        "_quarterly_spending",
+        fake_quarterly_spending,
+    )
+
+    category_calls = []
+
+    def fake_top_categories(
+        collection,
+        limit,
+        selected_category=None,
+        filters=None,
+    ):
+        category_calls.append(selected_category)
+        return [{
+            "category": selected_category,
+            "line_items": 75,
+            "order_count": 25,
+            "total_spending": 3000.0,
+        }]
+
+    monkeypatch.setattr(main, "_top_categories", fake_top_categories)
+
+    first = client.post(
+        "/api/ask",
+        json={"question": "What is the highest-spending quarter?"},
+    )
+    assert first.status_code == 200
+
+    conversation_id = first.json()["conversation_id"]
+
+    second = client.post(
+        "/api/ask",
+        json={
+            "question": "How many orders are there in this category?",
+            "conversation_id": conversation_id,
+            "context": {
+                "type": "category",
+                "category": "Office supplies",
+            },
+        },
+    )
+
+    assert second.status_code == 200
+    payload = second.json()
+
+    assert payload["intent"] == "category_details"
+    assert payload["data"]["selected_category"]["category"] == "Office supplies"
+    assert payload["data"]["selected_category"]["order_count"] == 25
+    assert len(quarter_calls) == 1
+    assert category_calls == ["Office supplies"]
+
+
+def test_top_line_items_does_not_reuse_or_retain_previous_quarter_context(
+    api_client,
+    monkeypatch,
+):
+    client, _ = api_client
+
+    plans = iter([
+        ({"intent": "highest_spending_quarter"}, "test"),
+        ({"intent": "top_line_items"}, "test"),
+    ])
+
+    monkeypatch.setattr(
+        main,
+        "plan_question",
+        lambda question: next(plans),
+    )
+
+    monkeypatch.setattr(
+        main,
+        "_quarterly_spending",
+        lambda collection, filters=None: [{
+            "year": 2014,
+            "quarter": 2,
+            "total_spending": 200.0,
+            "order_count": 5,
+            "line_items": 9,
+        }],
+    )
+
+    item_calls = []
+
+    def fake_top_line_items(collection, limit, filters=None):
+        item_calls.append({"limit": limit, "filters": filters})
+        return [{
+            "item_name": "Medical Supplies",
+            "line_item_count": 15,
+            "order_count": 8,
+        }]
+
+    monkeypatch.setattr(main, "_top_line_items", fake_top_line_items)
+
+    first = client.post(
+        "/api/ask",
+        json={"question": "What is the highest-spending quarter?"},
+    )
+    assert first.status_code == 200
+
+    conversation_id = first.json()["conversation_id"]
+
+    second = client.post(
+        "/api/ask",
+        json={
+            "question": "What are the most frequent procurement items?",
+            "conversation_id": conversation_id,
+        },
+    )
+
+    assert second.status_code == 200
+    payload = second.json()
+
+    assert payload["intent"] == "top_line_items"
+    assert payload["data"]["top_line_items"][0]["item_name"] == "Medical Supplies"
+    assert item_calls == [{"limit": 10, "filters": {}}]
+
+    _, stored_context, reset = main.conversation_store.open(conversation_id)
+
+    assert reset is False
+    assert stored_context is None
+
+
 def test_ask_rejects_unclassified_question(api_client, monkeypatch):
     client, _ = api_client
     monkeypatch.setattr(
