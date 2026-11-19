@@ -21,7 +21,33 @@ from backend.api.conversation_memory import conversation_store
 DATE_FIELD = "Creation_Date_BSON"
 AMOUNT_FIELD = "Total_Price_Cleaned_BSON"
 ORDER_FIELD = "Purchase Order Number"
+SUPPLIER_CODE_FIELD = "Supplier Code"
+DEPARTMENT_FIELD = "Department Name"
+ORDER_IDENTITY_FIELDS = (
+    ORDER_FIELD,
+    SUPPLIER_CODE_FIELD,
+    DEPARTMENT_FIELD,
+)
 ITEM_NAME_FIELD = "Item Name"
+
+LINE_ITEM_TEXT_FIELDS = (
+    "Item Name",
+    "Item Description",
+    "Classification Codes",
+    "Normalized UNSPSC",
+    "Commodity Title",
+    "Class Title",
+    "Family Title",
+    "Segment Title",
+)
+LINE_ITEM_DECIMAL_FIELDS = (
+    "Quantity_BSON",
+    "Unit_Price_BSON",
+    "Total_Price_BSON",
+    "Unit_Price_Cleaned_BSON",
+    "Total_Price_Cleaned_BSON",
+)
+LINE_ITEM_NUMERIC_CODE_FIELDS = ("Class", "Family", "Segment")
 
 CATEGORY_FIELDS = (
     "Commodity Title",
@@ -41,7 +67,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173"],
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost:4173", "http://127.0.0.1:4173", "http://localhost:4174", "http://127.0.0.1:4174", "http://127.0.0.1:4175"],
     allow_credentials=False,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
@@ -152,6 +178,124 @@ def _references_selected_context(question: str) -> bool:
     )
 
 
+
+def _date_follow_up_year(question: str) -> Optional[int]:
+    """Extract a year from a narrowly defined date follow-up."""
+    text = str(question or "").lower()
+
+    text = text.translate(str.maketrans({
+        "\u0623": "\u0627",
+        "\u0625": "\u0627",
+        "\u0622": "\u0627",
+        "\u0649": "\u064a",
+        "\u0629": "\u0647",
+    }))
+
+    text = re.sub(r"[\u064b-\u065f\u0670]", "", text)
+    text = re.sub(r"[?!.,;:\u061f\u060c]+", " ", text)
+    text = " ".join(text.split())
+
+    patterns = (
+        r"^(?:and\s+)?(?:what|how)\s+about\s+"
+        r"(?:(?:the\s+)?year\s+)?(20\d{2})$",
+
+        r"^and\s+(?:(?:the\s+)?year\s+)?(20\d{2})$",
+
+        r"^(?:and\s+)?(?:in|for)\s+"
+        r"(?:(?:the\s+)?year\s+)?(20\d{2})$",
+
+        r"^\u0648?(?:\u0645\u0627\u0630\u0627|\u0645\u0627)\s+"
+        r"\u0639\u0646\s+"
+        r"(?:(?:\u0639\u0627\u0645|\u0633\u0646\u0647)\s+)?"
+        r"(20\d{2})$",
+
+        r"^\u0648?(?:\u0641\u064a|\u0639\u0646)\s+"
+        r"(?:(?:\u0639\u0627\u0645|\u0633\u0646\u0647)\s+)?"
+        r"(20\d{2})$",
+
+        r"^\u0648(?:(?:\u0639\u0627\u0645|\u0633\u0646\u0647)\s+)?"
+        r"(20\d{2})$",
+    )
+
+    for pattern in patterns:
+        match = re.fullmatch(pattern, text)
+        if match:
+            return int(match.group(1))
+
+    return None
+
+
+def _resolve_date_follow_up_plan(
+    question: str,
+    messages: list[dict],
+) -> Optional[dict]:
+    """
+    Resolve a year-only follow-up through a contiguous chain of
+    successful orders-by-date exchanges.
+
+    Walk backwards over earlier year-only follow-ups until the original
+    independently classifiable date question is found.
+    """
+    if len(messages) < 2 or len(messages) % 2 != 0:
+        return None
+
+    year = _date_follow_up_year(question)
+    if year is None:
+        return None
+
+    index = len(messages) - 2
+
+    while index >= 0:
+        previous_user = messages[index]
+        previous_assistant = messages[index + 1]
+
+        if (
+            previous_user.get("role") != "user"
+            or previous_assistant.get("role") != "assistant"
+            or previous_assistant.get("intent") != "orders_by_date"
+        ):
+            return None
+
+        previous_question = previous_user.get("content")
+        if not isinstance(previous_question, str) or not previous_question.strip():
+            return None
+
+        # A prior year-only follow-up is not an independent baseline.
+        # Continue backwards through the same uninterrupted date-query chain.
+        if _date_follow_up_year(previous_question) is not None:
+            index -= 2
+            continue
+
+        previous_plan, _ = plan_question(previous_question)
+
+        if previous_plan.get("intent") != "orders_by_date":
+            return None
+
+        previous_start = previous_plan.get("start_date")
+        previous_end = previous_plan.get("end_date")
+
+        if previous_start and previous_end:
+            return {
+                "intent": "orders_by_date",
+                "start_date": f"{year:04d}-01-01",
+                "end_date": f"{year:04d}-12-31",
+            }
+
+        if previous_end:
+            return {
+                "intent": "orders_by_date",
+                "end_date": f"{year:04d}-12-31",
+            }
+
+        if previous_start:
+            return {
+                "intent": "orders_by_date",
+                "start_date": f"{year:04d}-01-01",
+            }
+
+        return None
+
+    return None
 
 def get_collection() -> Generator[Collection, None, None]:
     """Create and close one read-only application connection per request."""
@@ -273,10 +417,77 @@ def _date_filter(start_date: Optional[date], end_date: Optional[date]) -> dict:
     return {DATE_FIELD: bounds} if bounds else {}
 
 
+def _order_identity_key() -> dict:
+    """Return the candidate composite procurement identity.
+
+    Supplier Code is numeric. BSON NaN values are retained as a shared
+    missing-value component rather than excluded from the identity.
+    """
+    return {
+        "purchase_order_number": f"${ORDER_FIELD}",
+        "supplier_code": f"${SUPPLIER_CODE_FIELD}",
+        "department_name": f"${DEPARTMENT_FIELD}",
+    }
+
+
+def _line_item_detail_expression() -> dict:
+    """Return a MongoDB expression identifying records with actual item detail."""
+    conditions = []
+
+    for field in LINE_ITEM_TEXT_FIELDS:
+        field_ref = f"${field}"
+        conditions.append({
+            "$cond": [
+                {"$eq": [{"$type": field_ref}, "string"]},
+                {"$ne": [{"$trim": {"input": field_ref}}, ""]},
+                False,
+            ]
+        })
+
+    for field in LINE_ITEM_DECIMAL_FIELDS:
+        field_ref = f"${field}"
+        conditions.append({
+            "$cond": [
+                {"$eq": [{"$type": field_ref}, "decimal"]},
+                {"$ne": [{"$toString": field_ref}, "NaN"]},
+                False,
+            ]
+        })
+
+    for field in LINE_ITEM_NUMERIC_CODE_FIELDS:
+        field_ref = f"${field}"
+        conditions.append({
+            "$cond": [
+                {"$isNumber": field_ref},
+                {"$ne": [{"$toString": field_ref}, "NaN"]},
+                False,
+            ]
+        })
+
+    return {"$or": conditions}
+
+
+def _line_item_count(
+    collection: Collection,
+    filters: Optional[dict] = None,
+) -> int:
+    """Count records containing at least one meaningful line-item detail."""
+    query = dict(filters or {})
+    query["$expr"] = _line_item_detail_expression()
+    return collection.count_documents(query)
+
+
 def _order_count(collection: Collection, filters: dict) -> int:
     pipeline = [
-        {"$match": {ORDER_FIELD: {"$type": "string"}, **filters}},
-        {"$group": {"_id": f"${ORDER_FIELD}"}},
+        {
+            "$match": {
+                **(filters or {}),
+                ORDER_FIELD: {"$type": "string"},
+                SUPPLIER_CODE_FIELD: {"$type": "number"},
+                DEPARTMENT_FIELD: {"$type": "string"},
+            }
+        },
+        {"$group": {"_id": _order_identity_key()}},
         {"$count": "total_orders"},
     ]
     result = list(collection.aggregate(pipeline, allowDiskUse=True))
@@ -316,7 +527,10 @@ def _quarterly_spending(
                 DATE_FIELD: {
                     "$type": "date",
                     **(filters or {}).get(DATE_FIELD, {}),
-                }
+                },
+                ORDER_FIELD: {"$type": "string"},
+                SUPPLIER_CODE_FIELD: {"$type": "number"},
+                DEPARTMENT_FIELD: {"$type": "string"},
             }
         },
         {
@@ -328,10 +542,14 @@ def _quarterly_spending(
                             "$divide": [{"$month": f"${DATE_FIELD}"}, 3]
                         }
                     },
-                    "order": f"${ORDER_FIELD}",
+                    "order": _order_identity_key(),
                 },
                 "order_spending": {"$sum": f"${AMOUNT_FIELD}"},
-                "line_items": {"$sum": 1},
+                "line_items": {
+                    "$sum": {
+                        "$cond": [_line_item_detail_expression(), 1, 0]
+                    }
+                },
             }
         },
         {
@@ -372,7 +590,18 @@ def _top_categories(
     limit: int,
     selected_category: Optional[str] = None,
     filters: Optional[dict] = None,
+    sort_by: str = "line_items",
 ) -> list[dict]:
+    sort_field = (
+        sort_by
+        if sort_by in ("line_items", "total_spending")
+        else "line_items"
+    )
+    secondary_sort_field = (
+        "line_items" if sort_field == "total_spending"
+        else "total_spending"
+    )
+
     switch_cases = []
     for field in CATEGORY_FIELDS:
         switch_cases.append({
@@ -386,7 +615,14 @@ def _top_categories(
         })
 
     pipeline = [
-        *([{"$match": filters}] if filters else []),
+        {
+            "$match": {
+                **(filters or {}),
+                ORDER_FIELD: {"$type": "string"},
+                SUPPLIER_CODE_FIELD: {"$type": "number"},
+                DEPARTMENT_FIELD: {"$type": "string"},
+            }
+        },
         {"$set": {"_category": {"$switch": {
             "branches": switch_cases,
             "default": None,
@@ -397,7 +633,7 @@ def _top_categories(
                 "_id": "$_category",
                 "line_items": {"$sum": 1},
                 "total_spending": {"$sum": f"${AMOUNT_FIELD}"},
-                "orders": {"$addToSet": f"${ORDER_FIELD}"},
+                "orders": {"$addToSet": _order_identity_key()},
             }
         },
         {
@@ -409,7 +645,13 @@ def _top_categories(
                 "order_count": {"$size": "$orders"},
             }
         },
-        {"$sort": {"line_items": -1}},
+        {
+            "$sort": {
+                sort_field: -1,
+                secondary_sort_field: -1,
+                "category": 1,
+            }
+        },
         {"$limit": limit},
     ]
     return list(collection.aggregate(pipeline, allowDiskUse=True))
@@ -443,6 +685,8 @@ def _top_line_items(
         **(filters or {}),
         ITEM_NAME_FIELD: {"$type": "string"},
         ORDER_FIELD: {"$type": "string"},
+        SUPPLIER_CODE_FIELD: {"$type": "number"},
+        DEPARTMENT_FIELD: {"$type": "string"},
     }
 
     pipeline = [
@@ -461,7 +705,7 @@ def _top_line_items(
             "$group": {
                 "_id": "$_normalized_item_name",
                 "line_item_count": {"$sum": 1},
-                "orders": {"$addToSet": f"${ORDER_FIELD}"},
+                "orders": {"$addToSet": _order_identity_key()},
             }
         },
         {
@@ -555,6 +799,659 @@ def _top_line_items(
     return result
 
 
+
+def _insight_decimal(value):
+    """Convert MongoDB numeric values to exact Python Decimal values."""
+    if isinstance(value, Decimal128):
+        return value.to_decimal()
+
+    if isinstance(value, Decimal):
+        return value
+
+    if value is None:
+        return Decimal("0")
+
+    return Decimal(str(value))
+
+
+def _financial_quality_summary(collection: Collection) -> dict:
+    """Separate positive, negative, zero, and missing financial records."""
+
+    amount = f"${AMOUNT_FIELD}"
+    zero = Decimal128("0")
+
+    is_decimal = {
+        "$eq": [{"$type": amount}, "decimal"]
+    }
+
+    positive = {
+        "$and": [
+            is_decimal,
+            {"$gt": [amount, zero]},
+        ]
+    }
+
+    negative = {
+        "$and": [
+            is_decimal,
+            {"$lt": [amount, zero]},
+        ]
+    }
+
+    zero_amount = {
+        "$and": [
+            is_decimal,
+            {"$eq": [amount, zero]},
+        ]
+    }
+
+    pipeline = [
+        {
+            "$group": {
+                "_id": None,
+                "total_records": {"$sum": 1},
+                "priced_records": {
+                    "$sum": {"$cond": [is_decimal, 1, 0]}
+                },
+                "missing_amount_records": {
+                    "$sum": {"$cond": [is_decimal, 0, 1]}
+                },
+                "positive_records": {
+                    "$sum": {"$cond": [positive, 1, 0]}
+                },
+                "negative_records": {
+                    "$sum": {"$cond": [negative, 1, 0]}
+                },
+                "zero_records": {
+                    "$sum": {"$cond": [zero_amount, 1, 0]}
+                },
+                "positive_spending": {
+                    "$sum": {"$cond": [positive, amount, zero]}
+                },
+                "negative_amounts_total": {
+                    "$sum": {"$cond": [negative, amount, zero]}
+                },
+                "net_recorded_amount": {
+                    "$sum": {"$cond": [is_decimal, amount, zero]}
+                },
+                "earliest_creation_date": {
+                    "$min": f"${DATE_FIELD}"
+                },
+                "latest_creation_date": {
+                    "$max": f"${DATE_FIELD}"
+                },
+            }
+        }
+    ]
+
+    rows = list(collection.aggregate(pipeline, allowDiskUse=True))
+
+    defaults = {
+        "total_records": 0,
+        "priced_records": 0,
+        "missing_amount_records": 0,
+        "positive_records": 0,
+        "negative_records": 0,
+        "zero_records": 0,
+        "positive_spending": Decimal("0"),
+        "negative_amounts_total": Decimal("0"),
+        "net_recorded_amount": Decimal("0"),
+        "earliest_creation_date": None,
+        "latest_creation_date": None,
+    }
+
+    if not rows:
+        return defaults
+
+    result = rows[0]
+    result.pop("_id", None)
+
+    for field in (
+        "positive_spending",
+        "negative_amounts_total",
+        "net_recorded_amount",
+    ):
+        result[field] = _insight_decimal(result.get(field))
+
+    for field in (
+        "total_records",
+        "priced_records",
+        "missing_amount_records",
+        "positive_records",
+        "negative_records",
+        "zero_records",
+    ):
+        result[field] = int(result.get(field, 0))
+
+    return result
+
+
+def _supplier_insights(
+    collection: Collection,
+    limit: int = 10,
+) -> dict:
+    """Rank suppliers by positive recorded amounts using validated codes.
+
+    Supplier Code is the grouping identity. Supplier Name is a display label.
+    Non-integer, non-finite, or missing codes are excluded.
+    """
+
+    amount = f"${AMOUNT_FIELD}"
+    zero = Decimal128("0")
+
+    is_decimal = {
+        "$eq": [{"$type": amount}, "decimal"]
+    }
+
+    supplier_name = {
+        "$trim": {"input": "$Supplier Name"}
+    }
+
+    amount_value = {
+        "$cond": [is_decimal, amount, zero]
+    }
+
+    pipeline = [
+        {
+            "$match": {
+                SUPPLIER_CODE_FIELD: {"$type": "number"},
+                "Supplier Name": {"$type": "string"},
+                ORDER_FIELD: {"$type": "string"},
+                DEPARTMENT_FIELD: {"$type": "string"},
+            }
+        },
+        {
+            "$set": {
+                "_supplier_code_key": {
+                    "$convert": {
+                        "input": f"${SUPPLIER_CODE_FIELD}",
+                        "to": "long",
+                        "onError": None,
+                        "onNull": None,
+                    }
+                },
+                "_supplier_name": supplier_name,
+                "_amount_value": amount_value,
+            }
+        },
+        {
+            "$match": {
+                "_supplier_code_key": {"$ne": None},
+                "_supplier_name": {"$ne": ""},
+                "$expr": {
+                    "$eq": [
+                        f"${SUPPLIER_CODE_FIELD}",
+                        {"$toDouble": "$_supplier_code_key"},
+                    ]
+                },
+            }
+        },
+        {
+            "$group": {
+                "_id": {
+                    "supplier_code": "$_supplier_code_key",
+                    "purchase_order_number": f"${ORDER_FIELD}",
+                    "department_name": f"${DEPARTMENT_FIELD}",
+                },
+                "supplier_name": {"$min": "$_supplier_name"},
+                "record_count": {"$sum": 1},
+                "line_items": {
+                    "$sum": {
+                        "$cond": [
+                            _line_item_detail_expression(),
+                            1,
+                            0,
+                        ]
+                    }
+                },
+                "positive_spending": {
+                    "$sum": {
+                        "$cond": [
+                            {"$gt": ["$_amount_value", zero]},
+                            "$_amount_value",
+                            zero,
+                        ]
+                    }
+                },
+                "negative_amounts_total": {
+                    "$sum": {
+                        "$cond": [
+                            {"$lt": ["$_amount_value", zero]},
+                            "$_amount_value",
+                            zero,
+                        ]
+                    }
+                },
+                "net_recorded_amount": {
+                    "$sum": "$_amount_value"
+                },
+            }
+        },
+        {
+            "$group": {
+                "_id": "$_id.supplier_code",
+                "supplier_name": {"$first": "$supplier_name"},
+                "record_count": {"$sum": "$record_count"},
+                "order_count": {"$sum": 1},
+                "line_items": {"$sum": "$line_items"},
+                "positive_spending": {"$sum": "$positive_spending"},
+                "negative_amounts_total": {
+                    "$sum": "$negative_amounts_total"
+                },
+                "net_recorded_amount": {
+                    "$sum": "$net_recorded_amount"
+                },
+            }
+        },
+        {
+            "$facet": {
+                "top_suppliers": [
+                    {
+                        "$sort": {
+                            "positive_spending": -1,
+                            "net_recorded_amount": -1,
+                            "_id": 1,
+                        }
+                    },
+                    {"$limit": limit},
+                    {
+                        "$project": {
+                            "_id": 0,
+                            "supplier_code": "$_id",
+                            "supplier_name": 1,
+                            "record_count": 1,
+                            "order_count": 1,
+                            "line_items": 1,
+                            "positive_spending": 1,
+                            "negative_amounts_total": 1,
+                            "net_recorded_amount": 1,
+                        }
+                    },
+                ],
+                "summary": [
+                    {
+                        "$group": {
+                            "_id": None,
+                            "supplier_count": {"$sum": 1},
+                            "valid_supplier_records": {
+                                "$sum": "$record_count"
+                            },
+                            "valid_supplier_orders": {
+                                "$sum": "$order_count"
+                            },
+                            "positive_spending": {
+                                "$sum": "$positive_spending"
+                            },
+                            "negative_amounts_total": {
+                                "$sum": "$negative_amounts_total"
+                            },
+                            "net_recorded_amount": {
+                                "$sum": "$net_recorded_amount"
+                            },
+                        }
+                    }
+                ],
+            }
+        },
+    ]
+
+    results = list(collection.aggregate(pipeline, allowDiskUse=True))
+    result = results[0] if results else {}
+
+    top_suppliers = result.get("top_suppliers") or []
+    summary_rows = result.get("summary") or []
+
+    summary = summary_rows[0] if summary_rows else {
+        "supplier_count": 0,
+        "valid_supplier_records": 0,
+        "valid_supplier_orders": 0,
+        "positive_spending": Decimal("0"),
+        "negative_amounts_total": Decimal("0"),
+        "net_recorded_amount": Decimal("0"),
+    }
+
+    for row in top_suppliers:
+        for field in (
+            "positive_spending",
+            "negative_amounts_total",
+            "net_recorded_amount",
+        ):
+            row[field] = _insight_decimal(row.get(field))
+
+        for field in (
+            "supplier_code",
+            "record_count",
+            "order_count",
+            "line_items",
+        ):
+            row[field] = int(row.get(field, 0))
+
+    for field in (
+        "positive_spending",
+        "negative_amounts_total",
+        "net_recorded_amount",
+    ):
+        summary[field] = _insight_decimal(summary.get(field))
+
+    for field in (
+        "supplier_count",
+        "valid_supplier_records",
+        "valid_supplier_orders",
+    ):
+        summary[field] = int(summary.get(field, 0))
+
+    total_positive = summary["positive_spending"]
+
+    top_positive = sum(
+        (row["positive_spending"] for row in top_suppliers),
+        Decimal("0"),
+    )
+
+    share_pct = (
+        round(
+            float(top_positive / total_positive * Decimal("100")),
+            2,
+        )
+        if total_positive > 0
+        else None
+    )
+
+    return {
+        **summary,
+        "top_10_positive_spending_share_pct": share_pct,
+        "top_suppliers": top_suppliers,
+    }
+
+
+def _department_insights(
+    collection: Collection,
+    limit: int = 5,
+) -> list[dict]:
+    """Rank departments by positive recorded amounts."""
+
+    amount = f"${AMOUNT_FIELD}"
+    zero = Decimal128("0")
+
+    is_decimal = {
+        "$eq": [{"$type": amount}, "decimal"]
+    }
+
+    amount_value = {
+        "$cond": [is_decimal, amount, zero]
+    }
+
+    pipeline = [
+        {
+            "$match": {
+                ORDER_FIELD: {"$type": "string"},
+                SUPPLIER_CODE_FIELD: {"$type": "number"},
+                DEPARTMENT_FIELD: {"$type": "string"},
+            }
+        },
+        {
+            "$set": {
+                "_department_name": {
+                    "$trim": {"input": f"${DEPARTMENT_FIELD}"}
+                },
+                "_amount_value": amount_value,
+            }
+        },
+        {
+            "$match": {
+                "_department_name": {
+                    "$type": "string",
+                    "$ne": "",
+                }
+            }
+        },
+        {
+            "$group": {
+                "_id": {
+                    "department": "$_department_name",
+                    "order": _order_identity_key(),
+                },
+                "record_count": {"$sum": 1},
+                "line_items": {
+                    "$sum": {
+                        "$cond": [
+                            _line_item_detail_expression(),
+                            1,
+                            0,
+                        ]
+                    }
+                },
+                "positive_spending": {
+                    "$sum": {
+                        "$cond": [
+                            {"$gt": ["$_amount_value", zero]},
+                            "$_amount_value",
+                            zero,
+                        ]
+                    }
+                },
+                "negative_amounts_total": {
+                    "$sum": {
+                        "$cond": [
+                            {"$lt": ["$_amount_value", zero]},
+                            "$_amount_value",
+                            zero,
+                        ]
+                    }
+                },
+                "net_recorded_amount": {
+                    "$sum": "$_amount_value"
+                },
+            }
+        },
+        {
+            "$group": {
+                "_id": "$_id.department",
+                "record_count": {"$sum": "$record_count"},
+                "order_count": {"$sum": 1},
+                "line_items": {"$sum": "$line_items"},
+                "positive_spending": {"$sum": "$positive_spending"},
+                "negative_amounts_total": {
+                    "$sum": "$negative_amounts_total"
+                },
+                "net_recorded_amount": {
+                    "$sum": "$net_recorded_amount"
+                },
+            }
+        },
+        {
+            "$sort": {
+                "positive_spending": -1,
+                "net_recorded_amount": -1,
+                "_id": 1,
+            }
+        },
+        {"$limit": limit},
+        {
+            "$project": {
+                "_id": 0,
+                "department": "$_id",
+                "record_count": 1,
+                "order_count": 1,
+                "line_items": 1,
+                "positive_spending": 1,
+                "negative_amounts_total": 1,
+                "net_recorded_amount": 1,
+            }
+        },
+    ]
+
+    rows = list(collection.aggregate(pipeline, allowDiskUse=True))
+
+    for row in rows:
+        for field in (
+            "positive_spending",
+            "negative_amounts_total",
+            "net_recorded_amount",
+        ):
+            row[field] = _insight_decimal(row.get(field))
+
+        for field in ("record_count", "order_count", "line_items"):
+            row[field] = int(row.get(field, 0))
+
+    return rows
+
+
+def _quarterly_insight_trend(rows: list[dict]) -> list[dict]:
+    """Add sequential quarterly amount and percentage changes.
+
+    Percentage changes are relative to the absolute preceding net amount.
+    The percentage is omitted when the preceding amount is zero.
+    """
+
+    result = []
+    previous = None
+
+    for source in rows:
+        row = dict(source)
+        current = _insight_decimal(row.get("total_spending"))
+
+        row["total_spending"] = current
+
+        if previous is None:
+            row["change_amount"] = None
+            row["change_pct"] = None
+        else:
+            change = current - previous
+            row["change_amount"] = change
+            row["change_pct"] = (
+                round(
+                    float(change / abs(previous) * Decimal("100")),
+                    2,
+                )
+                if previous != 0
+                else None
+            )
+
+        result.append(row)
+        previous = current
+
+    return result
+
+
+def _procurement_insights(collection: Collection) -> dict:
+    """Build a deterministic procurement insights report."""
+
+    financial = _financial_quality_summary(collection)
+
+    supplier = _supplier_insights(
+        collection,
+        limit=10,
+    )
+
+    departments = _department_insights(
+        collection,
+        limit=5,
+    )
+
+    categories = _top_categories(
+        collection,
+        5,
+        sort_by="total_spending",
+    )
+
+    for row in categories:
+        row["total_spending"] = _insight_decimal(
+            row.get("total_spending")
+        )
+
+    quarterly = _quarterly_insight_trend(
+        _quarterly_spending(collection)
+    )
+
+    highest_quarter = max(
+        quarterly,
+        key=lambda row: row["total_spending"],
+        default=None,
+    )
+
+    changed_quarters = [
+        row for row in quarterly
+        if row.get("change_amount") is not None
+    ]
+
+    largest_increase = max(
+        changed_quarters,
+        key=lambda row: row["change_amount"],
+        default=None,
+    )
+
+    largest_decrease = min(
+        changed_quarters,
+        key=lambda row: row["change_amount"],
+        default=None,
+    )
+
+    supplier_records = supplier["valid_supplier_records"]
+
+    return {
+        "summary": {
+            "total_records": financial["total_records"],
+            "total_orders": _order_count(collection, {}),
+            "total_line_items": _line_item_count(collection, {}),
+            "positive_spending": financial["positive_spending"],
+            "negative_amounts_total": financial["negative_amounts_total"],
+            "net_recorded_amount": financial["net_recorded_amount"],
+            "earliest_creation_date": financial["earliest_creation_date"],
+            "latest_creation_date": financial["latest_creation_date"],
+        },
+        "supplier_analysis": {
+            "supplier_count": supplier["supplier_count"],
+            "valid_supplier_records": supplier_records,
+            "records_excluded_from_supplier_analysis": max(
+                financial["total_records"] - supplier_records,
+                0,
+            ),
+            "positive_spending": supplier["positive_spending"],
+            "negative_amounts_total": supplier["negative_amounts_total"],
+            "net_recorded_amount": supplier["net_recorded_amount"],
+            "top_10_positive_spending_share_pct": (
+                supplier["top_10_positive_spending_share_pct"]
+            ),
+            "top_suppliers": supplier["top_suppliers"],
+        },
+        "top_departments": departments,
+        "top_categories": categories,
+        "quarterly_trend": quarterly,
+        "highlights": {
+            "highest_net_recorded_quarter": highest_quarter,
+            "largest_quarterly_increase": largest_increase,
+            "largest_quarterly_decrease": largest_decrease,
+        },
+        "data_quality": {
+            "priced_records": financial["priced_records"],
+            "missing_amount_records": financial["missing_amount_records"],
+            "positive_records": financial["positive_records"],
+            "negative_records": financial["negative_records"],
+            "zero_records": financial["zero_records"],
+        },
+        "methodology": {
+            "date_field": DATE_FIELD,
+            "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
+            "supplier_identity_field": SUPPLIER_CODE_FIELD,
+            "supplier_ranking_metric": "positive_recorded_amount",
+            "department_ranking_metric": "positive_recorded_amount",
+            "category_ranking_metric": "net_recorded_amount",
+            "quarterly_metric": "net_recorded_amount",
+            "supplier_share_denominator": (
+                "Positive recorded amounts of suppliers with valid codes "
+                "and non-empty text names."
+            ),
+            "missing_amount_policy": (
+                "Excluded from financial sums and counted separately."
+            ),
+            "negative_amount_policy": (
+                "Reported separately and included in net recorded amount. "
+                "No business meaning is inferred."
+            ),
+        },
+    }
+
+
 @app.get("/")
 def root():
     return {
@@ -580,9 +1477,11 @@ def overview(collection: Collection = Depends(get_collection)):
     total_records = collection.count_documents({})
     return {
         "total_records": total_records,
+        "total_line_items": _line_item_count(collection, {}),
         "total_orders": _order_count(collection, {}),
         "total_spending": _spending_total(collection, {}),
         "date_field": DATE_FIELD,
+        "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
         "amount_field": AMOUNT_FIELD,
         "date_note": (
             "Time-based analytics use Creation_Date_BSON. "
@@ -602,8 +1501,10 @@ def orders_by_date(
         "start_date": start_date,
         "end_date": end_date,
         "date_field": DATE_FIELD,
+        "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
+        "record_count": collection.count_documents(filters),
         "order_count": _order_count(collection, filters),
-        "line_item_count": collection.count_documents(filters),
+        "line_item_count": _line_item_count(collection, filters),
     }
 
 
@@ -627,6 +1528,7 @@ def spending_by_quarter(
         "start_date": start_date,
         "end_date": end_date,
         "date_field": DATE_FIELD,
+        "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
         "quarters": _json_safe(rows),
         "highest_spending_quarter": _json_safe(highest),
     }
@@ -646,7 +1548,8 @@ def top_categories(
         "end_date": end_date,
         "date_field": DATE_FIELD,
         "category_source_priority": list(CATEGORY_FIELDS),
-        "metric": "line_items and distinct purchase orders",
+        "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
+        "metric": "line_items and distinct procurement identities",
         "categories": _json_safe(
             _top_categories(collection, limit, filters=filters)
         ),
@@ -667,9 +1570,10 @@ def top_line_items(
         "end_date": end_date,
         "date_field": DATE_FIELD,
         "item_name_field": ITEM_NAME_FIELD,
+        "order_identity_fields": list(ORDER_IDENTITY_FIELDS),
         "metric": (
             "procurement line-item record count, not physical quantity; "
-            "distinct purchase order count is provided separately"
+            "distinct procurement identity count is provided separately"
         ),
         "top_line_items": _json_safe(
             _top_line_items(collection, limit, filters=filters)
@@ -679,12 +1583,30 @@ def top_line_items(
 
 @app.post("/api/ask")
 def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
-    # Open an existing conversation or create a new one.
-    conversation_id, previous_context, conversation_reset = (
-        conversation_store.open(request.conversation_id)
+    # Read the retained conversation before classifying a possible follow-up.
+    previous_messages = (
+        conversation_store.get_messages(request.conversation_id)
+        if request.conversation_id is not None
+        else []
     )
 
+    # Existing analytical context remains independent from message history.
+    previous_context, _ = conversation_store.peek(request.conversation_id)
+
     plan, planner_source = plan_question(request.question)
+
+    # A year-only follow-up can inherit only the immediately preceding
+    # successful orders-by-date question.
+    if plan.get("intent") == "unknown":
+        follow_up_plan = _resolve_date_follow_up_plan(
+            request.question,
+            previous_messages,
+        )
+
+        if follow_up_plan is not None:
+            plan = follow_up_plan
+            planner_source = "rules"
+
     intent = plan["intent"]
 
     references_context = _references_selected_context(request.question)
@@ -775,7 +1697,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
 
             elif answer_mode == "orders":
                 answer = (
-                    f"There were {order_count:,} purchase orders and "
+                    f"There were {order_count:,} distinct procurement identities and "
                     f"{line_items:,} line items in {quarter_label}."
                 )
 
@@ -789,7 +1711,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
                 answer = (
                     f"The selected quarter is {quarter_label}, with "
                     f"recorded spending of {spending:,.2f}, across "
-                    f"{order_count:,} purchase orders and "
+                    f"{order_count:,} distinct procurement identities and "
                     f"{line_items:,} line items."
                 )
 
@@ -826,20 +1748,35 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             answer = (
                 f"The selected category '{selected['category']}' has "
                 f"{int(selected['line_items']):,} line items across "
-                f"{int(selected['order_count']):,} distinct purchase orders, "
+                f"{int(selected['order_count']):,} distinct procurement identities, "
                 f"with recorded spending of {spending:,.2f}."
             )
+
+    elif intent == "procurement_insights":
+        data = _procurement_insights(collection)
+        total_records = data["summary"]["total_records"]
+
+        answer = (
+            "A deterministic procurement insights report was calculated "
+            f"from {total_records:,} source records. "
+            "The report separates positive amounts, negative amounts, "
+            "and missing financial values."
+        )
+
+        clear_context = True
 
     elif intent == "overview":
         data = {
             "total_records": collection.count_documents({}),
+            "total_line_items": _line_item_count(collection, {}),
             "total_orders": _order_count(collection, {}),
             "total_spending": _spending_total(collection, {}),
         }
 
         answer = (
-            f"The dataset contains {data['total_records']:,} line items, "
-            f"{data['total_orders']:,} distinct purchase orders, and "
+            f"The dataset contains {data['total_records']:,} procurement records, "
+            f"including {data['total_line_items']:,} procurement line items, "
+            f"{data['total_orders']:,} distinct procurement identities, and "
             f"total recorded spending of {data['total_spending']:,.2f}."
         )
 
@@ -867,11 +1804,16 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
         data = {
             "start_date": start,
             "end_date": end,
+            "record_count": collection.count_documents(filters),
             "order_count": count,
-            "line_item_count": collection.count_documents(filters),
+            "line_item_count": _line_item_count(collection, filters),
         }
 
-        answer = f"There are {count:,} distinct purchase orders{period}."
+        answer = (
+            f"There are {count:,} distinct procurement identities{period}, "
+            f"across {data['record_count']:,} procurement records including "
+            f"{data['line_item_count']:,} line items."
+        )
 
         clear_context = True
 
@@ -908,14 +1850,31 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             clear_context = True
 
     elif intent == "top_categories":
-        rows = _top_categories(collection, 10)
+        sort_by = plan.get("sort_by", "line_items")
+        if sort_by not in ("total_spending", "line_items"):
+            sort_by = "line_items"
 
-        data = {"top_categories": rows}
-
-        answer = (
-            "The top categories are ranked by procurement line-item count. "
-            "See the returned data for category totals and spending."
+        rows = _top_categories(
+            collection,
+            10,
+            sort_by=sort_by,
         )
+
+        data = {
+            "top_categories": rows,
+            "sort_by": sort_by,
+        }
+
+        if sort_by == "total_spending":
+            answer = (
+                "The top categories are ranked by total procurement "
+                "spending. See the returned data for category totals."
+            )
+        else:
+            answer = (
+                "The top categories are ranked by procurement line-item "
+                "count. See the returned data for category totals and spending."
+            )
 
         # A ranked list does not identify one unambiguous active category.
         clear_context = True
@@ -945,7 +1904,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             answer = (
                 "The most frequently appearing procurement line items "
                 "are ranked by line-item record count, not physical "
-                "purchase quantity. Distinct purchase order counts are "
+                "purchase quantity. Distinct procurement identity counts are "
                 "provided for context."
             )
         else:
@@ -999,7 +1958,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
         answer = (
             f"The selected category '{selected['category']}' has "
             f"{int(selected['line_items']):,} line items across "
-            f"{int(selected['order_count']):,} distinct purchase orders, "
+            f"{int(selected['order_count']):,} distinct procurement identities, "
             f"with recorded spending of {spending:,.2f}."
         )
 
@@ -1009,18 +1968,20 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             detail=(
                 "I could not classify the question. Ask about order counts "
                 "by date, the highest-spending quarter, top categories, "
-                "or a procurement overview."
+                "a procurement overview, or procurement insights."
             ),
         )
 
-    # Save only successful exchanges.
-    turn_count = conversation_store.record(
-        conversation_id=conversation_id,
-        question=request.question,
-        answer=answer,
-        intent=intent,
-        active_context=next_context,
-        clear_context=clear_context,
+    # Create/update the session only after the answer succeeds.
+    conversation_id, turn_count, conversation_reset = (
+        conversation_store.record_exchange(
+            conversation_id=request.conversation_id,
+            question=request.question,
+            answer=answer,
+            intent=intent,
+            active_context=next_context,
+            clear_context=clear_context,
+        )
     )
 
     messages = conversation_store.get_messages(conversation_id)

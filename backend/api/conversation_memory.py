@@ -106,6 +106,77 @@ class ConversationStore:
                 reset,
             )
 
+    def peek(
+        self,
+        conversation_id: Optional[UUID | str] = None,
+    ) -> tuple[Optional[dict[str, Any]], bool]:
+        """
+        Inspect an existing conversation without creating or refreshing it.
+
+        Returns:
+            a copy of the active analytical context,
+            whether a supplied ID is unknown or expired.
+        """
+        requested_id = (
+            str(conversation_id) if conversation_id is not None else None
+        )
+        now = self._clock()
+
+        with self._lock:
+            self._purge_expired(now)
+
+            if requested_id is None:
+                return None, False
+
+            session = self._sessions.get(requested_id)
+
+            if session is None:
+                return None, True
+
+            context = session["active_context"]
+
+            return (
+                dict(context) if context is not None else None,
+                False,
+            )
+
+    def _record_in_session(
+        self,
+        session: dict[str, Any],
+        question: str,
+        answer: str,
+        intent: str,
+        active_context: Optional[dict[str, Any]],
+        clear_context: bool,
+        now: float,
+    ) -> int:
+        """Append a successful exchange while the store lock is held."""
+        session["messages"].extend([
+            {
+                "role": "user",
+                "content": question,
+            },
+            {
+                "role": "assistant",
+                "content": answer,
+                "intent": intent,
+            },
+        ])
+
+        if len(session["messages"]) > self.max_messages:
+            session["messages"] = session["messages"][
+                -self.max_messages:
+            ]
+
+        if active_context is not None:
+            session["active_context"] = dict(active_context)
+        elif clear_context:
+            session["active_context"] = None
+
+        session["last_seen"] = now
+
+        return len(session["messages"]) // 2
+
     def record(
         self,
         conversation_id: UUID | str,
@@ -125,31 +196,66 @@ class ConversationStore:
             if session is None:
                 raise KeyError("Conversation session is missing or expired.")
 
-            session["messages"].extend([
-                {
-                    "role": "user",
-                    "content": question,
-                },
-                {
-                    "role": "assistant",
-                    "content": answer,
-                    "intent": intent,
-                },
-            ])
+            return self._record_in_session(
+                session,
+                question,
+                answer,
+                intent,
+                active_context,
+                clear_context,
+                now,
+            )
 
-            if len(session["messages"]) > self.max_messages:
-                session["messages"] = session["messages"][
-                    -self.max_messages:
-                ]
+    def record_exchange(
+        self,
+        conversation_id: Optional[UUID | str],
+        question: str,
+        answer: str,
+        intent: str,
+        active_context: Optional[dict[str, Any]] = None,
+        clear_context: bool = False,
+    ) -> tuple[str, int, bool]:
+        """
+        Atomically open/create a session and record a successful exchange.
 
-            if active_context is not None:
-                session["active_context"] = dict(active_context)
-            elif clear_context:
-                session["active_context"] = None
+        Returns:
+            the actual conversation ID,
+            the resulting turn count,
+            whether an unknown or expired ID was replaced.
+        """
+        now = self._clock()
+        requested_id = (
+            str(conversation_id) if conversation_id is not None else None
+        )
 
-            session["last_seen"] = now
+        with self._lock:
+            self._purge_expired(now)
 
-            return len(session["messages"]) // 2
+            session = (
+                self._sessions.get(requested_id)
+                if requested_id is not None
+                else None
+            )
+
+            reset = requested_id is not None and session is None
+
+            if session is None:
+                actual_id = self._create_session(now)
+                session = self._sessions[actual_id]
+            else:
+                actual_id = requested_id
+
+            turn_count = self._record_in_session(
+                session,
+                question,
+                answer,
+                intent,
+                active_context,
+                clear_context,
+                now,
+            )
+
+            return actual_id, turn_count, reset
 
     def get_messages(
         self,

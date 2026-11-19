@@ -70,3 +70,5 @@ Thumbs.db
 /RUSHD_STEP_2Q_Context_Audit.ps1
 /RUSHD_STEP_2Q_Context_Audit_v2.ps1
 /RUSHD_STEP_2R_Context_Contract_Audit.ps1
+# Final delivery package - maintained separately from the source repository
+/deliverables/

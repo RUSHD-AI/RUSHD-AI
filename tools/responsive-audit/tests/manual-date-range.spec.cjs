@@ -350,8 +350,8 @@ test.describe('RUSHD AI - Manual Date Range QA', () => {
     // Submit the now-unfiltered form.
     const restored = await applyUnfilteredSearch(page);
 
-    expect(restored.orders.order_count).toBe(200533);
-    expect(restored.orders.line_item_count).toBe(346018);
+    expect(restored.orders.order_count).toBe(204157);
+    expect(restored.orders.line_item_count).toBe(345988);
 
     expect(restored.quarterly.quarters.length).toBe(12);
     expect(restored.categories.categories.length).toBe(8);
@@ -363,13 +363,13 @@ test.describe('RUSHD AI - Manual Date Range QA', () => {
       numericText(
         await page.locator('.order-result-primary strong').innerText()
       )
-    ).toBe('200533');
+    ).toBe('204157');
 
     expect(
       numericText(
         await page.locator('.order-result-secondary strong').innerText()
       )
-    ).toBe('346018');
+    ).toBe('345988');
 
     await expect(
       page.locator('.order-result-primary small')

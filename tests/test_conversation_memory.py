@@ -50,6 +50,99 @@ def test_unknown_conversation_id_creates_new_session():
     assert reset is True
 
 
+def test_peek_does_not_create_new_or_unknown_sessions():
+    store = ConversationStore()
+
+    assert store.peek() == (None, False)
+    assert store.session_count() == 0
+
+    unknown_id = "00000000-0000-0000-0000-000000000001"
+
+    assert store.peek(unknown_id) == (None, True)
+    assert store.session_count() == 0
+
+
+def test_peek_returns_context_without_refreshing_session_ttl():
+    clock = FakeClock()
+    store = ConversationStore(ttl_seconds=30, clock=clock)
+
+    conversation_id, _, _ = store.open()
+
+    context = {
+        "type": "quarter",
+        "year": 2015,
+        "quarter": 2,
+    }
+
+    store.record(
+        conversation_id,
+        "Which quarter had the highest spending?",
+        "Q2 2015.",
+        "highest_spending_quarter",
+        active_context=context,
+    )
+
+    clock.advance(29)
+
+    assert store.peek(conversation_id) == (context, False)
+    assert store.session_count() == 1
+
+    clock.advance(1)
+
+    assert store.peek(conversation_id) == (None, True)
+    assert store.session_count() == 0
+
+
+def test_record_exchange_creates_and_replaces_sessions_atomically():
+    store = ConversationStore(max_sessions=2)
+
+    context = {
+        "type": "quarter",
+        "year": 2015,
+        "quarter": 2,
+    }
+
+    conversation_id, turn_count, reset = store.record_exchange(
+        None,
+        "Which quarter had the highest spending?",
+        "Q2 2015.",
+        "highest_spending_quarter",
+        active_context=context,
+    )
+
+    assert turn_count == 1
+    assert reset is False
+    assert store.peek(conversation_id) == (context, False)
+
+    same_id, turn_count, reset = store.record_exchange(
+        conversation_id,
+        "How many orders were there?",
+        "There were 5 orders.",
+        "quarter_details",
+        active_context=context,
+    )
+
+    assert same_id == conversation_id
+    assert turn_count == 2
+    assert reset is False
+
+    unknown_id = "00000000-0000-0000-0000-000000000099"
+
+    replacement_id, turn_count, reset = store.record_exchange(
+        unknown_id,
+        "Show the overview.",
+        "Overview returned.",
+        "overview",
+        clear_context=True,
+    )
+
+    assert replacement_id != unknown_id
+    assert replacement_id != conversation_id
+    assert turn_count == 1
+    assert reset is True
+    assert store.peek(replacement_id) == (None, False)
+
+
 def test_context_and_messages_are_retained():
     store = ConversationStore()
 

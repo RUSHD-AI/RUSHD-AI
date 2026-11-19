@@ -1,8 +1,8 @@
 RUSHD AI - RESPONSIVE AUDIT SYSTEM V1
 
-100 unique desktop and laptop viewport profiles.
+200 unique desktop and laptop viewport profiles.
 Two application directions: RTL and LTR.
-Expected viewport audits: 200.
+Expected viewport audits: 400.
 
 Run from the frontend directory:
 

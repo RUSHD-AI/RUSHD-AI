@@ -339,8 +339,8 @@ test.describe('RUSHD AI - Date Range Functional QA', () => {
 
     const restored = await waitForUnfilteredAnalytics(page);
 
-    expect(restored.orders.order_count).toBe(200533);
-    expect(restored.orders.line_item_count).toBe(346018);
+    expect(restored.orders.order_count).toBe(204157);
+    expect(restored.orders.line_item_count).toBe(345988);
 
     expect(restored.quarterly.quarters.length).toBe(12);
     expect(restored.categories.categories.length).toBe(8);
@@ -356,8 +356,8 @@ test.describe('RUSHD AI - Date Range Functional QA', () => {
       await page.locator('.order-result-secondary strong').innerText()
     );
 
-    expect(uiOrderCount).toBe('200533');
-    expect(uiLineItems).toBe('346018');
+    expect(uiOrderCount).toBe('204157');
+    expect(uiLineItems).toBe('345988');
   });
 
   // ----------------------------------------------------------

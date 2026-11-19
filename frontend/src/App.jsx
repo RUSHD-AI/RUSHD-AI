@@ -15,7 +15,7 @@ const copy = {
     overview: 'Performance overview',
     overviewDesc: 'A snapshot of the procurement dataset.',
     records: 'Procurement line items',
-    orders: 'Distinct purchase orders',
+    orders: 'Distinct procurement identities',
     spending: 'Total recorded spending',
     quarterly: 'Quarterly spending',
     quarterlyDesc: 'Recorded spending by creation quarter.',
@@ -24,10 +24,10 @@ const copy = {
     categoriesDesc: 'Ranked by number of procurement line items.',
     category: 'Category',
     lineItems: 'Line items',
-    orderCount: 'Orders',
+    orderCount: 'Identities',
     amount: 'Recorded spending',
     orderAnalysis: 'Order analysis',
-    orderAnalysisDesc: 'Count distinct purchase orders within a date range.',
+    orderAnalysisDesc: 'Count distinct procurement identities using purchase order number, supplier code, and department within a date range.',
     from: 'From',
     to: 'To',
     apply: 'Apply dates',
@@ -43,8 +43,8 @@ const copy = {
     prompt2: 'Which quarter had the highest spending?',
     prompt3: 'What are the top procurement categories?',
     planner: 'Question planner',
-    recordsShort: 'Records',
-    ordersShort: 'Orders',
+    recordsShort: 'Source records',
+    ordersShort: 'Identities',
     noCategories: 'No category data available.',
     noQuarterly: 'No quarterly data available.',
     loading: 'Loading procurement data...',
@@ -57,13 +57,13 @@ const copy = {
     powered: 'Powered by FastAPI, MongoDB and LangGraph',
     language: 'العربية',
     rules: 'Rules-based planner',
-    model: 'AI planner',
+    model: 'Ollama Local AI',
     noAnswer: 'No answer available.',
     highestLabel: 'Highest quarter',
     lineItemsLabel: 'Line items',
     spendingLabel: 'Spending',
     quarterLabel: 'Quarter',
-    ordersFound: 'Distinct purchase orders',
+    ordersFound: 'Distinct procurement identities',
     itemsFound: 'Procurement line items',
     allTime: 'Across all available dates',
     executiveEyebrow: '04 / EXECUTIVE INSIGHTS',
@@ -94,7 +94,7 @@ const copy = {
     overview: '\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0623\u062f\u0627\u0621',
     overviewDesc: '\u0645\u0644\u062e\u0635 \u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a.',
     records: '\u0628\u0646\u0648\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
-    orders: '\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0627\u0644\u0645\u0645\u064a\u0632\u0629',
+    orders: '\u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0644\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621',
     spending: '\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0645\u0633\u062c\u0644',
     quarterly: '\u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0631\u0628\u0639 \u0633\u0646\u0648\u064a',
     quarterlyDesc: '\u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0645\u0633\u062c\u0644 \u062d\u0633\u0628 \u0631\u0628\u0639 \u0633\u0646\u0629 \u0627\u0644\u0625\u0646\u0634\u0627\u0621.',
@@ -103,10 +103,10 @@ const copy = {
     categoriesDesc: '\u062a\u0631\u062a\u064a\u0628 \u062d\u0633\u0628 \u0639\u062f\u062f \u0628\u0646\u0648\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a.',
     category: '\u0627\u0644\u0641\u0626\u0629',
     lineItems: '\u0627\u0644\u0628\u0646\u0648\u062f',
-    orderCount: '\u0627\u0644\u0623\u0648\u0627\u0645\u0631',
+    orderCount: '\u0627\u0644\u0647\u0648\u064a\u0627\u062a',
     amount: '\u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0645\u0633\u062c\u0644',
     orderAnalysis: '\u062a\u062d\u0644\u064a\u0644 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621',
-    orderAnalysisDesc: '\u0627\u062d\u0633\u0628 \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u062e\u0644\u0627\u0644 \u0641\u062a\u0631\u0629 \u0645\u062d\u062f\u062f\u0629.',
+    orderAnalysisDesc: '\u0627\u062d\u0633\u0628 \u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0644\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0628\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0631\u0642\u0645 \u0627\u0644\u0623\u0645\u0631 \u0648\u0631\u0645\u0632 \u0627\u0644\u0645\u0648\u0631\u062f \u0648\u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u062e\u0644\u0627\u0644 \u0641\u062a\u0631\u0629 \u0645\u062d\u062f\u062f\u0629.',
     from: '\u0645\u0646',
     to: '\u0625\u0644\u0649',
     apply: '\u062a\u0637\u0628\u064a\u0642',
@@ -122,8 +122,8 @@ const copy = {
     prompt2: '\u0645\u0627 \u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0623\u0639\u0644\u0649 \u0625\u0646\u0641\u0627\u0642\u0627\u064b\u061f',
     prompt3: '\u0645\u0627 \u0623\u0647\u0645 \u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a\u061f',
     planner: '\u0645\u0635\u062f\u0631 \u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0633\u0624\u0627\u0644',
-    recordsShort: '\u0627\u0644\u0633\u062c\u0644\u0627\u062a',
-    ordersShort: '\u0627\u0644\u0623\u0648\u0627\u0645\u0631',
+    recordsShort: '\u0633\u062c\u0644\u0627\u062a \u0627\u0644\u0645\u0635\u062f\u0631',
+    ordersShort: '\u0627\u0644\u0647\u0648\u064a\u0627\u062a',
     noCategories: '\u0644\u0627 \u062a\u062a\u0648\u0641\u0631 \u0628\u064a\u0627\u0646\u0627\u062a \u0644\u0644\u0641\u0626\u0627\u062a.',
     noQuarterly: '\u0644\u0627 \u062a\u062a\u0648\u0641\u0631 \u0628\u064a\u0627\u0646\u0627\u062a \u0631\u0628\u0639 \u0633\u0646\u0648\u064a\u0629.',
     loading: '\u062c\u0627\u0631\u064d \u062a\u062d\u0645\u064a\u0644 \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a...',
@@ -136,13 +136,13 @@ const copy = {
     powered: '\u0628\u062f\u0639\u0645 FastAPI \u0648 MongoDB \u0648 LangGraph',
     language: 'English',
     rules: '\u062a\u062d\u0644\u064a\u0644 \u0645\u0633\u062a\u0646\u062f \u0625\u0644\u0649 \u0642\u0648\u0627\u0639\u062f',
-    model: '\u062a\u062d\u0644\u064a\u0644 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a',
+    model: '\u0646\u0645\u0648\u0630\u062c Ollama \u0627\u0644\u0645\u062d\u0644\u064a',
     noAnswer: '\u0644\u0627 \u062a\u062a\u0648\u0641\u0631 \u0625\u062c\u0627\u0628\u0629.',
     highestLabel: '\u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0623\u0639\u0644\u0649',
     lineItemsLabel: '\u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621',
     spendingLabel: '\u0627\u0644\u0625\u0646\u0641\u0627\u0642',
     quarterLabel: '\u0627\u0644\u0631\u0628\u0639',
-    ordersFound: '\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621',
+    ordersFound: '\u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0644\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621',
     itemsFound: '\u0628\u0646\u0648\u062f \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
     allTime: '\u062c\u0645\u064a\u0639 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062a\u0627\u062d\u0629',
     executiveEyebrow: '04 / \u0627\u0644\u0631\u0624\u0649 \u0627\u0644\u062a\u0646\u0641\u064a\u0630\u064a\u0629',
@@ -176,6 +176,17 @@ const arabicCategoryNames = {
   "expert witness service": "\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0634\u0647\u0648\u062f \u0627\u0644\u062e\u0628\u0631\u0627\u0621",
   "notebook computers": "\u0623\u062c\u0647\u0632\u0629 \u0627\u0644\u062d\u0627\u0633\u0628 \u0627\u0644\u0645\u062d\u0645\u0648\u0644\u0629",
   "photocopiers": "\u0622\u0644\u0627\u062a \u062a\u0635\u0648\u064a\u0631 \u0627\u0644\u0645\u0633\u062a\u0646\u062f\u0627\u062a",
+  "architectural engineering": "\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0647\u0646\u062f\u0633\u0629 \u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064a\u0629",
+  "individual health assessment": "\u062a\u0642\u064a\u064a\u0645 \u0627\u0644\u062d\u0627\u0644\u0629 \u0627\u0644\u0635\u062d\u064a\u0629 \u0644\u0644\u0623\u0641\u0631\u0627\u062f",
+  "environmental technology advisory services": "\u0627\u0644\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u064a\u0629 \u0641\u064a \u0645\u062c\u0627\u0644 \u0627\u0644\u062a\u0642\u0646\u064a\u0627\u062a \u0627\u0644\u0628\u064a\u0626\u064a\u0629",
+  "re training or refreshing training services": "\u062e\u062f\u0645\u0627\u062a \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0623\u0648 \u0627\u0644\u062a\u062f\u0631\u064a\u0628 \u0627\u0644\u062a\u0646\u0634\u064a\u0637\u064a",
+  "temporary medical staffing needs": "\u0627\u062d\u062a\u064a\u0627\u062c\u0627\u062a \u0627\u0644\u062a\u0648\u0638\u064a\u0641 \u0627\u0644\u0637\u0628\u064a \u0627\u0644\u0645\u0624\u0642\u062a",
+  "financial assistance": "\u0627\u0644\u0645\u0633\u0627\u0639\u062f\u0627\u062a \u0627\u0644\u0645\u0627\u0644\u064a\u0629",
+  "urban project or program administration or management services": "\u062e\u062f\u0645\u0627\u062a \u0625\u062f\u0627\u0631\u0629 \u0627\u0644\u0645\u0634\u0631\u0648\u0639\u0627\u062a \u0623\u0648 \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u062d\u0636\u0631\u064a\u0629",
+  "administrative agencies services": "\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u062c\u0647\u0627\u062a \u0627\u0644\u0625\u062f\u0627\u0631\u064a\u0629",
+  "information technology consultation services": "\u062e\u062f\u0645\u0627\u062a \u0627\u0644\u0627\u0633\u062a\u0634\u0627\u0631\u0627\u062a \u0641\u064a \u062a\u0642\u0646\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a",
+  "printer or copier paper": "\u0648\u0631\u0642 \u0627\u0644\u0637\u0627\u0628\u0639\u0627\u062a \u0648\u0622\u0644\u0627\u062a \u0627\u0644\u062a\u0635\u0648\u064a\u0631",
+  "chairs": "\u0627\u0644\u0643\u0631\u0627\u0633\u064a",
 }
 
 function displayCategoryName(name, locale) {
@@ -860,10 +871,229 @@ function App() {
     if (!result?.data) return null
     const data = result.data
 
+    if (result.intent === 'procurement_insights') {
+      const summary = data.summary || {}
+      const suppliers = data.supplier_analysis || {}
+      const departments = Array.isArray(data.top_departments) ? data.top_departments : []
+      const categories = Array.isArray(data.top_categories) ? data.top_categories : []
+      const quarterly = Array.isArray(data.quarterly_trend) ? data.quarterly_trend : []
+      const highlights = data.highlights || {}
+      const quality = data.data_quality || {}
+      const supplierRows = Array.isArray(suppliers.top_suppliers)
+        ? suppliers.top_suppliers
+        : []
+
+      const labels = isArabic ? {
+        sourceRecords: 'سجلات المصدر',
+        identities: 'هويات المشتريات المركبة',
+        lineItems: 'بنود الشراء الفعلية',
+        positive: 'المبالغ الموجبة',
+        negative: 'إجمالي المبالغ السالبة',
+        net: 'صافي المبالغ المسجلة',
+        supplierAnalysis: 'تحليل الموردين',
+        supplierCount: 'عدد أكواد الموردين المميزة',
+        supplierPositive: 'إجمالي المبالغ الموجبة للموردين المؤهلين',
+        supplierNegative: 'إجمالي المبالغ السالبة للموردين المؤهلين',
+        supplierNet: 'صافي المبالغ المسجلة للموردين المؤهلين',
+        eligibleRecords: 'سجلات الموردين المؤهلة',
+        excludedRecords: 'سجلات مستبعدة من تحليل الموردين',
+        topTenShare: 'حصة أكبر 10 موردين من المبالغ الموجبة المؤهلة',
+        positiveRanking: 'الترتيب حسب المبالغ المسجلة الموجبة',
+        supplierCode: 'رمز المورد',
+        orders: 'هويات مركبة',
+        records: 'سجلات',
+        departments: 'الإدارات الأعلى حسب المبالغ الموجبة',
+        categories: 'الفئات الأعلى حسب صافي المبالغ',
+        netRanking: 'الترتيب حسب صافي المبالغ المسجلة',
+        quarterly: 'الاتجاه ربع السنوي',
+        quarterNet: 'صافي المبالغ المسجلة',
+        change: 'التغير عن الربع السابق',
+        highlights: 'أبرز النتائج',
+        highestQuarter: 'أعلى ربع بحسب صافي المبالغ',
+        largestIncrease: 'أكبر ارتفاع ربع سنوي',
+        largestDecrease: 'أكبر انخفاض ربع سنوي',
+        dataQuality: 'جودة البيانات المالية',
+        priced: 'سجلات بقيم مالية',
+        missing: 'قيم مالية مفقودة',
+        positiveRecords: 'سجلات موجبة',
+        negativeRecords: 'سجلات سالبة',
+        zeroRecords: 'سجلات صفرية',
+        methodology: 'منهجية الحساب',
+        identityDefinition: 'تُحتسب هوية المشتريات بالجمع بين رقم أمر الشراء ورمز المورد والإدارة.',
+        shareDefinition: 'نسبة أكبر 10 موردين محسوبة من المبالغ الموجبة للموردين ذوي الأكواد الصالحة والأسماء النصية غير الفارغة.',
+        missingDefinition: 'القيم المالية المفقودة مستبعدة من المجاميع المالية ومحسوبة بصورة منفصلة.',
+        negativeDefinition: 'المبالغ السالبة معروضة بصورة منفصلة ومدرجة في صافي المبالغ المسجلة.',
+        changeDefinition: 'نسبة التغير مقارنة بالقيمة المطلقة لصافي الربع السابق، وتُعرض كقيمة غير متاحة إذا كان صافي الربع السابق صفرًا.',
+        noData: 'لا تتوفر بيانات لهذا القسم.',
+      } : {
+        sourceRecords: 'Source records',
+        identities: 'Distinct procurement identities',
+        lineItems: 'Meaningful line items',
+        positive: 'Positive recorded amounts',
+        negative: 'Negative amounts total',
+        net: 'Net recorded amount',
+        supplierAnalysis: 'Supplier analysis',
+        supplierCount: 'Distinct supplier codes',
+        supplierPositive: 'Eligible suppliers’ positive amounts',
+        supplierNegative: 'Eligible suppliers’ negative amounts',
+        supplierNet: 'Eligible suppliers’ net recorded amount',
+        eligibleRecords: 'Eligible supplier records',
+        excludedRecords: 'Records excluded from supplier analysis',
+        topTenShare: 'Top 10 share of eligible positive supplier amounts',
+        positiveRanking: 'Ranked by positive recorded amounts',
+        supplierCode: 'Supplier code',
+        orders: 'procurement identities',
+        records: 'records',
+        departments: 'Top departments by positive recorded amounts',
+        categories: 'Top categories by net recorded amount',
+        netRanking: 'Ranked by net recorded amount',
+        quarterly: 'Quarterly trend',
+        quarterNet: 'Net recorded amount',
+        change: 'Change from previous quarter',
+        highlights: 'Key highlights',
+        highestQuarter: 'Highest quarter by net recorded amount',
+        largestIncrease: 'Largest quarterly increase',
+        largestDecrease: 'Largest quarterly decrease',
+        dataQuality: 'Financial data quality',
+        priced: 'Records with financial values',
+        missing: 'Missing financial values',
+        positiveRecords: 'Positive records',
+        negativeRecords: 'Negative records',
+        zeroRecords: 'Zero-value records',
+        methodology: 'Methodology',
+        identityDefinition: 'A procurement identity combines purchase order number, supplier code, and department.',
+        shareDefinition: 'The top-10 share uses positive recorded amounts for suppliers with valid codes and non-empty text names.',
+        missingDefinition: 'Missing financial values are excluded from financial sums and counted separately.',
+        negativeDefinition: 'Negative amounts are shown separately and included in net recorded amounts.',
+        changeDefinition: 'Quarterly percentage changes use the absolute prior-quarter net amount as the denominator; the percentage is unavailable when the prior-quarter net is zero.',
+        noData: 'No data available for this section.',
+      }
+
+      const optionalAmount = (value) => (
+        value === null || value === undefined ? '—' : formatCompact(value)
+      )
+      const optionalPercent = (value) => (
+        value === null || value === undefined ? '—' : `${formatAmount(value)}%`
+      )
+      const quarterName = (row) => (
+        `Q${Math.trunc(Number(row.quarter))} ${row.year}`
+      )
+      const highlightRows = [
+        { label: labels.highestQuarter, row: highlights.highest_net_recorded_quarter },
+        { label: labels.largestIncrease, row: highlights.largest_quarterly_increase },
+        { label: labels.largestDecrease, row: highlights.largest_quarterly_decrease },
+      ].filter((item) => item.row)
+
+      return (
+        <div className="answer-insights" aria-label={isArabic ? 'تقرير رؤى المشتريات' : 'Procurement insights report'}>
+          <div className="answer-facts">
+            <div><span>{labels.sourceRecords}</span><strong>{formatNumber(summary.total_records)}</strong></div>
+            <div><span>{labels.identities}</span><strong>{formatNumber(summary.total_orders)}</strong></div>
+            <div><span>{labels.lineItems}</span><strong>{formatNumber(summary.total_line_items)}</strong></div>
+            <div><span>{labels.positive}</span><strong>{formatCompact(summary.positive_spending)}</strong></div>
+            <div><span>{labels.negative}</span><strong>{formatCompact(summary.negative_amounts_total)}</strong></div>
+            <div><span>{labels.net}</span><strong>{formatCompact(summary.net_recorded_amount)}</strong></div>
+          </div>
+
+          <div className="answer-text"><strong>{labels.supplierAnalysis}</strong></div>
+          <div className="answer-facts">
+            <div><span>{labels.supplierCount}</span><strong>{formatNumber(suppliers.supplier_count)}</strong></div>
+            <div><span>{labels.supplierPositive}</span><strong>{formatCompact(suppliers.positive_spending)}</strong></div>
+            <div><span>{labels.supplierNegative}</span><strong>{formatCompact(suppliers.negative_amounts_total)}</strong></div>
+            <div><span>{labels.supplierNet}</span><strong>{formatCompact(suppliers.net_recorded_amount)}</strong></div>
+            <div><span>{labels.eligibleRecords}</span><strong>{formatNumber(suppliers.valid_supplier_records)}</strong></div>
+            <div><span>{labels.excludedRecords}</span><strong>{formatNumber(suppliers.records_excluded_from_supplier_analysis)}</strong></div>
+            <div><span>{labels.topTenShare}</span><strong>{optionalPercent(suppliers.top_10_positive_spending_share_pct)}</strong></div>
+          </div>
+          <div className="answer-category-list">
+            {supplierRows.length ? supplierRows.slice(0, 10).map((row, index) => (
+              <div className="answer-category" key={`supplier-${row.supplier_code}-${index}`}>
+                <span>
+                  {row.supplier_name}
+                  <small>{labels.supplierCode}: {formatNumber(row.supplier_code)} · {formatNumber(row.order_count)} {labels.orders} · {formatNumber(row.record_count)} {labels.records}</small>
+                </span>
+                <strong>{formatCompact(row.positive_spending)}</strong>
+              </div>
+            )) : <div className="answer-text">{labels.noData}</div>}
+          </div>
+          <div className="answer-text">{labels.positiveRanking}. {labels.shareDefinition}</div>
+
+          <div className="answer-text"><strong>{labels.departments}</strong></div>
+          <div className="answer-category-list">
+            {departments.length ? departments.slice(0, 5).map((row, index) => (
+              <div className="answer-category" key={`department-${row.department}-${index}`}>
+                <span>
+                  {row.department}
+                  <small>{formatNumber(row.order_count)} {labels.orders} · {formatNumber(row.line_items)} {labels.lineItems} · {labels.negative}: {formatCompact(row.negative_amounts_total)} · {labels.net}: {formatCompact(row.net_recorded_amount)}</small>
+                </span>
+                <strong>{formatCompact(row.positive_spending)}</strong>
+              </div>
+            )) : <div className="answer-text">{labels.noData}</div>}
+          </div>
+
+          <div className="answer-text"><strong>{labels.categories}</strong></div>
+          <div className="answer-category-list">
+            {categories.length ? categories.slice(0, 5).map((row, index) => (
+              <div className="answer-category" key={`insight-category-${row.category}-${index}`}>
+                <span>
+                  {displayCategoryName(row.category, locale)}
+                  <small>{formatNumber(row.line_items)} {labels.lineItems} · {formatNumber(row.order_count)} {labels.orders}</small>
+                </span>
+                <strong>{formatCompact(row.total_spending)}</strong>
+              </div>
+            )) : <div className="answer-text">{labels.noData}</div>}
+          </div>
+          <div className="answer-text">{labels.netRanking}</div>
+
+          <div className="answer-text"><strong>{labels.quarterly} · {labels.quarterNet}</strong></div>
+          <div className="answer-category-list">
+            {quarterly.length ? quarterly.map((row) => (
+              <div className="answer-category" key={`quarter-${row.year}-${row.quarter}`}>
+                <span>
+                  {quarterName(row)}
+                  <small>{labels.change}: {optionalAmount(row.change_amount)} ({optionalPercent(row.change_pct)})</small>
+                </span>
+                <strong>{formatCompact(row.total_spending)}</strong>
+              </div>
+            )) : <div className="answer-text">{labels.noData}</div>}
+          </div>
+          <div className="answer-text">{labels.changeDefinition}</div>
+
+          <div className="answer-text"><strong>{labels.highlights}</strong></div>
+          <div className="answer-facts">
+            {highlightRows.length ? highlightRows.map((item) => (
+              <div key={item.label}>
+                <span>{item.label}</span>
+                <strong>{quarterName(item.row)}</strong>
+                <small>{formatCompact(item.row.total_spending)} · {optionalPercent(item.row.change_pct)}</small>
+              </div>
+            )) : <div><span>{labels.noData}</span></div>}
+          </div>
+
+          <div className="answer-text"><strong>{labels.dataQuality}</strong></div>
+          <div className="answer-facts">
+            <div><span>{labels.priced}</span><strong>{formatNumber(quality.priced_records)}</strong></div>
+            <div><span>{labels.missing}</span><strong>{formatNumber(quality.missing_amount_records)}</strong></div>
+            <div><span>{labels.positiveRecords}</span><strong>{formatNumber(quality.positive_records)}</strong></div>
+            <div><span>{labels.negativeRecords}</span><strong>{formatNumber(quality.negative_records)}</strong></div>
+            <div><span>{labels.zeroRecords}</span><strong>{formatNumber(quality.zero_records)}</strong></div>
+          </div>
+
+          <div className="answer-text"><strong>{labels.methodology}</strong></div>
+          <div className="answer-text">
+            {labels.identityDefinition}<br />
+            {labels.missingDefinition}<br />
+            {labels.negativeDefinition}
+          </div>
+        </div>
+      )
+    }
+
     if (result.intent === 'overview') {
       return (
         <div className="answer-facts">
           <div><span>{t.recordsShort}</span><strong>{formatNumber(data.total_records)}</strong></div>
+          <div><span>{t.itemsFound}</span><strong>{formatNumber(data.total_line_items)}</strong></div>
           <div><span>{t.ordersShort}</span><strong>{formatNumber(data.total_orders)}</strong></div>
           <div><span>{t.spendingLabel}</span><strong>{formatCompact(data.total_spending)}</strong></div>
         </div>
@@ -874,6 +1104,7 @@ function App() {
       return (
         <div className="answer-facts">
           <div><span>{t.ordersFound}</span><strong>{formatNumber(data.order_count)}</strong></div>
+          <div><span>{t.recordsShort}</span><strong>{formatNumber(data.record_count)}</strong></div>
           <div><span>{t.itemsFound}</span><strong>{formatNumber(data.line_item_count)}</strong></div>
         </div>
       )
@@ -915,12 +1146,13 @@ function App() {
     }
 
     if (result.intent === 'top_categories' && data.top_categories?.length) {
+      const sortBySpending = data.sort_by === 'total_spending'
       return (
         <div className="answer-category-list">
           {data.top_categories.slice(0, 5).map((row, index) => (
             <div className="answer-category" key={`${row.category}-${index}`}>
               <span>{displayCategoryName(row.category, locale)}</span>
-              <strong>{formatNumber(row.line_items)}</strong>
+              <strong>{sortBySpending ? formatCompact(row.total_spending) : formatNumber(row.line_items)}</strong>
             </div>
           ))}
         </div>
@@ -955,6 +1187,20 @@ function App() {
 
     const data = result.data || {}
 
+    if (result.intent === 'procurement_insights') {
+      const summary = data.summary || {}
+      const startDate = summary.earliest_creation_date
+        ? String(summary.earliest_creation_date).slice(0, 10)
+        : ''
+      const endDate = summary.latest_creation_date
+        ? String(summary.latest_creation_date).slice(0, 10)
+        : ''
+
+      return isArabic
+        ? `أُعدّ تقرير تحليلي منهجي من ${formatNumber(summary.total_records)} سجلات مصدر، باستخدام تواريخ الإنشاء من ${startDate} إلى ${endDate}. المصدر هو بيانات المشتريات العامة لولاية كاليفورنيا للفترة 2012–2015، وليست بيانات المشتريات الحكومية السعودية.`
+        : `A deterministic procurement insights report was calculated from ${formatNumber(summary.total_records)} source records, using creation dates from ${startDate} through ${endDate}. The source is California public procurement data for 2012–2015, not Saudi government procurement data.`
+    }
+
     const datePeriod = (startDate, endDate) => {
       if (startDate && endDate) {
         if (startDate === endDate) {
@@ -968,31 +1214,35 @@ function App() {
           : ` from ${startDate} through ${endDate}`
       }
 
-      const date = startDate || endDate
-
-      if (!date) {
+      if (!startDate && !endDate) {
         return isArabic
           ? ' \u0636\u0645\u0646 \u062c\u0645\u064a\u0639 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062a\u0627\u062d\u0629'
           : ' across all available dates'
       }
 
+      if (startDate) {
+        return isArabic
+          ? ` \u0627\u0628\u062a\u062f\u0627\u0621\u064b \u0645\u0646 ${startDate}`
+          : ` from ${startDate}`
+      }
+
       return isArabic
-        ? ` \u0627\u0628\u062a\u062f\u0627\u0621\u064b \u0645\u0646 ${date}`
-        : ` from ${date}`
+        ? ` \u062d\u062a\u0649 \u062a\u0627\u0631\u064a\u062e ${endDate}`
+        : ` through ${endDate}`
     }
 
     if (result.intent === 'overview') {
       return isArabic
-        ? `\u062a\u062a\u0636\u0645\u0646 \u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a ${formatNumber(data.total_records)} \u0628\u0646\u062f\u064b\u0627 \u0645\u0646 \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621\u060c \u0648${formatNumber(data.total_orders)} \u0623\u0645\u0631 \u0634\u0631\u0627\u0621 \u0645\u0645\u064a\u0632\u064b\u0627\u060c \u0628\u0625\u062c\u0645\u0627\u0644\u064a \u0625\u0646\u0641\u0627\u0642 \u0645\u0633\u062c\u0644 \u0642\u062f\u0631\u0647 ${formatAmount(data.total_spending)}.`
-        : `The dataset contains ${formatNumber(data.total_records)} procurement line items, ${formatNumber(data.total_orders)} distinct purchase orders, and total recorded spending of ${formatAmount(data.total_spending)}.`
+        ? `تتضمن مجموعة البيانات ${formatNumber(data.total_records)} سجلًا من سجلات المصدر، منها ${formatNumber(data.total_line_items)} بند مشتريات فعلي، و${formatNumber(data.total_orders)} هوية مركبة للمشتريات، بإجمالي إنفاق مسجل قدره ${formatAmount(data.total_spending)}.`
+        : `The dataset contains ${formatNumber(data.total_records)} source records, including ${formatNumber(data.total_line_items)} procurement line items, ${formatNumber(data.total_orders)} distinct procurement identities, and total recorded spending of ${formatAmount(data.total_spending)}.`
     }
 
     if (result.intent === 'orders_by_date') {
       const period = datePeriod(data.start_date, data.end_date)
 
       return isArabic
-        ? `\u0628\u0644\u063a \u0639\u062f\u062f \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621 \u0627\u0644\u0645\u0645\u064a\u0632\u0629 ${formatNumber(data.order_count)}${period}\u060c \u0648\u062a\u0634\u0645\u0644 ${formatNumber(data.line_item_count)} \u0628\u0646\u062f\u064b\u0627 \u0645\u0646 \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621.`
-        : `There are ${formatNumber(data.order_count)} distinct purchase orders${period}, covering ${formatNumber(data.line_item_count)} procurement line items.`
+        ? `بلغ عدد الهويات المركبة للمشتريات ${formatNumber(data.order_count)}${period}، ضمن ${formatNumber(data.record_count)} سجلًا من سجلات المصدر، منها ${formatNumber(data.line_item_count)} بند مشتريات فعلي.`
+        : `There are ${formatNumber(data.order_count)} distinct procurement identities${period}, across ${formatNumber(data.record_count)} source records including ${formatNumber(data.line_item_count)} procurement line items.`
     }
 
     if (result.intent === 'highest_spending_quarter') {
@@ -1016,8 +1266,8 @@ function App() {
       const quarter = Math.trunc(Number(row.quarter))
 
       return isArabic
-        ? `\u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0645\u062d\u062f\u062f \u0647\u0648 Q${quarter} \u0644\u0639\u0627\u0645 ${row.year}\u060c \u0628\u0625\u062c\u0645\u0627\u0644\u064a \u0625\u0646\u0641\u0627\u0642 \u0645\u0633\u062c\u0644 \u0642\u062f\u0631\u0647 ${formatAmount(row.total_spending)}\u060c \u0648\u064a\u0634\u0645\u0644 ${formatNumber(row.order_count)} \u0623\u0645\u0631 \u0634\u0631\u0627\u0621 \u0648${formatNumber(row.line_items)} \u0628\u0646\u062f\u064b\u0627.`
-        : (result.answer || `The selected quarter is Q${quarter} ${row.year}, with recorded spending of ${formatAmount(row.total_spending)}, across ${formatNumber(row.order_count)} purchase orders and ${formatNumber(row.line_items)} line items.`)
+        ? `\u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0645\u062d\u062f\u062f \u0647\u0648 Q${quarter} \u0644\u0639\u0627\u0645 ${row.year}\u060c \u0628\u0625\u062c\u0645\u0627\u0644\u064a \u0625\u0646\u0641\u0627\u0642 \u0645\u0633\u062c\u0644 \u0642\u062f\u0631\u0647 ${formatAmount(row.total_spending)}\u060c \u0648\u064a\u0634\u0645\u0644 ${formatNumber(row.order_count)} \u0647\u0648\u064a\u0629 \u0645\u0631\u0643\u0628\u0629 \u0648${formatNumber(row.line_items)} \u0628\u0646\u062f\u064b\u0627.`
+        : (result.answer || `The selected quarter is Q${quarter} ${row.year}, with recorded spending of ${formatAmount(row.total_spending)}, across ${formatNumber(row.order_count)} distinct procurement identities and ${formatNumber(row.line_items)} line items.`)
     }
 
     if (result.intent === 'category_details' && data.selected_category) {
@@ -1025,8 +1275,8 @@ function App() {
       const category = displayCategoryName(row.category, locale)
 
       return isArabic
-        ? `\u0627\u0644\u0641\u0626\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629 \u00ab${category}\u00bb \u062a\u0636\u0645 ${formatNumber(row.line_items)} \u0628\u0646\u062f\u064b\u0627 \u0636\u0645\u0646 ${formatNumber(row.order_count)} \u0623\u0645\u0631 \u0634\u0631\u0627\u0621 \u0645\u0645\u064a\u0632\u060c \u0628\u0625\u062c\u0645\u0627\u0644\u064a \u0625\u0646\u0641\u0627\u0642 \u0645\u0633\u062c\u0644 \u0642\u062f\u0631\u0647 ${formatAmount(row.total_spending)}.`
-        : `The selected category '${category}' contains ${formatNumber(row.line_items)} line items across ${formatNumber(row.order_count)} distinct purchase orders, with recorded spending of ${formatAmount(row.total_spending)}.`
+        ? `\u0627\u0644\u0641\u0626\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629 \u00ab${category}\u00bb \u062a\u0636\u0645 ${formatNumber(row.line_items)} \u0628\u0646\u062f\u064b\u0627 \u0636\u0645\u0646 ${formatNumber(row.order_count)} \u0647\u0648\u064a\u0629 \u0645\u0631\u0643\u0628\u0629\u060c \u0628\u0625\u062c\u0645\u0627\u0644\u064a \u0625\u0646\u0641\u0627\u0642 \u0645\u0633\u062c\u0644 \u0642\u062f\u0631\u0647 ${formatAmount(row.total_spending)}.`
+        : `The selected category '${category}' contains ${formatNumber(row.line_items)} line items across ${formatNumber(row.order_count)} distinct procurement identities, with recorded spending of ${formatAmount(row.total_spending)}.`
     }
 
     if (result.intent === 'top_categories') {
@@ -1036,8 +1286,16 @@ function App() {
 
       if (!rows.length) return t.noCategories
 
-      return isArabic
-        ? '\u062a\u0645 \u062a\u0631\u062a\u064a\u0628 \u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a \u0627\u0644\u0623\u0639\u0644\u0649 \u062d\u0633\u0628 \u0639\u062f\u062f \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621. \u062a\u0638\u0647\u0631 \u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0641\u0626\u0627\u062a \u0648\u0623\u0639\u062f\u0627\u062f \u0627\u0644\u0628\u0646\u0648\u062f \u0623\u062f\u0646\u0627\u0647.'
+      const sortBySpending = data.sort_by === 'total_spending'
+
+      if (isArabic) {
+        return sortBySpending
+          ? '\u062a\u0645 \u062a\u0631\u062a\u064a\u0628 \u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a \u062a\u0646\u0627\u0632\u0644\u064a\u064b\u0627 \u062d\u0633\u0628 \u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0625\u0646\u0641\u0627\u0642. \u062a\u0638\u0647\u0631 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0641\u0626\u0627\u062a \u0648\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0623\u062f\u0646\u0627\u0647.'
+          : '\u062a\u0645 \u062a\u0631\u062a\u064a\u0628 \u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a \u062a\u0646\u0627\u0632\u0644\u064a\u064b\u0627 \u062d\u0633\u0628 \u0639\u062f\u062f \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621. \u062a\u0638\u0647\u0631 \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0641\u0626\u0627\u062a \u0648\u0623\u0639\u062f\u0627\u062f \u0627\u0644\u0628\u0646\u0648\u062f \u0623\u062f\u0646\u0627\u0647.'
+      }
+
+      return sortBySpending
+        ? 'The top procurement categories are ranked by total spending. Category names and spending amounts are listed below.'
         : 'The top procurement categories are ranked by number of line items. Category names and item counts are listed below.'
     }
 
@@ -1055,8 +1313,8 @@ function App() {
       const period = datePeriod(data.start_date, data.end_date)
 
       return isArabic
-        ? `تم ترتيب بنود المشتريات الأكثر تكراراً${period} حسب عدد سجلات البنود في البيانات، وليس حسب الكميات الفعلية المشتراة. ويظهر عدد أوامر الشراء المميزة لكل بند للمقارنة.`
-        : `The most frequently appearing procurement line items${period} are ranked by line-item record count, not physical purchase quantity. Distinct purchase order counts are shown for context.`
+        ? `تم ترتيب بنود المشتريات الأكثر تكراراً${period} حسب عدد سجلات البنود في البيانات، وليس حسب الكميات الفعلية المشتراة. ويظهر عدد هويات المشتريات المركبة لكل بند للمقارنة.`
+        : `The most frequently appearing procurement line items${period} are ranked by line-item record count, not physical purchase quantity. Distinct procurement identity counts are shown for context.`
     }
 
     return isArabic ? t.noAnswer : (result.answer || t.noAnswer)
@@ -1160,8 +1418,10 @@ function App() {
           <div className="metric-grid">
             <MetricCard
               label={t.records}
-              value={loading || dateLoading ? null : (orderStats?.line_item_count ?? dashboard?.overview.total_records)}
-              detail={t.recordsShort}
+              value={loading || dateLoading ? null : (orderStats?.line_item_count ?? dashboard?.overview.total_line_items)}
+              detail={loading || dateLoading
+                ? t.loading
+                : `${t.recordsShort}: ${formatNumber(orderStats?.record_count ?? dashboard?.overview.total_records)}`}
               icon="fileText"
               accent="metric-blue"
             />
@@ -1253,14 +1513,14 @@ function App() {
                       <div className="spend-kpi-top">
                         <span className="spend-kpi-icon"><UiIcon name="clipboardList" size={17} /></span>
                         <span className="spend-kpi-label">
-                          {isArabic ? '\u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621' : 'Purchase orders'}
+                          {isArabic ? '\u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629' : 'Procurement identities'}
                         </span>
                       </div>
 
                       <strong>{formatNumber(quarterlyOrderTotal)}</strong>
 
                       <small>
-                        {isArabic ? '\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629' : 'Orders in selected period'}
+                        {isArabic ? '\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0641\u064a \u0627\u0644\u0641\u062a\u0631\u0629' : 'Procurement identities in selected period'}
                       </small>
                     </div>
 
@@ -2007,7 +2267,7 @@ function App() {
                     </div>
 
                     <span className="planner-badge">
-                      {message.result?.planner === 'openai' ? t.model : t.rules}
+                      {message.result?.planner === 'ollama' ? t.model : t.rules}
                     </span>
                   </div>
 
@@ -2020,7 +2280,7 @@ function App() {
                   {message.result && renderAskFacts(message.result)}
 
                   <div className="answer-footnote">
-                    {t.planner}: {message.result?.planner || t.rules}
+                    {t.planner}: {message.result?.planner === 'ollama' ? t.model : t.rules}
                     {' ? '}
                     {message.result?.intent || message.intent || '?'}
                   </div>

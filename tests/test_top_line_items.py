@@ -84,6 +84,8 @@ def test_top_line_items_helper_builds_normalized_read_only_pipeline():
     assert match["Creation_Date_BSON"] == filters["Creation_Date_BSON"]
     assert match["Item Name"] == {"$type": "string"}
     assert match["Purchase Order Number"] == {"$type": "string"}
+    assert match["Supplier Code"] == {"$type": "number"}
+    assert match["Department Name"] == {"$type": "string"}
 
     set_stage = pipeline[1]["$set"]
     assert set_stage["_normalized_item_name"] == {
@@ -99,7 +101,13 @@ def test_top_line_items_helper_builds_normalized_read_only_pipeline():
     group = pipeline[3]["$group"]
     assert group["_id"] == "$_normalized_item_name"
     assert group["line_item_count"] == {"$sum": 1}
-    assert group["orders"] == {"$addToSet": "$Purchase Order Number"}
+    assert group["orders"] == {
+        "$addToSet": {
+            "purchase_order_number": "$Purchase Order Number",
+            "supplier_code": "$Supplier Code",
+            "department_name": "$Department Name",
+        }
+    }
 
     projection = pipeline[4]["$project"]
     assert projection["order_count"] == {"$size": "$orders"}
