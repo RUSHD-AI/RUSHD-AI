@@ -304,3 +304,28 @@ def test_session_limit_evicts_least_recently_used():
 def test_invalid_store_limits_are_rejected(kwargs, message):
     with pytest.raises(ValueError, match=message):
         ConversationStore(**kwargs)
+
+def test_explainability_is_retained_and_defensively_copied():
+    store = ConversationStore()
+    explanation = {
+        "evidence": [{"metric": "orders", "value": 7}],
+        "limitations": ["Illustrative limitation."],
+    }
+
+    conversation_id, turn_count, reset = store.record_exchange(
+        None,
+        "How many orders?",
+        "There were 7 orders.",
+        "orders_by_date",
+        explainability=explanation,
+    )
+
+    assert turn_count == 1
+    assert reset is False
+
+    explanation["evidence"][0]["value"] = 99
+    messages = store.get_messages(conversation_id)
+    assert messages[-1]["explainability"]["evidence"][0]["value"] == 7
+
+    messages[-1]["explainability"]["evidence"][0]["value"] = 1
+    assert store.get_messages(conversation_id)[-1]["explainability"]["evidence"][0]["value"] == 7

@@ -662,4 +662,305 @@ test('10 - Procurement insights report renders in English and Arabic', async ({ 
   await expect(insightReport).toContainText('جودة البيانات المالية');
 });
 
+
+
+  test('11 - Explainability panel renders bilingually and restores from server history', async ({ page }) => {
+    await waitForDashboard(page)
+
+    const explanation = {
+      version: '1.0',
+      question_interpretation: {
+        question: 'Show procurement overview',
+        effective_intent: 'overview',
+        context_applied: false,
+        context_source: 'none',
+      },
+      analysis_plan: {
+        effective_intent: 'overview',
+        planner_source: 'rules',
+        plan_origin: 'planner',
+        date_range: null,
+        applied_filters: {},
+      },
+      data_provenance: {
+        source_type: 'mongodb_collection',
+        database: 'procurement_ai',
+        collection: 'procurements',
+        date_field: null,
+        amount_field: 'Total_Price_Cleaned_BSON',
+        order_identity_fields: [
+          'Purchase Order Number',
+          'Supplier Code',
+          'Department Name',
+        ],
+        category_field_priority: [],
+        item_name_field: null,
+      },
+      evidence: [
+        { metric: 'procurement_records', value: 346018, unit: 'records', source_path: 'total_records' },
+        { metric: 'line_items', value: 345988, unit: 'line_items', source_path: 'total_line_items' },
+        { metric: 'distinct_procurement_identities', value: 204157, unit: 'identities', source_path: 'total_orders' },
+        { metric: 'total_recorded_spending', value: 151243580498.2, unit: 'currency_amount', source_path: 'total_spending' },
+      ],
+      result_explanation: {
+        method_code: 'dataset_overview',
+        primary_metric: 'total_recorded_spending_and_dataset_counts',
+        order_identity_fields: [
+          'Purchase Order Number',
+          'Supplier Code',
+          'Department Name',
+        ],
+      },
+      recommendations: [],
+      limitations: ['recorded_spending_is_not_a_savings_estimate'],
+    }
+
+    const conversationId = 'b34d971f-0baf-4f6f-8d50-3a8e4a3e50f1'
+    const answer = 'Procurement overview returned.'
+    const data = {
+      total_records: 346018,
+      total_line_items: 345988,
+      total_orders: 204157,
+      total_spending: 151243580498.2,
+    }
+    const serverMessages = []
+
+    await page.route('**/api/ask', async (route) => {
+      if (route.request().method() !== 'POST') {
+        await route.continue()
+        return
+      }
+
+      const requestBody = route.request().postDataJSON()
+      serverMessages.push(
+        { role: 'user', content: requestBody.question },
+        {
+          role: 'assistant',
+          content: answer,
+          intent: 'overview',
+          explainability: explanation,
+        },
+      )
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          question: requestBody.question,
+          intent: 'overview',
+          planner: 'rules',
+          answer,
+          data,
+          explainability: explanation,
+          conversation_id: conversationId,
+          turn_count: 1,
+          messages: serverMessages,
+        }),
+      })
+    })
+
+    await page.route('**/api/conversations/**', async (route) => {
+      if (route.request().method() !== 'GET') {
+        await route.continue()
+        return
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          conversation_id: conversationId,
+          messages: serverMessages,
+        }),
+      })
+    })
+
+    await submitQuestion(page, 'Show procurement overview')
+
+    const assistant = page.locator('.conversation-assistant-message').first()
+    const panel = assistant.locator('.explainability-panel')
+
+    await expect(panel).toBeVisible()
+    await expect(panel.locator('summary')).toContainText('How RUSHD reached this result')
+    await panel.locator('summary').click()
+    await expect(panel).toContainText('Procurement records')
+    await expect(panel).toContainText('346,018')
+    await expect(panel).toContainText('Data source and fields')
+    await expect(panel).toContainText('procurements')
+
+    await page.locator('.language-button').click()
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    await expect(panel.locator('summary')).toContainText('\u0643\u064a\u0641 \u062a\u0648\u0635\u0644 RUSHD')
+    await expect(panel).toContainText('\u0633\u062c\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a')
+    await expect(panel).toContainText('\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u062d\u0642\u0648\u0644')
+
+    // Remove the local rich-result cache to verify server-history restoration.
+    await page.evaluate(() => {
+      sessionStorage.removeItem('rushd_ai_conversation_messages')
+    })
+
+    await page.reload({ waitUntil: 'domcontentloaded', timeout: 45000 })
+
+    const restoredAssistant = page.locator('.conversation-assistant-message').first()
+    const restoredPanel = restoredAssistant.locator('.explainability-panel')
+
+    await expect(restoredAssistant).toBeVisible({ timeout: 90000 })
+    await expect(restoredPanel).toBeVisible({ timeout: 30000 })
+    await expect(restoredPanel.locator('summary')).toContainText('How RUSHD reached this result')
+    await restoredPanel.locator('summary').click()
+    await expect(restoredPanel).toContainText('346,018')
+    await expect(restoredPanel).toContainText('procurements')
+  })
+
+
+  test('12 - Explainability translates spending ranking labels in English and Arabic', async ({ page }) => {
+    await waitForDashboard(page)
+
+    const conversationId = 'f47d8e31-22ae-4e59-9d1a-87d0e5b4c612'
+    const answer = 'Categories ranked by recorded spending.'
+    const explanation = {
+      version: '1.0',
+      question_interpretation: {
+        question: 'Show categories ranked by total spending',
+        effective_intent: 'top_categories',
+        context_applied: false,
+        context_source: 'none',
+      },
+      analysis_plan: {
+        effective_intent: 'top_categories',
+        planner_source: 'rules',
+        plan_origin: 'planner',
+        date_range: null,
+        date_scope: null,
+        applied_filters: { sort_by: 'total_spending' },
+        sort_by: 'total_spending',
+        limit: 10,
+      },
+      data_provenance: {
+        source_type: 'mongodb_collection',
+        database: 'procurement_ai',
+        collection: 'procurements',
+        date_field: null,
+        amount_field: 'Total_Price_Cleaned_BSON',
+        order_identity_fields: [
+          'Purchase Order Number',
+          'Supplier Code',
+          'Department Name',
+        ],
+        category_field_priority: ['Commodity Title', 'Family Title'],
+        item_name_field: null,
+      },
+      evidence: [
+        {
+          metric: 'ranked_category',
+          value: 'Gasoline or Petrol',
+          unit: 'category',
+          source_path: 'top_categories[0]',
+          details: {
+            rank: 1,
+            line_items: 12,
+            order_count: 8,
+            total_spending: 1250,
+          },
+        },
+      ],
+      result_explanation: {
+        method_code: 'category_grouping_and_ranking',
+        primary_metric: 'total_spending',
+        order_identity_fields: [],
+      },
+      recommendations: [],
+      limitations: [],
+    }
+
+    const data = {
+      top_categories: [
+        {
+          category: 'Gasoline or Petrol',
+          line_items: 12,
+          order_count: 8,
+          total_spending: 1250,
+        },
+      ],
+      sort_by: 'total_spending',
+    }
+
+    const messages = []
+
+    await page.route('**/api/ask', async (route) => {
+      if (route.request().method() !== 'POST') {
+        await route.continue()
+        return
+      }
+
+      const requestBody = route.request().postDataJSON()
+      messages.push(
+        { role: 'user', content: requestBody.question },
+        {
+          role: 'assistant',
+          content: answer,
+          intent: 'top_categories',
+          explainability: explanation,
+        },
+      )
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          question: requestBody.question,
+          intent: 'top_categories',
+          planner: 'rules',
+          answer,
+          data,
+          explainability: explanation,
+          conversation_id: conversationId,
+          turn_count: 1,
+          conversation_reset: false,
+          messages,
+        }),
+      })
+    })
+
+    await page.route('**/api/conversations/**', async (route) => {
+      if (route.request().method() !== 'GET') {
+        await route.continue()
+        return
+      }
+
+      await route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({
+          conversation_id: conversationId,
+          messages,
+        }),
+      })
+    })
+
+    await submitQuestion(page, 'Show categories ranked by total spending')
+
+    const panel = page
+      .locator('.conversation-assistant-message')
+      .first()
+      .locator('.explainability-panel')
+
+    await panel.locator('summary').click()
+
+    await expect(panel).toContainText('Ranking')
+    await expect(panel).toContainText('Recorded amount')
+    await expect(panel).not.toContainText('total_spending')
+    await expect(panel).toContainText('Gasoline or Petrol')
+
+    await page.locator('.language-button').click()
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
+    await expect(panel).toContainText('\u0627\u0644\u0645\u0628\u0644\u063a \u0627\u0644\u0645\u0633\u062c\u0644')
+    await expect(panel).toContainText('\u0627\u0644\u0628\u0646\u0632\u064a\u0646 (\u0648\u0642\u0648\u062f \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a)')
+    await expect(panel).not.toContainText('Gasoline or Petrol')
+    await expect(panel).not.toContainText('total_spending')
+  })
+
 });

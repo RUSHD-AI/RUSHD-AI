@@ -1452,6 +1452,383 @@ def _procurement_insights(collection: Collection) -> dict:
     }
 
 
+
+def _build_explainability(
+    question: str,
+    intent: str,
+    planner_source: str,
+    plan: dict,
+    data: dict,
+    context: Optional[ExplorerContext],
+    context_source: str,
+    plan_origin: str,
+) -> dict:
+    """Build a verifiable explanation from the effective plan and query result."""
+    date_intents = {
+        "orders_by_date", "top_line_items", "quarter_details",
+        "highest_spending_quarter", "procurement_insights",
+    }
+    amount_intents = {
+        "overview", "procurement_insights", "highest_spending_quarter",
+        "quarter_details", "top_categories", "category_details",
+    }
+    category_intents = {"top_categories", "category_details"}
+    identity_intents = {
+        "overview", "orders_by_date", "highest_spending_quarter",
+        "quarter_details", "top_categories", "top_line_items",
+        "category_details", "procurement_insights",
+    }
+
+    def add_evidence(metric, value, unit, source_path, **details):
+        if value is None:
+            return
+        item = {
+            "metric": metric,
+            "value": _json_safe(value),
+            "unit": unit,
+            "source_path": source_path,
+        }
+        if details:
+            item["details"] = _json_safe(details)
+        evidence.append(item)
+
+    date_filtered_intents = {"orders_by_date", "top_line_items"}
+    start_date = (
+        data.get("start_date", plan.get("start_date"))
+        if intent in date_filtered_intents else None
+    )
+    end_date = (
+        data.get("end_date", plan.get("end_date"))
+        if intent in date_filtered_intents else None
+    )
+
+    date_range = None
+    if intent in date_filtered_intents and (
+        start_date is not None or end_date is not None
+    ):
+        date_range = {
+            "start": _json_safe(start_date),
+            "end": _json_safe(end_date),
+            "field": DATE_FIELD,
+            "end_inclusive": True,
+        }
+
+    selected_context = (
+        context.model_dump(exclude_none=True) if context is not None else None
+    )
+
+    date_scope = None
+    if date_range is not None:
+        date_scope = {"type": "date_range_filter", **date_range}
+    elif intent == "quarter_details":
+        selected_quarter = data.get("selected_quarter") or {}
+        date_scope = {
+            "type": "selected_calendar_quarter",
+            "year": selected_quarter.get("year"),
+            "quarter": selected_quarter.get("quarter"),
+            "field": DATE_FIELD,
+        }
+    elif intent == "highest_spending_quarter":
+        date_scope = {
+            "type": "all_available_calendar_quarters",
+            "field": DATE_FIELD,
+            "quarters_compared": len(data.get("quarters", [])),
+        }
+    elif intent == "procurement_insights":
+        summary = data.get("summary", {})
+        date_scope = {
+            "type": "all_available_creation_dates",
+            "field": DATE_FIELD,
+            "earliest": summary.get("earliest_creation_date"),
+            "latest": summary.get("latest_creation_date"),
+        }
+    elif intent in date_intents:
+        date_scope = {
+            "type": "all_available_creation_dates",
+            "field": DATE_FIELD,
+        }
+
+    applied_filters = {}
+    if date_range is not None:
+        applied_filters["date_range"] = date_range
+    if intent == "category_details":
+        applied_filters["category"] = (
+            selected_context.get("category")
+            if selected_context and selected_context.get("type") == "category"
+            else plan.get("category")
+        )
+    if intent == "top_categories":
+        applied_filters["sort_by"] = data.get(
+            "sort_by", plan.get("sort_by", "line_items")
+        )
+    if selected_context is not None:
+        applied_filters["selected_context"] = selected_context
+
+    evidence = []
+    recommendations = []
+    limitations = []
+
+    method_codes = {
+        "overview": "dataset_overview",
+        "procurement_insights": "multi_dimension_procurement_report",
+        "orders_by_date": "date_filtered_distinct_identity_count",
+        "highest_spending_quarter": "quarterly_spending_comparison",
+        "quarter_details": "selected_quarter_aggregation",
+        "top_categories": "category_grouping_and_ranking",
+        "top_line_items": "normalized_item_name_record_ranking",
+        "category_details": "selected_category_aggregation",
+    }
+    primary_metrics = {
+        "overview": "total_recorded_spending_and_dataset_counts",
+        "procurement_insights": "financial_quality_and_procurement_patterns",
+        "orders_by_date": "distinct_procurement_identity_count",
+        "highest_spending_quarter": "total_recorded_spending",
+        "quarter_details": "quarterly_spending_or_activity",
+        "top_categories": data.get("sort_by", "line_items"),
+        "top_line_items": "line_item_record_count",
+        "category_details": "category_line_items_and_recorded_spending",
+    }
+
+    if intent == "overview":
+        add_evidence("procurement_records", data.get("total_records"),
+                     "records", "total_records")
+        add_evidence("line_items", data.get("total_line_items"),
+                     "line_items", "total_line_items")
+        add_evidence("distinct_procurement_identities", data.get("total_orders"),
+                     "identities", "total_orders")
+        add_evidence("total_recorded_spending", data.get("total_spending"),
+                     "currency_amount", "total_spending")
+
+    elif intent == "orders_by_date":
+        add_evidence("procurement_records", data.get("record_count"),
+                     "records", "record_count")
+        add_evidence("distinct_procurement_identities", data.get("order_count"),
+                     "identities", "order_count")
+        add_evidence("line_items", data.get("line_item_count"),
+                     "line_items", "line_item_count")
+
+    elif intent in {"highest_spending_quarter", "quarter_details"}:
+        quarter = (
+            data.get("highest_spending_quarter")
+            if intent == "highest_spending_quarter"
+            else data.get("selected_quarter")
+        )
+        if quarter:
+            label = f"Q{quarter['quarter']} {quarter['year']}"
+            add_evidence("quarter", label, "quarter", "quarter")
+            add_evidence("total_recorded_spending", quarter.get("total_spending"),
+                         "currency_amount", "quarter.total_spending")
+            add_evidence("distinct_procurement_identities", quarter.get("order_count"),
+                         "identities", "quarter.order_count")
+            add_evidence("line_items", quarter.get("line_items"),
+                         "line_items", "quarter.line_items")
+        if intent == "highest_spending_quarter":
+            add_evidence("quarters_compared", len(data.get("quarters", [])),
+                         "quarters", "quarters")
+
+    elif intent == "top_categories":
+        rows = data.get("top_categories", [])
+        add_evidence("categories_returned", len(rows), "categories",
+                     "top_categories")
+        for rank, row in enumerate(rows, start=1):
+            add_evidence(
+                "ranked_category",
+                row.get("category"),
+                "category",
+                f"top_categories[{rank - 1}]",
+                rank=rank,
+                line_items=row.get("line_items"),
+                order_count=row.get("order_count"),
+                total_spending=row.get("total_spending"),
+            )
+
+    elif intent == "category_details":
+        row = data.get("selected_category") or {}
+        add_evidence("category", row.get("category"), "category",
+                     "selected_category.category")
+        add_evidence("line_items", row.get("line_items"), "line_items",
+                     "selected_category.line_items")
+        add_evidence("distinct_procurement_identities", row.get("order_count"),
+                     "identities", "selected_category.order_count")
+        add_evidence("total_recorded_spending", row.get("total_spending"),
+                     "currency_amount", "selected_category.total_spending")
+
+    elif intent == "top_line_items":
+        rows = data.get("top_line_items", [])
+        add_evidence("items_returned", len(rows), "items", "top_line_items")
+        for rank, row in enumerate(rows, start=1):
+            add_evidence(
+                "ranked_line_item",
+                row.get("item_name"),
+                "item",
+                f"top_line_items[{rank - 1}]",
+                rank=rank,
+                line_item_record_count=row.get("line_item_count"),
+                order_count=row.get("order_count"),
+            )
+
+    elif intent == "procurement_insights":
+        summary = data.get("summary", {})
+        quality = data.get("data_quality", {})
+        suppliers = data.get("supplier_analysis", {})
+        highlights = data.get("highlights", {})
+
+        for key, metric, unit in (
+            ("total_records", "procurement_records", "records"),
+            ("total_orders", "distinct_procurement_identities", "identities"),
+            ("total_line_items", "line_items", "line_items"),
+            ("positive_spending", "positive_recorded_amounts", "currency_amount"),
+            ("negative_amounts_total", "negative_recorded_amounts", "currency_amount"),
+            ("net_recorded_amount", "net_recorded_amount", "currency_amount"),
+        ):
+            add_evidence(metric, summary.get(key), unit, f"summary.{key}")
+
+        for key, metric in (
+            ("priced_records", "priced_records"),
+            ("missing_amount_records", "missing_amount_records"),
+            ("positive_records", "positive_records"),
+            ("negative_records", "negative_records"),
+            ("zero_records", "zero_amount_records"),
+        ):
+            add_evidence(metric, quality.get(key), "records",
+                         f"data_quality.{key}")
+
+        add_evidence(
+            "supplier_count", suppliers.get("supplier_count"),
+            "suppliers", "supplier_analysis.supplier_count"
+        )
+        concentration = suppliers.get("top_10_positive_spending_share_pct")
+        add_evidence(
+            "top_10_supplier_positive_spending_share",
+            concentration, "percent",
+            "supplier_analysis.top_10_positive_spending_share_pct",
+            denominator="eligible suppliers' positive recorded spending",
+        )
+
+        for key, metric in (
+            ("highest_net_recorded_quarter", "highest_net_recorded_quarter"),
+            ("largest_quarterly_increase", "largest_quarterly_increase"),
+            ("largest_quarterly_decrease", "largest_quarterly_decrease"),
+        ):
+            row = highlights.get(key)
+            if row:
+                add_evidence(metric, {
+                    "year": row.get("year"),
+                    "quarter": row.get("quarter"),
+                    "total_spending": row.get("total_spending"),
+                    "change_amount": row.get("change_amount"),
+                    "change_pct": row.get("change_pct"),
+                }, "quarterly_result", f"highlights.{key}")
+
+        missing_count = quality.get("missing_amount_records", 0) or 0
+        negative_count = quality.get("negative_records", 0) or 0
+
+        if missing_count > 0:
+            recommendations.append({
+                "code": "review_records_with_missing_amounts",
+                "evidence_metrics": ["missing_amount_records"],
+            })
+        if negative_count > 0:
+            recommendations.append({
+                "code": "review_negative_amount_records_in_business_context",
+                "evidence_metrics": ["negative_records", "negative_recorded_amounts"],
+            })
+        if concentration is not None:
+            recommendations.append({
+                "code": "interpret_supplier_concentration_with_market_context",
+                "evidence_metrics": ["top_10_supplier_positive_spending_share"],
+            })
+
+        limitations.extend([
+            "negative_amounts_do_not_establish_misconduct_or_error",
+            "supplier_concentration_is_descriptive_not_a_risk_finding",
+            "no_external_price_benchmark_or_savings_estimate_used",
+        ])
+
+    if intent in date_intents:
+        limitations.extend([
+            "creation_date_is_the_time_dimension",
+            "purchase_date_is_not_used_due_to_known_data_quality_issues",
+        ])
+
+    if intent == "top_line_items":
+        limitations.append("line_item_record_count_is_not_physical_quantity")
+
+    if intent in {"overview", "top_categories", "category_details",
+                  "highest_spending_quarter", "quarter_details"}:
+        limitations.append("recorded_spending_is_not_a_savings_estimate")
+
+    if not evidence or (
+        intent == "highest_spending_quarter"
+        and not data.get("highest_spending_quarter")
+    ) or (
+        intent == "top_categories"
+        and not data.get("top_categories")
+    ) or (
+        intent == "top_line_items"
+        and not data.get("top_line_items")
+    ):
+        limitations.append("no_matching_result_rows")
+
+    analysis_plan = {
+        "effective_intent": intent,
+        "planner_source": planner_source,
+        "plan_origin": plan_origin,
+        "date_range": date_range,
+        "date_scope": date_scope,
+        "applied_filters": applied_filters,
+    }
+    if intent == "top_categories":
+        analysis_plan["sort_by"] = data.get("sort_by", "line_items")
+        analysis_plan["limit"] = 10
+    elif intent == "top_line_items":
+        analysis_plan["limit"] = 10
+        analysis_plan["ranking_metric"] = "line_item_record_count"
+    elif intent == "procurement_insights":
+        analysis_plan["limits"] = {
+            "top_suppliers": 10,
+            "top_departments": 5,
+            "top_categories": 5,
+        }
+
+    provenance = {
+        "source_type": "mongodb_collection",
+        "database": DATABASE_NAME,
+        "collection": COLLECTION_NAME,
+        "date_field": DATE_FIELD if intent in date_intents else None,
+        "amount_field": AMOUNT_FIELD if intent in amount_intents else None,
+        "order_identity_fields": (
+            list(ORDER_IDENTITY_FIELDS) if intent in identity_intents else []
+        ),
+        "category_field_priority": (
+            list(CATEGORY_FIELDS) if intent in category_intents else []
+        ),
+        "item_name_field": ITEM_NAME_FIELD if intent == "top_line_items" else None,
+    }
+
+    return {
+        "version": "1.0",
+        "question_interpretation": {
+            "question": question,
+            "effective_intent": intent,
+            "context_applied": context is not None,
+            "context_source": context_source,
+        },
+        "analysis_plan": analysis_plan,
+        "data_provenance": provenance,
+        "evidence": evidence,
+        "result_explanation": {
+            "method_code": method_codes.get(intent, "deterministic_analytics"),
+            "primary_metric": primary_metrics.get(intent, "returned_analytics"),
+            "order_identity_fields": (
+                list(ORDER_IDENTITY_FIELDS) if intent in identity_intents else []
+            ),
+        },
+        "recommendations": recommendations,
+        "limitations": list(dict.fromkeys(limitations)),
+    }
+
+
 @app.get("/")
 def root():
     return {
@@ -1594,6 +1971,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
     previous_context, _ = conversation_store.peek(request.conversation_id)
 
     plan, planner_source = plan_question(request.question)
+    plan_origin = "planner"
 
     # A year-only follow-up can inherit only the immediately preceding
     # successful orders-by-date question.
@@ -1606,6 +1984,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
         if follow_up_plan is not None:
             plan = follow_up_plan
             planner_source = "rules"
+            plan_origin = "date_follow_up_rules"
 
     intent = plan["intent"]
 
@@ -1644,7 +2023,14 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
     next_context = None
     clear_context = False
 
+    context_source = (
+        "dashboard_selection" if request.context is not None
+        else "conversation_memory" if context_from_memory
+        else "none"
+    )
+
     if use_context:
+        plan_origin = "context_override"
         next_context = context.model_dump(exclude_none=True)
 
         if context.type == "quarter":
@@ -1972,7 +2358,18 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             ),
         )
 
-    # Create/update the session only after the answer succeeds.
+    explainability = _build_explainability(
+        question=request.question,
+        intent=intent,
+        planner_source=planner_source,
+        plan=plan,
+        data=data,
+        context=context if use_context else None,
+        context_source=context_source if use_context else "none",
+        plan_origin=plan_origin,
+    )
+
+    # Create/update the session only after the answer and explanation succeed.
     conversation_id, turn_count, conversation_reset = (
         conversation_store.record_exchange(
             conversation_id=request.conversation_id,
@@ -1981,6 +2378,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
             intent=intent,
             active_context=next_context,
             clear_context=clear_context,
+            explainability=explainability,
         )
     )
 
@@ -1992,6 +2390,7 @@ def ask(request: AskRequest, collection: Collection = Depends(get_collection)):
         "planner": planner_source,
         "answer": answer,
         "data": _json_safe(data),
+        "explainability": _json_safe(explainability),
         "time_dimension": DATE_FIELD,
         "conversation_id": conversation_id,
         "conversation_reset": conversation_reset,

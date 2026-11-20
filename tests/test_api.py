@@ -450,6 +450,51 @@ def test_ask_overview_returns_answer(api_client, monkeypatch):
     assert "12,345.50" in data["answer"]
 
 
+def test_ask_explainability_is_returned_and_restored(api_client, monkeypatch):
+    client, _ = api_client
+
+    monkeypatch.setattr(
+        main,
+        "plan_question",
+        lambda question: ({"intent": "overview"}, "test"),
+    )
+    monkeypatch.setattr(main, "_order_count", lambda collection, filters: 204157)
+    monkeypatch.setattr(main, "_line_item_count", lambda collection, filters=None: 345988)
+    monkeypatch.setattr(main, "_spending_total", lambda collection, filters: 12345.5)
+
+    response = client.post(
+        "/api/ask",
+        json={"question": "Show procurement overview"},
+    )
+
+    assert response.status_code == 200
+    payload = response.json()
+    explanation = payload["explainability"]
+
+    assert explanation["version"] == "1.0"
+    assert explanation["question_interpretation"]["effective_intent"] == "overview"
+    assert explanation["analysis_plan"]["effective_intent"] == "overview"
+    assert explanation["analysis_plan"]["plan_origin"] == "planner"
+    assert explanation["data_provenance"]["source_type"] == "mongodb_collection"
+
+    evidence = {
+        item["metric"]: item["value"]
+        for item in explanation["evidence"]
+    }
+    assert evidence["procurement_records"] == 346018
+    assert evidence["line_items"] == 345988
+    assert evidence["distinct_procurement_identities"] == 204157
+    assert evidence["total_recorded_spending"] == 12345.5
+
+    assert payload["messages"][-1]["explainability"] == explanation
+
+    history = client.get(
+        f"/api/conversations/{payload['conversation_id']}"
+    )
+    assert history.status_code == 200
+    assert history.json()["messages"][-1]["explainability"] == explanation
+
+
 
 def test_ask_remembers_highest_spending_quarter_for_follow_up(
     api_client,
@@ -459,7 +504,14 @@ def test_ask_remembers_highest_spending_quarter_for_follow_up(
 
     plans = iter([
         ({"intent": "highest_spending_quarter"}, "test"),
-        ({"intent": "unknown"}, "test"),
+        (
+            {
+                "intent": "unknown",
+                "start_date": "2020-01-01",
+                "end_date": "2020-12-31",
+            },
+            "test",
+        ),
     ])
 
     monkeypatch.setattr(
@@ -504,6 +556,10 @@ def test_ask_remembers_highest_spending_quarter_for_follow_up(
     assert first_data["turn_count"] == 1
     assert first_data["data"]["highest_spending_quarter"]["quarter"] == 2
 
+    first_plan = first_data["explainability"]["analysis_plan"]
+    assert first_plan["date_range"] is None
+    assert first_plan["date_scope"]["type"] == "all_available_calendar_quarters"
+
     conversation_id = first_data["conversation_id"]
 
     second = client.post(
@@ -529,6 +585,20 @@ def test_ask_remembers_highest_spending_quarter_for_follow_up(
     assert selected["quarter"] == 2
     assert selected["order_count"] == 5
     assert "5 distinct procurement identities" in second_data["answer"]
+
+    followup_explanation = second_data["explainability"]
+    followup_plan = followup_explanation["analysis_plan"]
+
+    assert followup_explanation["question_interpretation"]["context_applied"] is True
+    assert followup_explanation["question_interpretation"]["context_source"] == "conversation_memory"
+    assert followup_plan["date_range"] is None
+    assert "date_range" not in followup_plan["applied_filters"]
+    assert followup_plan["date_scope"] == {
+        "type": "selected_calendar_quarter",
+        "year": 2014,
+        "quarter": 2,
+        "field": main.DATE_FIELD,
+    }
 
     assert len(second_data["messages"]) == 4
     assert second_data["messages"][0]["role"] == "user"

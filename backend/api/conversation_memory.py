@@ -1,5 +1,6 @@
 """Temporary, bounded conversational memory for RUSHD AI."""
 
+from copy import deepcopy
 from threading import RLock
 from time import monotonic
 from typing import Any, Callable, Optional
@@ -149,18 +150,23 @@ class ConversationStore:
         active_context: Optional[dict[str, Any]],
         clear_context: bool,
         now: float,
+        explainability: Optional[dict[str, Any]],
     ) -> int:
         """Append a successful exchange while the store lock is held."""
+        assistant_message = {
+            "role": "assistant",
+            "content": answer,
+            "intent": intent,
+        }
+        if explainability is not None:
+            assistant_message["explainability"] = deepcopy(explainability)
+
         session["messages"].extend([
             {
                 "role": "user",
                 "content": question,
             },
-            {
-                "role": "assistant",
-                "content": answer,
-                "intent": intent,
-            },
+            assistant_message,
         ])
 
         if len(session["messages"]) > self.max_messages:
@@ -185,6 +191,7 @@ class ConversationStore:
         intent: str,
         active_context: Optional[dict[str, Any]] = None,
         clear_context: bool = False,
+        explainability: Optional[dict[str, Any]] = None,
     ) -> int:
         """Record one successful user/assistant exchange."""
         key = str(conversation_id)
@@ -204,6 +211,7 @@ class ConversationStore:
                 active_context,
                 clear_context,
                 now,
+                explainability,
             )
 
     def record_exchange(
@@ -214,6 +222,7 @@ class ConversationStore:
         intent: str,
         active_context: Optional[dict[str, Any]] = None,
         clear_context: bool = False,
+        explainability: Optional[dict[str, Any]] = None,
     ) -> tuple[str, int, bool]:
         """
         Atomically open/create a session and record a successful exchange.
@@ -253,6 +262,7 @@ class ConversationStore:
                 active_context,
                 clear_context,
                 now,
+                explainability,
             )
 
             return actual_id, turn_count, reset
@@ -273,10 +283,7 @@ class ConversationStore:
             if session is None:
                 return []
 
-            return [
-                dict(message)
-                for message in session["messages"]
-            ]
+            return deepcopy(session["messages"])
 
     def session_count(self) -> int:
         """Return the number of currently active sessions."""

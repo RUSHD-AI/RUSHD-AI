@@ -83,6 +83,55 @@ const copy = {
     source: 'Data source',
     askContext: 'Question context',
     askContextHint: 'RUSHD will use this selection when your question refers to it.',
+
+    explainabilityTitle: 'How RUSHD reached this result',
+    explainabilityHint: 'Interpretation, method, evidence and limitations',
+    explainabilityInterpretation: 'Question interpretation',
+    explainabilityPlan: 'Executed analysis plan',
+    explainabilityEvidence: 'Evidence from the returned data',
+    explainabilityProvenance: 'Data source and fields',
+    explainabilityMethod: 'Calculation method',
+    explainabilityRecommendations: 'Evidence-based follow-up',
+    explainabilityLimitations: 'Limitations and cautions',
+    explainabilityNoEvidence: 'No evidence rows were returned.',
+    explainabilityContextApplied: 'Context applied',
+    explainabilityNoContext: 'No additional dashboard or conversation context',
+    explainabilityPlanner: 'Planner source',
+    explainabilityPlanOrigin: 'Plan origin',
+    explainabilityRange: 'Creation date range',
+    explainabilityAllDates: 'All available dates',
+    explainabilityContextSource: 'Context source',
+    explainabilityDashboardContext: 'Dashboard selection',
+    explainabilityConversationContext: 'Conversation memory',
+    explainabilityContextNone: 'None',
+    explainabilityScope: 'Date scope',
+    explainabilityScopeFilteredRange: 'Applied creation-date range',
+    explainabilityScopeQuarter: 'Selected calendar quarter',
+    explainabilityScopeAllQuarters: 'All available calendar quarters',
+    explainabilityScopeAllCreationDates: 'All available creation dates',
+    explainabilityQuartersCompared: 'quarters compared',
+    explainabilityUnbounded: 'Not specified',
+    explainabilityStart: 'Start',
+    explainabilityEnd: 'End',
+    explainabilityDatabase: 'Database',
+    explainabilityCollection: 'Collection',
+    explainabilityDateField: 'Date field',
+    explainabilityAmountField: 'Amount field',
+    explainabilityIdentityFields: 'Procurement identity fields',
+    explainabilityCategoryFields: 'Category field priority',
+    explainabilityItemNameField: 'Item name field',
+    explainabilityOverview: 'Procurement overview',
+    explainabilityInsights: 'Procurement insights',
+    explainabilityOrdersByDate: 'Orders by creation date',
+    explainabilityHighestQuarter: 'Highest-spending quarter',
+    explainabilityQuarterDetails: 'Selected quarter details',
+    explainabilityTopCategories: 'Top procurement categories',
+    explainabilityTopItems: 'Top line items',
+    explainabilityCategoryDetails: 'Selected category details',
+    explainabilityRank: 'Rank',
+    explainabilityLineItems: 'Line items',
+    explainabilityOrders: 'Distinct identities',
+    explainabilitySpending: 'Recorded amount',
   },
   ar: {
     eyebrow: '\u0630\u0643\u0627\u0621 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
@@ -162,6 +211,55 @@ const copy = {
     source: '\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
     askContext: '\u0633\u064a\u0627\u0642 \u0627\u0644\u0633\u0624\u0627\u0644',
     askContextHint: '\u0633\u064a\u0633\u062a\u062e\u062f\u0645 RUSHD \u0647\u0630\u0627 \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631 \u0639\u0646\u062f\u0645\u0627 \u064a\u0634\u064a\u0631 \u0633\u0624\u0627\u0644\u0643 \u0625\u0644\u064a\u0647.',
+
+    explainabilityTitle: '\u0643\u064a\u0641 \u062a\u0648\u0635\u0644 RUSHD \u0625\u0644\u0649 \u0647\u0630\u0647 \u0627\u0644\u0646\u062a\u064a\u062c\u0629\u061f',
+    explainabilityHint: '\u062a\u0641\u0633\u064a\u0631 \u0627\u0644\u0633\u0624\u0627\u0644 \u0648\u0627\u0644\u0645\u0646\u0647\u062c\u064a\u0629 \u0648\u0627\u0644\u0623\u062f\u0644\u0629 \u0648\u0627\u0644\u0642\u064a\u0648\u062f',
+    explainabilityInterpretation: '\u0643\u064a\u0641 \u0641\u0647\u0645 \u0627\u0644\u0648\u0643\u064a\u0644 \u0627\u0644\u0633\u0624\u0627\u0644',
+    explainabilityPlan: '\u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0645\u0646\u0641\u0630\u0629',
+    explainabilityEvidence: '\u0627\u0644\u0623\u062f\u0644\u0629 \u0645\u0646 \u0646\u062a\u0627\u0626\u062c \u0627\u0644\u062a\u062d\u0644\u064a\u0644',
+    explainabilityProvenance: '\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u062d\u0642\u0648\u0644',
+    explainabilityMethod: '\u0645\u0646\u0647\u062c\u064a\u0629 \u0627\u0644\u062d\u0633\u0627\u0628',
+    explainabilityRecommendations: '\u062e\u0637\u0648\u0627\u062a \u0644\u0644\u0645\u0631\u0627\u062c\u0639\u0629 \u0645\u0633\u062a\u0646\u062f\u0629 \u0625\u0644\u0649 \u0627\u0644\u0623\u062f\u0644\u0629',
+    explainabilityLimitations: '\u0627\u0644\u0642\u064a\u0648\u062f \u0648\u0627\u0644\u062a\u0646\u0628\u064a\u0647\u0627\u062a',
+    explainabilityNoEvidence: '\u0644\u0645 \u062a\u064f\u0639\u062f \u0623\u062f\u0644\u0629 \u0644\u0647\u0630\u0647 \u0627\u0644\u0646\u062a\u064a\u062c\u0629.',
+    explainabilityContextApplied: '\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0633\u064a\u0627\u0642',
+    explainabilityNoContext: '\u0644\u0645 \u064a\u064f\u0637\u0628\u0642 \u0633\u064a\u0627\u0642 \u0625\u0636\u0627\u0641\u064a \u0645\u0646 \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a \u0623\u0648 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629',
+    explainabilityPlanner: '\u0645\u0635\u062f\u0631 \u062a\u062e\u0637\u064a\u0637 \u0627\u0644\u0633\u0624\u0627\u0644',
+    explainabilityPlanOrigin: '\u0645\u0635\u062f\u0631 \u062e\u0637\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644',
+    explainabilityRange: '\u0641\u062a\u0631\u0629 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0646\u0634\u0627\u0621',
+    explainabilityAllDates: '\u0643\u0627\u0641\u0629 \u0627\u0644\u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0645\u062a\u0627\u062d\u0629',
+    explainabilityContextSource: '\u0645\u0635\u062f\u0631 \u0627\u0644\u0633\u064a\u0627\u0642',
+    explainabilityDashboardContext: '\u062a\u062d\u062f\u064a\u062f \u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a',
+    explainabilityConversationContext: '\u0630\u0627\u0643\u0631\u0629 \u0627\u0644\u0645\u062d\u0627\u062f\u062b\u0629',
+    explainabilityContextNone: '\u0644\u0627 \u064a\u0648\u062c\u062f',
+    explainabilityScope: '\u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u0627\u0631\u064a\u062e',
+    explainabilityScopeFilteredRange: '\u0646\u0637\u0627\u0642 \u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u0637\u0628\u0642',
+    explainabilityScopeQuarter: '\u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u062a\u0642\u0648\u064a\u0645\u064a \u0627\u0644\u0645\u062d\u062f\u062f',
+    explainabilityScopeAllQuarters: '\u062c\u0645\u064a\u0639 \u0627\u0644\u0623\u0631\u0628\u0627\u0639 \u0627\u0644\u062a\u0642\u0648\u064a\u0645\u064a\u0629 \u0627\u0644\u0645\u062a\u0627\u062d\u0629',
+    explainabilityScopeAllCreationDates: '\u062c\u0645\u064a\u0639 \u062a\u0648\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0645\u062a\u0627\u062d\u0629',
+    explainabilityQuartersCompared: '\u0623\u0631\u0628\u0627\u0639 \u062a\u0645\u062a \u0645\u0642\u0627\u0631\u0646\u062a\u0647\u0627',
+    explainabilityUnbounded: '\u063a\u064a\u0631 \u0645\u062d\u062f\u062f',
+    explainabilityStart: '\u0627\u0644\u0628\u062f\u0627\u064a\u0629',
+    explainabilityEnd: '\u0627\u0644\u0646\u0647\u0627\u064a\u0629',
+    explainabilityDatabase: '\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
+    explainabilityCollection: '\u0645\u062c\u0645\u0648\u0639\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a',
+    explainabilityDateField: '\u062d\u0642\u0644 \u0627\u0644\u062a\u0627\u0631\u064a\u062e',
+    explainabilityAmountField: '\u062d\u0642\u0644 \u0627\u0644\u0645\u0628\u0644\u063a',
+    explainabilityIdentityFields: '\u062d\u0642\u0648\u0644 \u0647\u0648\u064a\u0629 \u0623\u0645\u0631 \u0627\u0644\u0634\u0631\u0627\u0621',
+    explainabilityCategoryFields: '\u0623\u0648\u0644\u0648\u064a\u0629 \u062d\u0642\u0648\u0644 \u0627\u0644\u0641\u0626\u0627\u062a',
+    explainabilityItemNameField: '\u062d\u0642\u0644 \u0627\u0633\u0645 \u0627\u0644\u0635\u0646\u0641',
+    explainabilityOverview: '\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
+    explainabilityInsights: '\u0631\u0624\u0649 \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
+    explainabilityOrdersByDate: '\u0627\u0644\u0623\u0648\u0627\u0645\u0631 \u062d\u0633\u0628 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0646\u0634\u0627\u0621',
+    explainabilityHighestQuarter: '\u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0623\u0639\u0644\u0649 \u0625\u0646\u0641\u0627\u0642\u0627\u064b',
+    explainabilityQuarterDetails: '\u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0645\u062d\u062f\u062f',
+    explainabilityTopCategories: '\u0623\u0639\u0644\u0649 \u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a',
+    explainabilityTopItems: '\u0623\u0639\u0644\u0649 \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621',
+    explainabilityCategoryDetails: '\u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0641\u0626\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629',
+    explainabilityRank: '\u0627\u0644\u062a\u0631\u062a\u064a\u0628',
+    explainabilityLineItems: '\u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621',
+    explainabilityOrders: '\u0647\u0648\u064a\u0627\u062a \u0645\u0631\u0643\u0628\u0629',
+    explainabilitySpending: '\u0627\u0644\u0645\u0628\u0644\u063a \u0627\u0644\u0645\u0633\u062c\u0644',
   },
 }
 
@@ -1181,6 +1279,427 @@ function App() {
     return null
   }
 
+
+
+  function renderExplainability(explanation) {
+    if (!explanation || typeof explanation !== 'object') return null
+
+    const interpretation = explanation.question_interpretation || {}
+    const plan = explanation.analysis_plan || {}
+    const provenance = explanation.data_provenance || {}
+    const method = explanation.result_explanation || {}
+    const evidence = Array.isArray(explanation.evidence) ? explanation.evidence : []
+    const limitations = Array.isArray(explanation.limitations) ? explanation.limitations : []
+    const recommendations = Array.isArray(explanation.recommendations)
+      ? explanation.recommendations
+      : []
+
+    const intentLabels = {
+      overview: t.explainabilityOverview,
+      procurement_insights: t.explainabilityInsights,
+      orders_by_date: t.explainabilityOrdersByDate,
+      highest_spending_quarter: t.explainabilityHighestQuarter,
+      quarter_details: t.explainabilityQuarterDetails,
+      top_categories: t.explainabilityTopCategories,
+      top_line_items: t.explainabilityTopItems,
+      category_details: t.explainabilityCategoryDetails,
+    }
+
+    const metricLabels = {
+      procurement_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a' : 'Procurement records',
+      line_items: t.explainabilityLineItems,
+      distinct_procurement_identities: t.explainabilityOrders,
+      total_recorded_spending: isArabic ? '\u0625\u062c\u0645\u0627\u0644\u064a \u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0645\u0633\u062c\u0644' : 'Total recorded spending',
+      quarters_compared: isArabic ? '\u0627\u0644\u0623\u0631\u0628\u0627\u0639 \u0627\u0644\u0645\u0642\u0627\u0631\u0646\u0629' : 'Quarters compared',
+      categories_returned: isArabic ? '\u0627\u0644\u0641\u0626\u0627\u062a \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629' : 'Categories returned',
+      ranked_category: isArabic ? '\u0627\u0644\u0641\u0626\u0629' : 'Ranked category',
+      items_returned: isArabic ? '\u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629' : 'Items returned',
+      ranked_line_item: isArabic ? '\u0628\u0646\u062f \u0627\u0644\u0634\u0631\u0627\u0621' : 'Ranked line item',
+      positive_recorded_amounts: isArabic ? '\u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0645\u0648\u062c\u0628\u0629' : 'Positive recorded amounts',
+      negative_recorded_amounts: isArabic ? '\u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0633\u0627\u0644\u0628\u0629' : 'Negative recorded amounts',
+      net_recorded_amount: isArabic ? '\u0635\u0627\u0641\u064a \u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0645\u0633\u062c\u0644\u0629' : 'Net recorded amount',
+      priced_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0628\u0642\u064a\u0645 \u0645\u0627\u0644\u064a\u0629' : 'Priced records',
+      missing_amount_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0628\u0645\u0628\u0627\u0644\u063a \u0645\u0641\u0642\u0648\u062f\u0629' : 'Records with missing amounts',
+      positive_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0645\u0648\u062c\u0628\u0629' : 'Positive records',
+      negative_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0633\u0627\u0644\u0628\u0629' : 'Negative records',
+      zero_amount_records: isArabic ? '\u0633\u062c\u0644\u0627\u062a \u0635\u0641\u0631\u064a\u0629' : 'Zero-amount records',
+      supplier_count: isArabic ? '\u0639\u062f\u062f \u0627\u0644\u0645\u0648\u0631\u062f\u064a\u0646' : 'Supplier count',
+      top_10_supplier_positive_spending_share: isArabic ? '\u062d\u0635\u0629 \u0623\u0643\u0628\u0631 10 \u0645\u0648\u0631\u062f\u064a\u0646 \u0645\u0646 \u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0645\u0648\u062c\u0628\u0629' : 'Top 10 suppliers? positive-spending share',
+      highest_net_recorded_quarter: isArabic ? '\u0623\u0639\u0644\u0649 \u0631\u0628\u0639 \u0628\u062d\u0633\u0628 \u0635\u0627\u0641\u064a \u0627\u0644\u0645\u0628\u0627\u0644\u063a' : 'Highest net quarter',
+      largest_quarterly_increase: isArabic ? '\u0623\u0643\u0628\u0631 \u0627\u0631\u062a\u0641\u0627\u0639 \u0631\u0628\u0639 \u0633\u0646\u0648\u064a' : 'Largest quarterly increase',
+      largest_quarterly_decrease: isArabic ? '\u0623\u0643\u0628\u0631 \u0627\u0646\u062e\u0641\u0627\u0636 \u0631\u0628\u0639 \u0633\u0646\u0648\u064a' : 'Largest quarterly decrease',
+      quarter: t.quarterLabel,
+    }
+
+    const detailLabels = {
+      rank: t.explainabilityRank,
+      line_items: t.explainabilityLineItems,
+      order_count: t.explainabilityOrders,
+      total_spending: t.explainabilitySpending,
+      line_item_record_count: isArabic ? '\u062a\u0643\u0631\u0627\u0631 \u0633\u062c\u0644\u0627\u062a \u0627\u0644\u0628\u0646\u062f' : 'Line-item record count',
+      denominator: isArabic ? '\u0623\u0633\u0627\u0633 \u0627\u0644\u0627\u062d\u062a\u0633\u0627\u0628' : 'Calculation denominator',
+      change_amount: isArabic ? '\u0645\u0642\u062f\u0627\u0631 \u0627\u0644\u062a\u063a\u064a\u0631' : 'Change amount',
+      change_pct: isArabic ? '\u0646\u0633\u0628\u0629 \u0627\u0644\u062a\u063a\u064a\u0631' : 'Change percentage',
+      year: isArabic ? '\u0627\u0644\u0633\u0646\u0629' : 'Year',
+      quarter: t.quarterLabel,
+    }
+
+    const methodLabels = {
+      dataset_overview: isArabic ? '\u062a\u0644\u062e\u064a\u0635 \u0645\u0628\u0627\u0634\u0631 \u0644\u0644\u0628\u064a\u0627\u0646\u0627\u062a' : 'Dataset aggregation',
+      multi_dimension_procurement_report: isArabic ? '\u062a\u062d\u0644\u064a\u0644 \u0645\u062a\u0639\u062f\u062f \u0627\u0644\u0623\u0628\u0639\u0627\u062f' : 'Multi-dimensional procurement analysis',
+      date_filtered_distinct_identity_count: isArabic ? '\u0639\u062f\u0651 \u0627\u0644\u0647\u0648\u064a\u0627\u062a \u0627\u0644\u0645\u0631\u0643\u0628\u0629 \u0628\u0639\u062f \u062a\u0637\u0628\u064a\u0642 \u0641\u062a\u0631\u0629 \u0627\u0644\u062a\u0627\u0631\u064a\u062e' : 'Date-filtered distinct identity count',
+      quarterly_spending_comparison: isArabic ? '\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0631\u0628\u0639 \u0633\u0646\u0648\u064a\u0627\u064b' : 'Quarterly spending comparison',
+      selected_quarter_aggregation: isArabic ? '\u062a\u062c\u0645\u064a\u0639 \u0645\u0642\u0627\u064a\u064a\u0633 \u0627\u0644\u0631\u0628\u0639 \u0627\u0644\u0645\u062d\u062f\u062f' : 'Selected-quarter aggregation',
+      category_grouping_and_ranking: isArabic ? '\u062a\u0635\u0646\u064a\u0641 \u0648\u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0641\u0626\u0627\u062a' : 'Category grouping and ranking',
+      normalized_item_name_record_ranking: isArabic ? '\u062a\u0648\u062d\u064a\u062f \u0623\u0633\u0645\u0627\u0621 \u0627\u0644\u0623\u0635\u0646\u0627\u0641 \u0648\u062a\u0631\u062a\u064a\u0628 \u062a\u0643\u0631\u0627\u0631 \u0633\u062c\u0644\u0627\u062a\u0647\u0627' : 'Normalised item-name record ranking',
+      selected_category_aggregation: isArabic ? '\u062a\u062c\u0645\u064a\u0639 \u0645\u0642\u0627\u064a\u064a\u0633 \u0627\u0644\u0641\u0626\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629' : 'Selected-category aggregation',
+    }
+
+    const limitationLabels = {
+      creation_date_is_the_time_dimension: isArabic ? '\u064a\u0639\u062a\u0645\u062f \u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0632\u0645\u0646\u064a \u0639\u0644\u0649 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0625\u0646\u0634\u0627\u0621.' : 'Time-based analysis uses the creation date.',
+      purchase_date_is_not_used_due_to_known_data_quality_issues: isArabic ? '\u0644\u0627 \u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u062a\u0627\u0631\u064a\u062e \u0627\u0644\u0634\u0631\u0627\u0621 \u0628\u0633\u0628\u0628 \u0645\u0634\u0643\u0644\u0627\u062a \u062c\u0648\u062f\u0629 \u0645\u0639\u0631\u0648\u0641\u0629.' : 'Purchase date is not used because of known data-quality issues.',
+      line_item_record_count_is_not_physical_quantity: isArabic ? '\u0639\u062f\u062f \u0633\u062c\u0644\u0627\u062a \u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621 \u0644\u0627 \u064a\u0645\u062b\u0644 \u0627\u0644\u0643\u0645\u064a\u0629 \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0627\u0644\u0645\u0634\u062a\u0631\u0627\u0629.' : 'Line-item record count is not physical purchase quantity.',
+      recorded_spending_is_not_a_savings_estimate: isArabic ? '\u0627\u0644\u0625\u0646\u0641\u0627\u0642 \u0627\u0644\u0645\u0633\u062c\u0644 \u0644\u0627 \u064a\u0645\u062b\u0644 \u062a\u0642\u062f\u064a\u0631\u0627\u064b \u0644\u0644\u0648\u0641\u0631.' : 'Recorded spending is not a savings estimate.',
+      negative_amounts_do_not_establish_misconduct_or_error: isArabic ? '\u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0633\u0627\u0644\u0628\u0629 \u0644\u0627 \u062a\u062b\u0628\u062a \u0648\u062c\u0648\u062f \u0645\u062e\u0627\u0644\u0641\u0629 \u0623\u0648 \u062e\u0637\u0623.' : 'Negative amounts do not establish misconduct or error.',
+      supplier_concentration_is_descriptive_not_a_risk_finding: isArabic ? '\u062a\u0631\u0643\u0632 \u0627\u0644\u0645\u0648\u0631\u062f\u064a\u0646 \u0645\u0624\u0634\u0631 \u0648\u0635\u0641\u064a \u0648\u0644\u064a\u0633 \u062d\u0643\u0645\u0627\u064b \u0628\u0648\u062c\u0648\u062f \u0645\u062e\u0627\u0637\u0631.' : 'Supplier concentration is descriptive, not a risk finding.',
+      no_external_price_benchmark_or_savings_estimate_used: isArabic ? '\u0644\u0645 \u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u0645\u0639\u064a\u0627\u0631 \u0633\u0639\u0631\u064a \u062e\u0627\u0631\u062c\u064a \u0623\u0648 \u062a\u0642\u062f\u064a\u0631 \u0644\u0644\u0648\u0641\u0631.' : 'No external price benchmark or savings estimate was used.',
+      no_matching_result_rows: isArabic ? '\u0644\u0645 \u062a\u064f\u0639\u062f \u0635\u0641\u0648\u0641 \u0646\u062a\u0627\u0626\u062c \u0645\u0637\u0627\u0628\u0642\u0629.' : 'No matching result rows were returned.',
+    }
+
+    const recommendationLabels = {
+      review_records_with_missing_amounts: isArabic ? '\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0633\u062c\u0644\u0627\u062a \u0627\u0644\u062a\u064a \u062a\u0641\u062a\u0642\u0631 \u0625\u0644\u0649 \u0645\u0628\u0627\u0644\u063a \u0645\u0627\u0644\u064a\u0629.' : 'Review records with missing financial amounts.',
+      review_negative_amount_records_in_business_context: isArabic ? '\u0645\u0631\u0627\u062c\u0639\u0629 \u0627\u0644\u0645\u0628\u0627\u0644\u063a \u0627\u0644\u0633\u0627\u0644\u0628\u0629 \u0641\u064a \u0636\u0648\u0621 \u0633\u064a\u0627\u0642\u0647\u0627 \u0627\u0644\u062a\u0634\u063a\u064a\u0644\u064a.' : 'Review negative amounts in their business context.',
+      interpret_supplier_concentration_with_market_context: isArabic ? '\u062a\u0641\u0633\u064a\u0631 \u062a\u0631\u0643\u0632 \u0627\u0644\u0645\u0648\u0631\u062f\u064a\u0646 \u0645\u0639 \u0645\u0631\u0627\u0639\u0627\u0629 \u0633\u064a\u0627\u0642 \u0627\u0644\u0633\u0648\u0642.' : 'Interpret supplier concentration in its market context.',
+    }
+
+    const labelFor = (key, dictionary = {}) =>
+      dictionary[key] || String(key || '').replaceAll('_', ' ')
+
+    const formatQuarterLabel = (year, quarter) => {
+      const quarterNumber = Number(quarter)
+      const yearNumber = Number(year)
+      const displayQuarter = Number.isFinite(quarterNumber) ? Math.trunc(quarterNumber) : quarter
+      const displayYear = Number.isFinite(yearNumber) ? Math.trunc(yearNumber) : year
+      return `Q${displayQuarter} ${formatNumber(displayYear)}`
+    }
+
+    const formatValue = (item) => {
+      const value = item.value
+      if (value === null || value === undefined) return '?'
+      if (item.unit === 'currency_amount') return formatAmount(value)
+      if (item.unit === 'percent') return `${formatAmount(value)}%`
+      if (item.unit === 'quarterly_result' && typeof value === 'object') {
+        const parts = []
+        if (value.year && value.quarter) parts.push(formatQuarterLabel(value.year, value.quarter))
+        if (value.total_spending !== undefined) parts.push(formatAmount(value.total_spending))
+        if (value.change_amount !== undefined) {
+          parts.push(`${isArabic ? '\u0627\u0644\u062a\u063a\u064a\u0631' : 'Change'}: ${formatAmount(value.change_amount)}`)
+        }
+        return parts.join(' ? ') || '?'
+      }
+      if (item.unit === 'category' || item.metric === 'ranked_category') {
+        return displayCategoryName(value, locale)
+      }
+      return typeof value === 'number' ? formatNumber(value) : String(value)
+    }
+
+    const formatDetail = (key, value) => {
+      const shown = ['total_spending', 'change_amount'].includes(key)
+        ? formatAmount(value)
+        : typeof value === 'number' ? formatNumber(value) : String(value)
+      return `${labelFor(key, detailLabels)}: ${shown}`
+    }
+
+    const dateScope = plan.date_scope || null
+    const context = plan.applied_filters?.selected_context
+    const provenanceRows = [
+      [t.explainabilityDatabase, provenance.database],
+      [t.explainabilityCollection, provenance.collection],
+      [t.explainabilityDateField, provenance.date_field],
+      [t.explainabilityAmountField, provenance.amount_field],
+      [t.explainabilityItemNameField, provenance.item_name_field],
+    ].filter(([, value]) => value)
+
+    const intentLabel = labelFor(interpretation.effective_intent, intentLabels)
+    const contextSourceLabel = ({
+      dashboard_selection: t.explainabilityDashboardContext,
+      conversation_memory: t.explainabilityConversationContext,
+      none: t.explainabilityContextNone,
+    })[interpretation.context_source] || interpretation.context_source || t.explainabilityContextNone
+
+    const formatDateScope = (scope) => {
+      if (!scope?.type) return null
+
+      if (scope.type === 'date_range_filter') {
+        return `${t.explainabilityScopeFilteredRange}: ${scope.start || t.explainabilityUnbounded} ? ${scope.end || t.explainabilityUnbounded}`
+      }
+
+      if (scope.type === 'selected_calendar_quarter') {
+        return `${t.explainabilityScopeQuarter}: ${formatQuarterLabel(scope.year, scope.quarter)}`
+      }
+
+      if (scope.type === 'all_available_calendar_quarters') {
+        const count = Number.isFinite(scope.quarters_compared)
+          ? ` (${formatNumber(scope.quarters_compared)} ${t.explainabilityQuartersCompared})`
+          : ''
+        return `${t.explainabilityScopeAllQuarters}${count}`
+      }
+
+      if (scope.type === 'all_available_creation_dates') {
+        const hasCoverage = scope.earliest || scope.latest
+        const coverage = hasCoverage
+          ? ` (${scope.earliest || t.explainabilityUnbounded} ? ${scope.latest || t.explainabilityUnbounded})`
+          : ''
+        return `${t.explainabilityScopeAllCreationDates}${coverage}`
+      }
+
+      return scope.type
+    }
+
+    const dateScopeLabel = formatDateScope(dateScope)
+    const planOriginLabel = {
+      planner: isArabic ? '\u0645\u062e\u0637\u0637 \u0627\u0644\u0633\u0624\u0627\u0644' : 'Question planner',
+      date_follow_up_rules: isArabic ? '\u0642\u0648\u0627\u0639\u062f \u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629 \u0627\u0644\u0632\u0645\u0646\u064a\u0629' : 'Date follow-up rules',
+      context_override: isArabic ? '\u0633\u064a\u0627\u0642 \u0627\u0644\u062a\u062d\u062f\u064a\u062f \u0627\u0644\u0645\u062e\u062a\u0627\u0631' : 'Selected context override',
+    }
+
+    return (
+      <details className="explainability-panel explainability-command-center" dir={isArabic ? 'rtl' : 'ltr'}>
+        <summary>
+          <span className="explainability-summary-title">{t.explainabilityTitle}</span>
+          <span className="explainability-summary-hint">{t.explainabilityHint}</span>
+        </summary>
+
+        <div className="explainability-content">
+          <div className="explainability-header">
+            <div className="explainability-header-copy">
+              <span className="explainability-kicker">
+                {isArabic
+                  ? '\u0634\u0641\u0627\u0641\u064a\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0648\u0642\u0627\u0628\u0644\u064a\u0629 \u0627\u0644\u062a\u062f\u0642\u064a\u0642'
+                  : 'TRANSPARENCY & AUDIT'}
+              </span>
+              <h3>{t.explainabilityTitle}</h3>
+              <p>
+                {isArabic
+                  ? '\u0631\u062d\u0644\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0645\u0646 \u0641\u0647\u0645 \u0627\u0644\u0633\u0624\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u0623\u062f\u0644\u0629 \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0648\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a.'
+                  : 'A traceable journey from question interpretation to analytical evidence and source data.'}
+              </p>
+            </div>
+            <div className="explainability-header-badge" dir="ltr" aria-label="RUSHD Explainable AI">
+              <span>RUSHD</span>
+              <strong>XAI</strong>
+            </div>
+          </div>
+
+          <section className="explainability-section explainability-routing-section">
+            <div className="explainability-section-heading">
+              <span className="explainability-section-index">01</span>
+              <div>
+                <h4>{isArabic ? '\u0645\u0633\u0627\u0631 \u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062a\u062d\u0644\u064a\u0644\u064a' : 'ANALYSIS ROUTE'}</h4>
+                <p>{isArabic ? '\u0643\u064a\u0641 \u0641\u0647\u0645 \u0627\u0644\u0648\u0643\u064a\u0644 \u0637\u0644\u0628\u0643 \u0648\u062d\u0648\u0651\u0644\u0647 \u0625\u0644\u0649 \u062e\u0637\u0629 \u062a\u0646\u0641\u064a\u0630.' : 'How the agent interpreted your request and translated it into an execution plan.'}</p>
+              </div>
+              <span className="explainability-route-status">
+                {interpretation.context_applied
+                  ? (isArabic ? '\u0627\u0644\u0633\u064a\u0627\u0642 \u0645\u0637\u0628\u0651\u0642' : 'CONTEXT APPLIED')
+                  : (isArabic ? '\u0633\u064a\u0627\u0642 \u0645\u0633\u062a\u0642\u0644' : 'STANDALONE')}
+              </span>
+            </div>
+
+            <div className="explainability-route-track">
+              <div className="explainability-route-step">
+                <span className="explainability-route-marker">01</span>
+                <div className="explainability-route-body">
+                  <span className="explainability-route-caption">{t.explainabilityInterpretation}</span>
+                  <strong>{intentLabel}</strong>
+                  <div className="explainability-route-meta">
+                    <span>{t.explainabilityContextSource}: {contextSourceLabel}</span>
+                    <span>{t.explainabilityPlanOrigin}: {labelFor(plan.plan_origin, planOriginLabel)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <span className="explainability-route-connector" aria-hidden="true">
+                <i />
+              </span>
+
+              <div className="explainability-route-step">
+                <span className="explainability-route-marker">02</span>
+                <div className="explainability-route-body">
+                  <span className="explainability-route-caption">{t.explainabilityPlan}</span>
+                  <strong>
+                    {plan.planner_source === 'ollama'
+                      ? t.model
+                      : plan.planner_source === 'rules'
+                        ? t.rules
+                        : plan.planner_source || (isArabic ? '\u063a\u064a\u0631 \u0645\u062d\u062f\u062f' : 'Not specified')}
+                  </strong>
+                  <div className="explainability-route-meta">
+                    {dateScopeLabel && <span>{t.explainabilityScope}: {dateScopeLabel}</span>}
+                    {plan.sort_by && (
+                      <span>
+                        {isArabic ? '\u0645\u0639\u064a\u0627\u0631 \u0627\u0644\u062a\u0631\u062a\u064a\u0628' : 'Ranking'}: {
+                          labelFor(plan.sort_by, {
+                            line_items: t.explainabilityLineItems,
+                            total_spending: t.explainabilitySpending,
+                          })
+                        }
+                      </span>
+                    )}
+                    {plan.ranking_metric && (
+                      <span>{labelFor(plan.ranking_metric, detailLabels)}</span>
+                    )}
+                    {context && (
+                      <span>
+                        {context.type === 'quarter'
+                          ? formatQuarterLabel(context.year, context.quarter)
+                          : context.type === 'category'
+                            ? displayCategoryName(context.category, locale)
+                            : context.category}
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section className="explainability-section explainability-evidence-section">
+            <div className="explainability-section-heading">
+              <span className="explainability-section-index">02</span>
+              <div>
+                <h4>{t.explainabilityEvidence}</h4>
+                <p>{isArabic ? '\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u0631\u062c\u0629 \u0645\u0646 \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.' : 'Measured indicators returned by the executed analysis.'}</p>
+              </div>
+              <span className="explainability-evidence-count" dir="auto">
+                {formatNumber(evidence.length)} {isArabic ? '\u0645\u0624\u0634\u0631\u0627\u062a' : 'INDICATORS'}
+              </span>
+            </div>
+
+            {evidence.length ? (
+              <div className="explainability-evidence-grid">
+                {evidence.map((item, index) => (
+                  <div
+                    className={`explainability-evidence-card${index === 0 ? ' is-featured' : ''}`}
+                    key={`${item.metric}-${index}`}
+                  >
+                    <div className="explainability-evidence-card-head">
+                      <span>{labelFor(item.metric, metricLabels)}</span>
+                      <bdi>{String(index + 1).padStart(2, '0')}</bdi>
+                    </div>
+                    <strong dir="auto">{formatValue(item)}</strong>
+                    {item.details && (
+                      <div className="explainability-detail-list">
+                        {Object.entries(item.details).map(([key, value]) => (
+                          <span key={key}>{formatDetail(key, value)}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p>{t.explainabilityNoEvidence}</p>
+            )}
+          </section>
+
+          <section className="explainability-section explainability-provenance-section">
+            <div className="explainability-section-heading">
+              <span className="explainability-section-index">03</span>
+              <div>
+                <h4>{t.explainabilityProvenance}</h4>
+                <p>{isArabic ? '\u0628\u0637\u0627\u0642\u0629 \u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u062d\u0642\u0648\u0644 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.' : 'Source registry and analytical field lineage.'}</p>
+              </div>
+              <span className="explainability-source-stamp" dir="ltr">
+                <i />
+                {provenance.source_type === 'mongodb_collection' ? 'MONGODB' : provenance.source_type}
+              </span>
+            </div>
+
+            <div className="explainability-provenance-grid">
+              {provenanceRows.map(([label, value]) => (
+                <div className="explainability-provenance-field" key={label}>
+                  <span>{label}</span>
+                  <bdi>{value}</bdi>
+                </div>
+              ))}
+
+              {Array.isArray(provenance.order_identity_fields) && provenance.order_identity_fields.length > 0 && (
+                <div className="explainability-provenance-field is-wide">
+                  <span>{t.explainabilityIdentityFields}</span>
+                  <bdi>{provenance.order_identity_fields.join('  +  ')}</bdi>
+                </div>
+              )}
+
+              {Array.isArray(provenance.category_field_priority) && provenance.category_field_priority.length > 0 && (
+                <div className="explainability-provenance-field is-wide">
+                  <span>{t.explainabilityCategoryFields}</span>
+                  <bdi>{provenance.category_field_priority.join('  ?  ')}</bdi>
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="explainability-section explainability-method-section">
+            <div className="explainability-section-heading">
+              <span className="explainability-section-index">04</span>
+              <div>
+                <h4>{t.explainabilityMethod}</h4>
+                <p>{isArabic ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628\u064a \u0627\u0644\u0645\u0637\u0628\u0651\u0642 \u0644\u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0646\u062a\u064a\u062c\u0629.' : 'The calculation procedure used to produce the result.'}</p>
+              </div>
+              <span className="explainability-method-tag" dir="ltr">METHOD TRACE</span>
+            </div>
+
+            <div className="explainability-method-readout">
+              <span>{isArabic ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u0645\u0646\u0641\u0651\u0630' : 'EXECUTED METHOD'}</span>
+              <strong>{labelFor(method.method_code, methodLabels)}</strong>
+              <small>
+                {isArabic ? '\u0627\u0644\u0645\u0624\u0634\u0631 \u0627\u0644\u0631\u0626\u064a\u0633\u064a' : 'Primary metric'}:
+                {' '}{labelFor(method.primary_metric, metricLabels)}
+              </small>
+            </div>
+          </section>
+
+          {(recommendations.length > 0 || limitations.length > 0) && (
+            <div className="explainability-insight-rail">
+              {recommendations.length > 0 && (
+                <section className="explainability-section explainability-recommendations">
+                  <div className="explainability-section-heading">
+                    <span className="explainability-section-index">05</span>
+                    <div>
+                      <h4>{t.explainabilityRecommendations}</h4>
+                    </div>
+                  </div>
+                  <ul>
+                    {recommendations.map((item, index) => (
+                      <li key={`${item.code}-${index}`}>
+                        {labelFor(item.code, recommendationLabels)}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+
+              {limitations.length > 0 && (
+                <section className="explainability-section explainability-cautions">
+                  <div className="explainability-section-heading">
+                    <span className="explainability-section-index">06</span>
+                    <div>
+                      <h4>{t.explainabilityLimitations}</h4>
+                    </div>
+                  </div>
+                  <ul>
+                    {limitations.map((item) => (
+                      <li key={item}>{labelFor(item, limitationLabels)}</li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
+          )}
+        </div>
+      </details>
+    )
+  }
 
   function renderAskAnswer(result) {
     if (!result) return t.noAnswer
@@ -2237,6 +2756,10 @@ function App() {
 
           <div className="conversation-thread" aria-live="polite">
             {displayedConversationMessages.map((message, index) => {
+              const messageExplainability = (
+                message.result?.explainability || message.explainability
+              )
+
               if (message.role === 'user') {
                 return (
                   <div
@@ -2278,6 +2801,7 @@ function App() {
                   </p>
 
                   {message.result && renderAskFacts(message.result)}
+                  {messageExplainability && renderExplainability(messageExplainability)}
 
                   <div className="answer-footnote">
                     {t.planner}: {message.result?.planner === 'ollama' ? t.model : t.rules}
