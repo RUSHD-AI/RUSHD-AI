@@ -11716,3 +11716,2396 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* RUSHD AI - ADVANCED EVIDENCE INTELLIGENCE DESIGN V2 */
+
+/* =========================================================
+   01. EVIDENCE INTELLIGENCE
+   ========================================================= */
+
+.explainability-command-center .explainability-evidence-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(18px, 2vw, 26px);
+  border: 1px solid rgba(74, 166, 220, 0.30);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 94% 0%, rgba(0, 184, 120, 0.12), transparent 34%),
+    radial-gradient(ellipse at 0% 100%, rgba(74, 166, 220, 0.11), transparent 40%),
+    linear-gradient(145deg, rgba(7, 74, 118, 0.25), rgba(7, 28, 53, 0.84));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 14px 34px rgba(0, 0, 0, 0.12);
+}
+
+.explainability-command-center .explainability-evidence-section::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 22px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #00b878, #4aa6dc);
+  box-shadow: 0 0 15px rgba(0, 184, 120, 0.28);
+  pointer-events: none;
+}
+
+.explainability-command-center .explainability-evidence-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+.explainability-command-center .explainability-evidence-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  align-items: stretch;
+  gap: 13px;
+}
+
+.explainability-command-center .explainability-evidence-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  grid-column: span 1;
+  grid-row: auto;
+  min-width: 0;
+  min-height: 156px;
+  padding: 19px;
+  border: 1px solid rgba(74, 166, 220, 0.20);
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, rgba(13, 56, 82, 0.90), rgba(7, 28, 53, 0.92));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition:
+    transform 190ms ease,
+    border-color 190ms ease,
+    box-shadow 190ms ease,
+    background 190ms ease;
+}
+
+.explainability-command-center .explainability-evidence-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -48px;
+  inset-block-start: -56px;
+  width: 145px;
+  height: 145px;
+  border: 1px solid rgba(74, 166, 220, 0.10);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 166, 220, 0.10), transparent 70%);
+  pointer-events: none;
+}
+
+.explainability-command-center .explainability-evidence-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 184, 120, 0.48);
+  background:
+    linear-gradient(145deg, rgba(10, 70, 91, 0.94), rgba(7, 38, 60, 0.96));
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.16),
+    0 0 0 1px rgba(0, 184, 120, 0.06);
+}
+
+.explainability-command-center .explainability-evidence-card.is-featured {
+  grid-column: span 1;
+  grid-row: auto;
+  justify-content: flex-start;
+  min-height: 156px;
+  padding: 19px;
+  border-color: rgba(0, 184, 120, 0.40);
+  border-inline-start: 3px solid #00b878;
+  background:
+    radial-gradient(ellipse at 88% 10%, rgba(0, 184, 120, 0.19), transparent 55%),
+    linear-gradient(145deg, rgba(8, 77, 91, 0.86), rgba(7, 35, 61, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.065),
+    0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.explainability-command-center .explainability-evidence-card.is-featured > strong {
+  color: #ffffff;
+  font-size: clamp(25px, 2.4vw, 34px);
+  font-weight: 900;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.explainability-command-center .explainability-evidence-card-head {
+  align-items: center;
+  margin-bottom: 17px;
+}
+
+.explainability-command-center .explainability-evidence-card-head > span {
+  color: #b9d5e2;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.explainability-command-center .explainability-evidence-card-head > bdi {
+  display: grid;
+  flex: 0 0 33px;
+  width: 33px;
+  height: 33px;
+  place-items: center;
+  border: 1px solid rgba(0, 184, 120, 0.30);
+  border-radius: 9px;
+  color: #73e0bc;
+  background: rgba(0, 184, 120, 0.09);
+  font-size: 10px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .explainability-evidence-card > strong {
+  color: #f8fcff;
+  font-size: clamp(22px, 2vw, 29px);
+  font-weight: 900;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.explainability-command-center .explainability-detail-list {
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.explainability-command-center .explainability-detail-list > span {
+  padding: 6px 9px;
+  border: 1px solid rgba(74, 166, 220, 0.17);
+  border-radius: 7px;
+  color: #c2d9e4;
+  background: rgba(4, 23, 43, 0.48);
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+/* =========================================================
+   02. VISUAL EVIDENCE ANALYTICS
+   ========================================================= */
+
+.explainability-command-center .xai-evidence-lab {
+  position: relative;
+  isolation: isolate;
+  gap: 19px;
+  margin-top: 20px;
+  padding: clamp(17px, 2vw, 24px);
+  overflow: hidden;
+  border: 1px solid rgba(74, 166, 220, 0.32);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 92% 0%, rgba(0, 184, 120, 0.13), transparent 42%),
+    radial-gradient(ellipse at 0% 100%, rgba(74, 166, 220, 0.09), transparent 46%),
+    linear-gradient(145deg, rgba(7, 48, 74, 0.88), rgba(4, 23, 43, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.explainability-command-center .xai-evidence-lab::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 20px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(180deg, #4aa6dc, #00b878);
+  pointer-events: none;
+}
+
+.explainability-command-center .xai-evidence-lab-heading {
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid rgba(174, 207, 223, 0.13);
+}
+
+.explainability-command-center .xai-evidence-lab-kicker {
+  color: #69d8b3;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.explainability-command-center .xai-evidence-lab-heading h5 {
+  margin-top: 7px;
+  color: #ffffff;
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 900;
+  line-height: 1.55;
+}
+
+.explainability-command-center .xai-evidence-lab-heading p {
+  margin-top: 5px;
+  color: #a9c2d1;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.explainability-command-center .xai-evidence-lab-metric {
+  max-width: min(42%, 270px);
+  padding: 9px 13px;
+  border: 1px solid rgba(0, 184, 120, 0.40);
+  border-radius: 9px;
+  color: #8ce6c3;
+  background: linear-gradient(145deg, rgba(0, 184, 120, 0.12), rgba(0, 84, 89, 0.17));
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.7;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.explainability-command-center .xai-evidence-ranking-list {
+  gap: 10px;
+}
+
+.explainability-command-center .xai-evidence-row {
+  overflow: hidden;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 11px;
+  background:
+    linear-gradient(115deg, rgba(10, 45, 70, 0.82), rgba(7, 28, 53, 0.88));
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.explainability-command-center .xai-evidence-row:hover,
+.explainability-command-center .xai-evidence-row[open] {
+  transform: translateY(-1px);
+  border-color: rgba(0, 184, 120, 0.46);
+  background:
+    linear-gradient(115deg, rgba(8, 67, 78, 0.76), rgba(7, 36, 58, 0.95));
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.13);
+}
+
+.explainability-command-center .xai-evidence-row > summary {
+  padding: 14px 16px;
+}
+
+.explainability-command-center .xai-evidence-row-heading {
+  grid-template-columns: 38px minmax(0, 1fr) minmax(90px, auto);
+  gap: 13px;
+}
+
+.explainability-command-center .xai-evidence-row-rank {
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(74, 166, 220, 0.35);
+  border-radius: 10px;
+  color: #9cdef7;
+  background: linear-gradient(145deg, rgba(74, 166, 220, 0.16), rgba(7, 74, 118, 0.16));
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-evidence-row-name {
+  color: #e8f5fa;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+.explainability-command-center .xai-evidence-row-value {
+  color: #ffffff;
+  font-size: clamp(14px, 1.35vw, 17px);
+  font-weight: 900;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+.explainability-command-center .xai-evidence-bar-track {
+  height: 9px;
+  margin-top: 13px;
+  border: 1px solid rgba(174, 207, 223, 0.12);
+  border-radius: 99px;
+  background: rgba(2, 16, 31, 0.65);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.explainability-command-center .xai-evidence-bar {
+  min-width: 3px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #005459 0%, #00b878 58%, #4aa6dc 100%);
+  box-shadow:
+    0 0 12px rgba(0, 184, 120, 0.30),
+    0 0 3px rgba(74, 166, 220, 0.28);
+  transition: width 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.explainability-command-center .xai-evidence-row.is-negative .xai-evidence-bar {
+  background: linear-gradient(90deg, #986c40, #d08a58, #c66e79);
+  box-shadow: none;
+}
+
+.explainability-command-center .xai-evidence-row-details {
+  gap: 13px;
+  padding: 13px 16px 16px;
+  border-top: 1px solid rgba(174, 207, 223, 0.12);
+  background: rgba(2, 16, 31, 0.30);
+}
+
+.explainability-command-center .xai-evidence-row-detail-list {
+  gap: 8px;
+}
+
+.explainability-command-center .xai-evidence-row-detail-list > span {
+  padding: 7px 10px;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 7px;
+  color: #d0e2eb;
+  background: rgba(7, 48, 74, 0.56);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-evidence-source-path {
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(74, 166, 220, 0.22);
+}
+
+.explainability-command-center .xai-evidence-source-path > span {
+  color: #69d8b3;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+}
+
+.explainability-command-center .xai-evidence-source-path > code {
+  padding: 6px 10px;
+  border: 1px solid rgba(0, 184, 120, 0.23);
+  border-radius: 6px;
+  color: #b1ead5;
+  background: rgba(0, 184, 120, 0.07);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.explainability-command-center .xai-evidence-lab-footnote {
+  padding-top: 13px;
+  color: #9ab7c6;
+  font-size: 10px;
+  line-height: 1.9;
+}
+
+/* =========================================================
+   03. DATA PROVENANCE & LINEAGE
+   ========================================================= */
+
+.explainability-command-center .explainability-provenance-section {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(74, 166, 220, 0.27);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(74, 166, 220, 0.10), transparent 45%),
+    linear-gradient(145deg, rgba(7, 51, 77, 0.76), rgba(7, 28, 53, 0.88));
+}
+
+.explainability-command-center .explainability-source-stamp {
+  padding: 9px 13px;
+  border-color: rgba(0, 184, 120, 0.35);
+  border-radius: 9px;
+  color: #94e8c9;
+  background: rgba(0, 184, 120, 0.095);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.explainability-command-center .explainability-source-stamp i {
+  width: 8px;
+  height: 8px;
+  background: #00b878;
+  box-shadow: 0 0 12px rgba(0, 184, 120, 0.85);
+}
+
+.explainability-command-center .explainability-provenance-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 11px;
+  border: 0;
+}
+
+.explainability-command-center .explainability-provenance-field {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 105px;
+  gap: 10px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(11, 52, 77, 0.76), rgba(7, 28, 53, 0.82));
+  transition: border-color 170ms ease, transform 170ms ease, background 170ms ease;
+}
+
+.explainability-command-center .explainability-provenance-field:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 184, 120, 0.38);
+  background: linear-gradient(145deg, rgba(8, 68, 78, 0.62), rgba(7, 35, 58, 0.90));
+}
+
+.explainability-command-center .explainability-provenance-field:nth-child(odd):not(.is-wide) {
+  border-inline-end: 1px solid rgba(74, 166, 220, 0.18);
+}
+
+.explainability-command-center .explainability-provenance-field.is-wide {
+  grid-column: 1 / -1;
+  min-height: 90px;
+  border-color: rgba(0, 184, 120, 0.25);
+  background:
+    linear-gradient(100deg, rgba(0, 84, 89, 0.24), rgba(7, 28, 53, 0.83));
+}
+
+.explainability-command-center .explainability-provenance-field > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #81d9c1;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.65;
+}
+
+.explainability-command-center .explainability-provenance-field > span::before {
+  content: "";
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4aa6dc;
+  box-shadow: 0 0 9px rgba(74, 166, 220, 0.45);
+}
+
+.explainability-command-center .explainability-provenance-field > bdi {
+  display: block;
+  min-width: 0;
+  color: #f2f8fb;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+/* =========================================================
+   04. CALCULATION METHODOLOGY
+   ========================================================= */
+
+.explainability-command-center .explainability-method-section {
+  position: relative;
+  overflow: hidden;
+  border-color: rgba(0, 184, 120, 0.34);
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(0, 184, 120, 0.12), transparent 42%),
+    linear-gradient(145deg, rgba(0, 69, 78, 0.47), rgba(7, 28, 53, 0.91));
+}
+
+.explainability-command-center .explainability-method-tag {
+  padding: 9px 12px;
+  border: 1px solid rgba(74, 166, 220, 0.28);
+  border-radius: 8px;
+  color: #9bdcf3;
+  background: rgba(74, 166, 220, 0.08);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.11em;
+}
+
+.explainability-command-center .explainability-method-readout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 26px);
+  overflow: hidden;
+  border: 1px solid rgba(0, 184, 120, 0.26);
+  border-inline-start: 4px solid #00b878;
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(0, 184, 120, 0.12), transparent 52%),
+    linear-gradient(120deg, rgba(4, 28, 48, 0.88), rgba(6, 48, 62, 0.74));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.explainability-command-center .explainability-method-readout::after {
+  content: "RUSHD / TRACE";
+  position: absolute;
+  inset-inline-end: 17px;
+  inset-block-end: 12px;
+  color: rgba(143, 190, 207, 0.25);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+
+.explainability-command-center .explainability-method-readout > span {
+  color: #69d8b3;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  line-height: 1.6;
+}
+
+.explainability-command-center .explainability-method-readout > strong {
+  color: #ffffff;
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 900;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .explainability-method-readout > small {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(74, 166, 220, 0.23);
+  border-radius: 7px;
+  color: #c5dce7;
+  background: rgba(74, 166, 220, 0.075);
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.8;
+}
+
+/* Shared section heading hierarchy */
+
+.explainability-command-center .explainability-section-heading {
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.explainability-command-center .explainability-section-index {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-color: rgba(0, 184, 120, 0.34);
+  border-radius: 11px;
+  color: #82e5c3;
+  background: linear-gradient(145deg, rgba(0, 184, 120, 0.14), rgba(74, 166, 220, 0.09));
+  font-size: 11px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .explainability-section-heading h4 {
+  color: #f5fbff;
+  font-size: clamp(14px, 1.3vw, 16px);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 1.65;
+}
+
+.explainability-command-center .explainability-section-heading p {
+  margin-top: 5px;
+  color: #a9c3d2;
+  font-size: 11px;
+  line-height: 1.85;
+}
+
+.explainability-command-center .explainability-evidence-count {
+  padding: 8px 12px;
+  border-color: rgba(0, 184, 120, 0.32);
+  border-radius: 8px;
+  color: #8ce6c3;
+  background: rgba(0, 184, 120, 0.09);
+  font-size: 10px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Numeric consistency */
+
+.explainability-command-center .explainability-evidence-card > strong,
+.explainability-command-center .xai-evidence-row-value,
+.explainability-command-center .xai-evidence-row-rank,
+.explainability-command-center .explainability-evidence-count {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .explainability-command-center .explainability-evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainability-command-center .explainability-provenance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .explainability-command-center .explainability-evidence-section,
+  .explainability-command-center .explainability-provenance-section,
+  .explainability-command-center .explainability-method-section {
+    padding: 14px;
+    border-radius: 13px;
+  }
+
+  .explainability-command-center .explainability-evidence-grid,
+  .explainability-command-center .explainability-provenance-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .explainability-command-center .explainability-evidence-card,
+  .explainability-command-center .explainability-evidence-card.is-featured {
+    min-height: 130px;
+    padding: 15px;
+  }
+
+  .explainability-command-center .explainability-provenance-field,
+  .explainability-command-center .explainability-provenance-field.is-wide {
+    grid-column: 1;
+    min-height: 85px;
+    padding: 13px;
+  }
+
+  .explainability-command-center .explainability-provenance-field:nth-child(odd):not(.is-wide) {
+    border-inline-end: 1px solid rgba(74, 166, 220, 0.18);
+  }
+
+  .explainability-command-center .explainability-lab-heading {
+    flex-direction: column;
+  }
+
+  .explainability-command-center .xai-evidence-lab {
+    padding: 14px;
+    gap: 14px;
+  }
+
+  .explainability-command-center .xai-evidence-lab-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .explainability-command-center .xai-evidence-lab-metric {
+    max-width: 100%;
+    width: fit-content;
+  }
+
+  .explainability-command-center .xai-evidence-row > summary {
+    padding: 12px;
+  }
+
+  .explainability-command-center .xai-evidence-row-heading {
+    grid-template-columns: 33px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .explainability-command-center .xai-evidence-row-value {
+    grid-column: 2;
+    justify-self: start;
+    text-align: start;
+    font-size: 15px;
+  }
+
+  .explainability-command-center .xai-evidence-row-details {
+    padding-inline: 12px;
+  }
+
+  .explainability-command-center .explainability-section-heading {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .explainability-command-center .explainability-evidence-count,
+  .explainability-command-center .explainability-method-tag {
+    margin-inline-start: auto;
+  }
+}
+
+/* =========================================================
+   ACCESSIBILITY & MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .explainability-command-center .explainability-evidence-card,
+  .explainability-command-center .explainability-provenance-field,
+  .explainability-command-center .xai-evidence-row,
+  .explainability-command-center .xai-evidence-bar {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* RUSHD AI - MISSION CONTROL DUAL BOARD V3 */
+
+/* Main two-board composition */
+
+.explainability-command-center .xai-dual-board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr);
+  align-items: stretch;
+  gap: 15px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-board,
+.explainability-command-center .xai-evidence-board {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 0;
+  padding: clamp(15px, 1.55vw, 21px);
+  overflow: hidden;
+  border: 1px solid rgba(74, 166, 220, 0.29);
+  border-radius: 17px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(0, 184, 120, 0.11), transparent 40%),
+    linear-gradient(145deg, rgba(7, 55, 81, 0.91), rgba(4, 24, 44, 0.97));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    0 12px 30px rgba(0, 0, 0, 0.13);
+}
+
+.explainability-command-center .xai-mission-board {
+  border-color: rgba(0, 184, 120, 0.31);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(0, 184, 120, 0.12), transparent 42%),
+    linear-gradient(145deg, rgba(5, 56, 72, 0.96), rgba(7, 28, 53, 0.98));
+}
+
+.explainability-command-center .xai-evidence-board {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(74, 166, 220, 0.14), transparent 40%),
+    linear-gradient(145deg, rgba(7, 48, 76, 0.96), rgba(4, 23, 43, 0.98));
+}
+
+.explainability-command-center .xai-board-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid rgba(174, 207, 223, 0.15);
+}
+
+.explainability-command-center .xai-board-heading > div {
+  min-width: 0;
+}
+
+.explainability-command-center .xai-board-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #69d8b3;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-board-heading h4 {
+  margin: 0;
+  color: #f7fcff;
+  font-size: clamp(15px, 1.4vw, 18px);
+  font-weight: 900;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-board-heading p {
+  margin: 4px 0 0;
+  color: #a9c4d2;
+  font-size: 10px;
+  line-height: 1.75;
+}
+
+.explainability-command-center .xai-board-state,
+.explainability-command-center .xai-board-evidence-count {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid rgba(0, 184, 120, 0.30);
+  border-radius: 8px;
+  color: #8ce6c3;
+  background: rgba(0, 184, 120, 0.085);
+  font-size: 9px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-board-state i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00b878;
+  box-shadow: 0 0 9px rgba(0, 184, 120, 0.8);
+}
+
+.explainability-command-center .xai-board-evidence-count {
+  min-width: 34px;
+  min-height: 34px;
+  border-color: rgba(74, 166, 220, 0.32);
+  color: #a5ddf4;
+  background: rgba(74, 166, 220, 0.10);
+  font-size: 12px;
+}
+
+/* Mission Control route */
+
+.explainability-command-center .xai-mission-route-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+  color: #8ccfbd;
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-route-endpoint {
+  color: #83cce9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+
+.explainability-command-center .xai-mission-stations {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid rgba(74, 166, 220, 0.20);
+  border-radius: 11px;
+  background: linear-gradient(155deg, rgba(10, 54, 78, 0.78), rgba(5, 29, 50, 0.88));
+}
+
+.explainability-command-center .xai-mission-station:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: -7px;
+  inset-block-start: 25px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #00b878;
+  box-shadow: 0 0 9px rgba(0, 184, 120, 0.75);
+}
+
+.explainability-command-center .xai-mission-station-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-station-number {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(0, 184, 120, 0.38);
+  border-radius: 8px;
+  color: #8ce6c3;
+  background: rgba(0, 184, 120, 0.11);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-mission-station-heading > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-station-heading strong {
+  color: #f3faff;
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-mission-station-heading small {
+  color: #8faebe;
+  font-size: 8px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-mission-stage-stack {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-stage {
+  min-width: 0;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 8px;
+  background: rgba(4, 23, 43, 0.56);
+  box-shadow: none;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.explainability-command-center .xai-mission-stage.is-available {
+  border-inline-start: 2px solid #00b878;
+}
+
+.explainability-command-center .xai-mission-stage.is-unavailable {
+  border-inline-start: 2px solid rgba(168, 189, 202, 0.40);
+}
+
+.explainability-command-center .xai-mission-stage:hover,
+.explainability-command-center .xai-mission-stage[open] {
+  transform: none;
+  border-color: rgba(0, 184, 120, 0.42);
+  background: rgba(7, 50, 65, 0.75);
+}
+
+.explainability-command-center .xai-mission-stage > summary {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  align-items: start;
+  gap: 6px;
+  padding: 8px;
+}
+
+.explainability-command-center .xai-stage-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 8px;
+}
+
+.explainability-command-center .xai-stage-copy {
+  gap: 4px;
+}
+
+.explainability-command-center .xai-stage-kicker {
+  color: #77c9e7;
+  font-size: 7px;
+  letter-spacing: 0.05em;
+  line-height: 1.5;
+}
+
+.explainability-command-center .xai-stage-copy > strong {
+  color: #f2f8fb;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-stage-state {
+  grid-column: 2;
+  padding: 3px 5px;
+  font-size: 7px;
+}
+
+.explainability-command-center .xai-stage-details {
+  padding: 0 8px 9px;
+}
+
+.explainability-command-center .xai-stage-detail-caption {
+  font-size: 8px;
+}
+
+.explainability-command-center .xai-stage-detail-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+}
+
+.explainability-command-center .xai-stage-detail-row dt {
+  font-size: 8px;
+}
+
+.explainability-command-center .xai-stage-detail-row dd {
+  font-size: 9px;
+}
+
+/* Mission Control metrics */
+
+.explainability-command-center .xai-mission-metrics-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 3px;
+  color: #9edac8;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-mission-metrics-heading bdi {
+  color: #83c9e8;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.explainability-command-center .xai-mission-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 105px;
+  padding: 12px;
+  border: 1px solid rgba(74, 166, 220, 0.26);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(7, 74, 118, 0.36), rgba(7, 28, 53, 0.86));
+}
+
+.explainability-command-center .xai-mission-metric-card.metric-2 {
+  border-color: rgba(0, 184, 120, 0.34);
+  background: linear-gradient(145deg, rgba(0, 84, 89, 0.34), rgba(7, 28, 53, 0.86));
+}
+
+.explainability-command-center .xai-mission-metric-card.metric-3 {
+  border-color: rgba(74, 166, 220, 0.26);
+}
+
+.explainability-command-center .xai-metric-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-metric-card-top > span {
+  color: #b6d1dd;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-metric-card-top > bdi {
+  color: #75d7b5;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 7px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-mission-metric-card > strong {
+  color: #ffffff;
+  font-size: clamp(16px, 1.65vw, 24px);
+  font-weight: 900;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.explainability-command-center .xai-mission-metric-card > small {
+  color: #83b7ca;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-transparency-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid rgba(0, 184, 120, 0.36);
+  border-radius: 10px;
+  background: linear-gradient(100deg, rgba(0, 84, 89, 0.49), rgba(0, 184, 120, 0.10));
+}
+
+.explainability-command-center .xai-transparency-check {
+  display: grid;
+  flex: 0 0 27px;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border-radius: 8px;
+  color: #062e35;
+  background: linear-gradient(145deg, #80dfbd, #00b878);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-transparency-strip > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-transparency-strip strong {
+  color: #a9f0d4;
+  font-size: 10px;
+  font-weight: 850;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-transparency-strip small {
+  color: #a1c2d0;
+  font-size: 8px;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-empty-state {
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed rgba(74, 166, 220, 0.27);
+  border-radius: 9px;
+  color: #a9c4d2;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+/* Evidence board tabs */
+
+.explainability-command-center .xai-evidence-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid rgba(74, 166, 220, 0.19);
+  border-radius: 10px;
+  background: rgba(2, 19, 36, 0.62);
+}
+
+.explainability-command-center .xai-evidence-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 37px;
+  padding: 7px 5px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: #a9c4d2;
+  background: transparent;
+  font-family: inherit;
+  font-size: 8px;
+  font-weight: 850;
+  line-height: 1.5;
+  text-align: center;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease, border-color 150ms ease;
+}
+
+.explainability-command-center .xai-evidence-tab:hover {
+  color: #ffffff;
+  background: rgba(74, 166, 220, 0.09);
+}
+
+.explainability-command-center .xai-evidence-tab.is-active {
+  border-color: rgba(0, 184, 120, 0.34);
+  color: #ffffff;
+  background: linear-gradient(145deg, rgba(0, 84, 89, 0.73), rgba(7, 74, 118, 0.46));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.explainability-command-center .xai-evidence-tab:focus-visible {
+  outline: 2px solid #4aa6dc;
+  outline-offset: 2px;
+}
+
+.explainability-command-center .xai-tab-panel {
+  display: block;
+  min-width: 0;
+  animation: xai-tab-reveal 180ms ease-out;
+}
+
+.explainability-command-center .xai-tab-panel[hidden] {
+  display: none !important;
+}
+
+.explainability-command-center .xai-tab-section {
+  margin: 0;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.explainability-command-center .xai-tab-section .explainability-section-heading {
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+
+.explainability-command-center .xai-tab-section .explainability-section-index {
+  flex-basis: 31px;
+  width: 31px;
+  height: 31px;
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-tab-section .explainability-section-heading h4 {
+  font-size: 12px;
+}
+
+.explainability-command-center .xai-tab-section .explainability-section-heading p {
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-evidence-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 8px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-evidence-card,
+.explainability-command-center .xai-evidence-board .explainability-evidence-card.is-featured {
+  min-height: 112px;
+  padding: 12px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-evidence-card.is-featured {
+  grid-column: span 1;
+  grid-row: auto;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-evidence-card > strong,
+.explainability-command-center .xai-evidence-board .explainability-evidence-card.is-featured > strong {
+  font-size: clamp(18px, 1.65vw, 24px);
+}
+
+.explainability-command-center .xai-evidence-board .explainability-evidence-card-head {
+  margin-bottom: 8px;
+}
+
+.explainability-command-center .xai-evidence-card-source {
+  display: block;
+  margin-top: 7px;
+  color: #8fd9be;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  overflow-wrap: anywhere;
+}
+
+/* Evidence chart composition */
+
+.explainability-command-center .xai-evidence-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(135px, 0.70fr) minmax(0, 1.30fr);
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-share-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px 10px;
+  border: 1px solid rgba(74, 166, 220, 0.21);
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(7, 49, 76, 0.70), rgba(4, 23, 43, 0.82));
+}
+
+.explainability-command-center .xai-evidence-share-title {
+  align-self: stretch;
+  color: #8edec5;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.explainability-command-center .xai-evidence-donut {
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  width: min(100%, 145px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow: 0 0 22px rgba(74, 166, 220, 0.10);
+}
+
+.explainability-command-center .xai-evidence-donut-center {
+  position: absolute;
+  inset: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(74, 166, 220, 0.25);
+  border-radius: 50%;
+  background: #082b43;
+  text-align: center;
+}
+
+.explainability-command-center .xai-evidence-donut-center strong {
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-evidence-donut-center span {
+  color: #8fc9db;
+  font-size: 8px;
+  font-weight: 850;
+}
+
+.explainability-command-center .xai-evidence-share-list {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-share-row {
+  display: grid;
+  grid-template-columns: 7px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-share-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.explainability-command-center .xai-evidence-share-row > bdi {
+  min-width: 0;
+  color: #c5dbe5;
+  font-size: 8px;
+  font-weight: 650;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-share-row > strong {
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-evidence-share-note {
+  margin: 0;
+  color: #8faebe;
+  font-size: 8px;
+  line-height: 1.7;
+}
+
+.explainability-command-center .xai-evidence-share-empty {
+  justify-content: center;
+  min-height: 150px;
+}
+
+.explainability-command-center .xai-evidence-share-empty p {
+  margin: 0;
+  color: #a9c4d2;
+  font-size: 9px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Ranking list compact in the board */
+
+.explainability-command-center .xai-evidence-board .xai-evidence-lab {
+  margin-top: 12px;
+  padding: 13px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-lab-heading {
+  align-items: flex-start;
+  padding-bottom: 11px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-lab-heading h5 {
+  font-size: 13px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-lab-heading p {
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-lab-metric {
+  max-width: 45%;
+  padding: 6px 8px;
+  font-size: 8px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-ranking-list {
+  gap: 7px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row > summary {
+  padding: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-heading {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 7px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-rank {
+  width: 26px;
+  height: 26px;
+  font-size: 8px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-name {
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-value {
+  font-size: 10px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-bar-track {
+  height: 6px;
+  margin-top: 8px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-details {
+  padding: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-detail-list > span {
+  font-size: 8px;
+}
+
+/* Data provenance and methodology tabs */
+
+.explainability-command-center .xai-evidence-board .explainability-provenance-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-provenance-field {
+  min-height: 86px;
+  padding: 11px;
+  border: 1px solid rgba(74, 166, 220, 0.19);
+  border-radius: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-provenance-field.is-wide {
+  grid-column: 1 / -1;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-provenance-field > span {
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-provenance-field > bdi {
+  font-size: 10px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-method-readout {
+  padding: 16px;
+}
+
+.explainability-command-center .xai-evidence-board .explainability-method-readout > strong {
+  font-size: 16px;
+}
+
+.explainability-command-center .xai-method-fields {
+  display: grid;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 12px;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 9px;
+  background: rgba(4, 23, 43, 0.52);
+}
+
+.explainability-command-center .xai-method-fields > span {
+  color: #81d9c1;
+  font-size: 9px;
+  font-weight: 850;
+}
+
+.explainability-command-center .xai-method-fields > code {
+  color: #c7e0e9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Audit trace */
+
+.explainability-command-center .xai-audit-section {
+  border-color: rgba(74, 166, 220, 0.24);
+  background: linear-gradient(145deg, rgba(7, 54, 79, 0.68), rgba(4, 23, 43, 0.84));
+}
+
+.explainability-command-center .xai-audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-audit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(74, 166, 220, 0.17);
+  border-radius: 9px;
+  background: rgba(4, 23, 43, 0.52);
+}
+
+.explainability-command-center .xai-audit-field > span {
+  color: #76d4b5;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.07em;
+}
+
+.explainability-command-center .xai-audit-field > strong {
+  color: #e9f3f7;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-audit-execution-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(230, 177, 91, 0.26);
+  border-radius: 9px;
+  background: rgba(138, 94, 35, 0.11);
+}
+
+.explainability-command-center .xai-audit-note-indicator {
+  flex: 0 0 7px;
+  width: 7px;
+  height: 7px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #e6b15b;
+  box-shadow: 0 0 8px rgba(230, 177, 91, 0.42);
+}
+
+.explainability-command-center .xai-audit-execution-note strong {
+  color: #edc27b;
+  font-size: 9px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-audit-execution-note p {
+  margin: 5px 0 0;
+  color: #c9c1b2;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.explainability-command-center .xai-audit-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.explainability-command-center .xai-audit-note-group {
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(74, 166, 220, 0.17);
+  border-radius: 9px;
+  background: rgba(4, 23, 43, 0.46);
+}
+
+.explainability-command-center .xai-audit-note-group h5 {
+  margin: 0 0 8px;
+  color: #8ce6c3;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-audit-note-group.is-limitation h5 {
+  color: #edc27b;
+}
+
+.explainability-command-center .xai-audit-note-group ul {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding-inline-start: 17px;
+}
+
+.explainability-command-center .xai-audit-note-group li {
+  color: #c0d2dc;
+  font-size: 9px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+/* Compact header and content spacing */
+
+.explainability-command-center .explainability-content {
+  gap: 14px;
+}
+
+.explainability-command-center .explainability-header {
+  padding: 18px 21px;
+  border-radius: 14px;
+}
+
+.explainability-command-center .explainability-header h3 {
+  font-size: clamp(19px, 2vw, 25px);
+}
+
+.explainability-command-center .explainability-header p {
+  font-size: 11px;
+}
+
+/* Responsive dual board */
+
+@media (max-width: 1150px) {
+  .explainability-command-center .xai-dual-board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-mission-stations {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .explainability-command-center .xai-evidence-visual-grid {
+    grid-template-columns: minmax(170px, 0.65fr) minmax(0, 1.35fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .explainability-command-center .xai-mission-stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainability-command-center .xai-mission-station:not(:last-child)::after {
+    display: none;
+  }
+
+  .explainability-command-center .xai-mission-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainability-command-center .xai-evidence-visual-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-evidence-share-card {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.55fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .explainability-command-center .xai-evidence-share-title,
+  .explainability-command-center .xai-evidence-share-note {
+    grid-column: 1 / -1;
+  }
+
+  .explainability-command-center .xai-evidence-donut {
+    grid-row: span 1;
+    width: min(100%, 130px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 560px) {
+  .explainability-command-center .xai-mission-board,
+  .explainability-command-center .xai-evidence-board {
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .explainability-command-center .xai-board-heading {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .explainability-command-center .xai-board-state,
+  .explainability-command-center .xai-board-evidence-count {
+    margin-inline-start: auto;
+  }
+
+  .explainability-command-center .xai-mission-stations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .explainability-command-center .xai-mission-station {
+    padding: 7px;
+  }
+
+  .explainability-command-center .xai-mission-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-mission-metric-card {
+    min-height: 90px;
+  }
+
+  .explainability-command-center .xai-evidence-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explainability-command-center .xai-evidence-tab {
+    min-height: 38px;
+    font-size: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-board .explainability-provenance-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-evidence-board .explainability-provenance-field.is-wide {
+    grid-column: 1;
+  }
+
+  .explainability-command-center .xai-audit-grid,
+  .explainability-command-center .xai-audit-notes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-lab-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-lab-metric {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainability-command-center .xai-tab-panel {
+    animation: none;
+  }
+
+  .explainability-command-center .xai-evidence-tab,
+  .explainability-command-center .xai-mission-stage,
+  .explainability-command-center .xai-evidence-row {
+    transition: none;
+  }
+}
+
+@keyframes xai-tab-reveal {
+  from {
+    opacity: 0.65;
+    transform: translateY(3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RUSHD AI - MISSION CONTROL & EVIDENCE LIST REFINEMENT V4 */
+
+/* Independent content-driven heights for both boards. */
+.explainability-command-center .xai-dual-board {
+  align-items: start;
+  align-content: start;
+}
+
+.explainability-command-center .xai-mission-board,
+.explainability-command-center .xai-evidence-board {
+  align-self: start;
+  height: fit-content;
+  min-height: 0;
+}
+
+/* Compact evidence summary. */
+.explainability-command-center .xai-evidence-context-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-context-row {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(74, 166, 220, 0.20);
+  border-radius: 10px;
+  background: linear-gradient(105deg, rgba(7, 74, 118, 0.24), rgba(4, 31, 51, 0.60));
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-context-rank {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid rgba(74, 166, 220, 0.28);
+  border-radius: 8px;
+  color: #9edcf2;
+  background: rgba(74, 166, 220, 0.10);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.explainability-command-center .xai-evidence-context-main {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-context-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 12px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-context-heading > span {
+  color: #b8d4df;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-context-heading > strong {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-context-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.explainability-command-center .xai-evidence-context-details > span {
+  padding: 5px 8px;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 7px;
+  color: #b4d0dc;
+  background: rgba(4, 23, 43, 0.42);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-evidence-context-source {
+  color: #83d8b9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 8px;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-context-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-inline-start: 3px solid #00b878;
+  border-radius: 7px;
+  color: #a9c8d5;
+  background: rgba(0, 84, 89, 0.20);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Full-width analytical ranking list. */
+.explainability-command-center .xai-evidence-board .xai-evidence-visual-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 10px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-ranking-list {
+  grid-row: 1;
+  gap: 7px;
+  width: 100%;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row {
+  border: 1px solid rgba(74, 166, 220, 0.22);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(7, 49, 76, 0.66), rgba(4, 23, 43, 0.78));
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row:hover,
+.explainability-command-center .xai-evidence-board .xai-evidence-row[open] {
+  border-color: rgba(74, 166, 220, 0.52);
+  background: rgba(7, 55, 76, 0.78);
+}
+
+/* First backend-ranked item receives a restrained highlight. */
+.explainability-command-center .xai-evidence-board .xai-evidence-row.is-top-ranked {
+  border-color: rgba(0, 184, 120, 0.58);
+  background: linear-gradient(110deg, rgba(0, 84, 89, 0.38), rgba(4, 37, 54, 0.82));
+  box-shadow: inset 3px 0 0 rgba(0, 184, 120, 0.82);
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 12px 14px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-heading {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) minmax(105px, auto);
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-rank {
+  width: 30px;
+  height: 30px;
+  font-size: 10px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-name {
+  color: #effaff;
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-value {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 950;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row.is-top-ranked .xai-evidence-row-value {
+  color: #9aebc9;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-bar-track {
+  height: 8px;
+  margin: 0;
+  border-radius: 999px;
+  background: rgba(74, 166, 220, 0.12);
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-bar {
+  min-width: 3px;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #078caa, #00b878);
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row.is-top-ranked .xai-evidence-bar {
+  background: linear-gradient(90deg, #00a68b, #78e0b5);
+}
+
+.explainability-command-center .xai-evidence-row-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding-inline-start: 41px;
+}
+
+.explainability-command-center .xai-evidence-row-meta > span {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid rgba(74, 166, 220, 0.18);
+  border-radius: 7px;
+  color: #a9c7d4;
+  background: rgba(4, 23, 43, 0.48);
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-evidence-row-meta strong {
+  color: #dff8f0;
+  font-size: 10px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.explainability-command-center .xai-evidence-row-meta small {
+  color: #91b3c2;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-details {
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(74, 166, 220, 0.14);
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-detail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-row-detail-list > span {
+  font-size: 9px;
+}
+
+/* Compact distribution chart below the ranked rows. */
+.explainability-command-center .xai-evidence-board .xai-evidence-share-card {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "donut legend"
+    "note note";
+  align-items: center;
+  gap: 8px 14px;
+  padding: 10px 13px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-title {
+  grid-area: title;
+  text-align: start;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-donut {
+  grid-area: donut;
+  width: 82px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+  grid-area: legend;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 12px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-note {
+  grid-area: note;
+  font-size: 9px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-empty {
+  display: flex;
+  grid-template-areas: none;
+  min-height: 0;
+  padding: 12px;
+}
+
+@media (max-width: 760px) {
+  .explainability-command-center .xai-evidence-board .xai-evidence-row-heading {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-row-value {
+    grid-column: 2;
+    justify-self: start;
+    text-align: start;
+  }
+
+  .explainability-command-center .xai-evidence-row-meta {
+    padding-inline-start: 37px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .explainability-command-center .xai-evidence-context-row {
+    grid-template-columns: 29px minmax(0, 1fr);
+    gap: 8px;
+    padding: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-context-rank {
+    width: 27px;
+    height: 27px;
+  }
+
+  .explainability-command-center .xai-evidence-row-meta {
+    padding-inline-start: 0;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-card {
+    grid-template-columns: 72px minmax(0, 1fr);
+    padding: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-donut {
+    width: 68px;
+  }
+}
+/* RUSHD AI - VERTICAL BOARD & DISTRIBUTION CLARITY V5 */
+
+/* Stack Mission Control above Evidence Intelligence. */
+.explainability-command-center .xai-dual-board {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  align-items: stretch;
+  align-content: start;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-dual-board > .xai-mission-board,
+.explainability-command-center .xai-dual-board > .xai-evidence-board {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  align-self: stretch;
+}
+
+/* Use the full Evidence Intelligence width for its visual content. */
+.explainability-command-center .xai-evidence-board .xai-evidence-visual-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+/* Larger, more legible displayed-value distribution panel. */
+.explainability-command-center .xai-evidence-board .xai-evidence-share-card {
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) minmax(0, 1fr);
+  grid-template-areas:
+    "title title"
+    "donut legend"
+    "note note";
+  align-items: center;
+  justify-items: stretch;
+  gap: 16px 30px;
+  width: 100%;
+  min-width: 0;
+  padding: 24px clamp(20px, 2.6vw, 34px);
+  border-radius: 16px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-title {
+  grid-area: title;
+  align-self: stretch;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 900;
+  text-align: start;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-donut {
+  grid-area: donut;
+  width: clamp(180px, 19vw, 220px);
+  max-width: 100%;
+  justify-self: center;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-donut-center {
+  inset: 25%;
+  gap: 6px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-donut-center strong {
+  font-size: 30px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-donut-center span {
+  font-size: 11px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+  grid-area: legend;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-row {
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 12px;
+  border: 1px solid rgba(74, 166, 220, 0.20);
+  border-radius: 11px;
+  background: rgba(7, 74, 118, 0.17);
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-dot {
+  width: 10px;
+  height: 10px;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-row bdi {
+  min-width: 0;
+  color: #e2f2f8;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-row strong {
+  color: #8edec5;
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.explainability-command-center .xai-evidence-board .xai-evidence-share-note {
+  grid-area: note;
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: start;
+}
+
+/* Medium screens: retain a prominent chart and readable legend. */
+@media (max-width: 760px) {
+  .explainability-command-center .xai-dual-board {
+    gap: 16px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-card {
+    grid-template-columns: minmax(145px, 175px) minmax(0, 1fr);
+    gap: 14px 20px;
+    padding: 19px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-donut {
+    width: 165px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-row {
+    min-height: 52px;
+    padding: 10px;
+  }
+}
+
+/* Small screens: place the chart above a compact two-column legend. */
+@media (max-width: 560px) {
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "donut"
+      "legend"
+      "note";
+    justify-items: stretch;
+    gap: 14px;
+    padding: 17px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-title {
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-donut {
+    width: 190px;
+    justify-self: center;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-row {
+    min-height: 52px;
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-row bdi {
+    font-size: 12px;
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-row strong {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 380px) {
+  .explainability-command-center .xai-evidence-board .xai-evidence-share-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-evidence-board .xai-evidence-donut {
+    width: 180px;
+  }
+}

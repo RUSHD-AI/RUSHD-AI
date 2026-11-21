@@ -579,6 +579,7 @@ function App() {
   const [asking, setAsking] = useState(false)
   const [askError, setAskError] = useState('')
   const [selectedExplorer, setSelectedExplorer] = useState(null)
+  const [explainabilityTabs, setExplainabilityTabs] = useState({})
 
   const t = copy[locale]
   const isArabic = locale === 'ar'
@@ -1651,6 +1652,163 @@ function App() {
       0,
     )
 
+    // Each answer keeps its own selected evidence tab.
+    const panelKey = String(
+      interpretation.question || interpretation.effective_intent || 'analysis'
+    )
+
+    const panelHash = Array.from(panelKey)
+      .reduce(
+        (hash, character) =>
+          ((hash * 31) + character.codePointAt(0)) >>> 0,
+        7,
+      )
+      .toString(36)
+
+    const panelId = `rushd-xai-${panelHash}`
+    const activeExplainabilityTab = explainabilityTabs[panelKey] || 'analysis'
+
+    const selectExplainabilityTab = (tab) => {
+      setExplainabilityTabs((current) => ({
+        ...current,
+        [panelKey]: tab,
+      }))
+    }
+
+    // Four visible mission stations retain all six original trace stages.
+    const pipelineStations = [
+      {
+        code: '01',
+        title: isArabic ? '\u0641\u0647\u0645 \u0627\u0644\u0637\u0644\u0628' : 'REQUEST ANALYSIS',
+        summary: isArabic ? '\u0641\u0647\u0645 \u0627\u0644\u0633\u0624\u0627\u0644 \u0648\u062a\u062d\u062f\u064a\u062f \u0646\u064a\u062a\u0647' : 'Question and intent',
+        stages: pipelineStages.slice(0, 2),
+      },
+      {
+        code: '02',
+        title: isArabic ? '\u0627\u0644\u062a\u062e\u0637\u064a\u0637' : 'AI PLANNING',
+        summary: isArabic ? '\u0628\u0646\u0627\u0621 \u062e\u0637\u0629 \u0627\u0644\u062a\u0646\u0641\u064a\u0630' : 'Analysis plan',
+        stages: pipelineStages.slice(2, 3),
+      },
+      {
+        code: '03',
+        title: isArabic ? '\u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0627\u0633\u062a\u0639\u0644\u0627\u0645' : 'QUERY EXECUTION',
+        summary: isArabic ? '\u0646\u0637\u0627\u0642 \u0627\u0644\u062a\u0646\u0641\u064a\u0630 \u0648\u0627\u0644\u0641\u0644\u0627\u062a\u0631' : 'Scope and filters',
+        stages: pipelineStages.slice(3, 4),
+      },
+      {
+        code: '04',
+        title: isArabic ? '\u0627\u0644\u0623\u062f\u0644\u0629 \u0648\u0627\u0644\u0646\u062a\u064a\u062c\u0629' : 'EVIDENCE & RESULT',
+        summary: isArabic ? '\u0627\u0644\u0623\u062f\u0644\u0629 \u0648\u0627\u0644\u0645\u062e\u0631\u062c \u0627\u0644\u0646\u0647\u0627\u0626\u064a' : 'Evidence and final output',
+        stages: pipelineStages.slice(4, 6),
+      },
+    ]
+
+    const financialEvidence = evidence.find(
+      (item) => item.unit === 'currency_amount'
+    )
+
+    const percentageEvidence = evidence.find(
+      (item) => item.unit === 'percent'
+    )
+
+    const identityEvidence = evidence.find(
+      (item) => item.metric === 'distinct_procurement_identities'
+    )
+
+    const volumeEvidence = evidence.find((item) =>
+      [
+        'procurement_records',
+        'line_items',
+        'categories_returned',
+        'items_returned',
+        'supplier_count',
+      ].includes(item.metric)
+    )
+
+    const missionMetricCandidates = [
+      financialEvidence || evidence[0],
+      percentageEvidence || identityEvidence,
+      volumeEvidence || evidence.find(
+        (item) => item !== financialEvidence && item !== identityEvidence
+      ),
+    ]
+
+    const missionMetricItems = missionMetricCandidates
+      .filter(Boolean)
+      .reduce((unique, item) => {
+        if (!unique.some((existing) => existing.metric === item.metric)) {
+          unique.push({
+            ...item,
+            displayLabel: labelFor(item.metric, metricLabels),
+            displayValue: formatValue(item),
+            shortCode: item.unit === 'currency_amount'
+              ? 'FIN'
+              : item.unit === 'percent'
+                ? 'SHARE'
+                : 'COUNT',
+          })
+        }
+
+        return unique
+      }, [])
+      .slice(0, 3)
+
+    // The visual share chart uses only positive returned ranking values.
+    // Its denominator is the sum of the positive displayed rows.
+    const rankedDonutRows = rankedChartRows.filter(
+      (row) => row.numericValue > 0
+    )
+
+    const rankedDonutTotal = rankedDonutRows.reduce(
+      (total, row) => total + row.numericValue,
+      0,
+    )
+
+    const donutPalette = [
+      '#00B878',
+      '#4AA6DC',
+      '#56C7C2',
+      '#78A9E8',
+      '#A4D9C8',
+      '#74C6A6',
+      '#3D8DBB',
+      '#9AC6E2',
+    ]
+
+    let donutOffset = 0
+
+    const rankedDonutSegments = rankedDonutRows.map((row, index) => {
+      const share = rankedDonutTotal > 0
+        ? (row.numericValue / rankedDonutTotal) * 100
+        : 0
+
+      const segment = {
+        ...row,
+        share,
+        start: donutOffset,
+        end: donutOffset + share,
+        color: donutPalette[index % donutPalette.length],
+      }
+
+      donutOffset += share
+
+      return segment
+    })
+
+    const rankedDonutGradient = rankedDonutSegments.length
+      ? `conic-gradient(${rankedDonutSegments
+          .map((segment) =>
+            `${segment.color} ${segment.start}% ${segment.end}%`
+          )
+          .join(', ')})`
+      : 'none'
+
+    const formatShare = (value) =>
+      `${new Intl.NumberFormat(isArabic ? 'ar-SA' : 'en-US', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      }).format(value)}%`
+
     return (
       <details className="explainability-panel explainability-command-center" dir={isArabic ? 'rtl' : 'ltr'}>
         <summary>
@@ -1679,294 +1837,736 @@ function App() {
             </div>
           </div>
 
-          <section className="explainability-section explainability-routing-section">
-            <div className="explainability-section-heading">
-              <span className="explainability-section-index">01</span>
-              <div>
-                <h4>{isArabic ? '\u0645\u0633\u0627\u0631 \u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062a\u062d\u0644\u064a\u0644\u064a' : 'ANALYSIS ROUTE'}</h4>
-                <p>{isArabic ? '\u0643\u064a\u0641 \u0641\u0647\u0645 \u0627\u0644\u0648\u0643\u064a\u0644 \u0637\u0644\u0628\u0643 \u0648\u062d\u0648\u0651\u0644\u0647 \u0625\u0644\u0649 \u062e\u0637\u0629 \u062a\u0646\u0641\u064a\u0630.' : 'How the agent interpreted your request and translated it into an execution plan.'}</p>
-              </div>
-              <span className="explainability-route-status">
-                {interpretation.context_applied
-                  ? (isArabic ? '\u0627\u0644\u0633\u064a\u0627\u0642 \u0645\u0637\u0628\u0651\u0642' : 'CONTEXT APPLIED')
-                  : (isArabic ? '\u0633\u064a\u0627\u0642 \u0645\u0633\u062a\u0642\u0644' : 'STANDALONE')}
-              </span>
-            </div>
+          <div className="xai-dual-board">
 
-            <div className="explainability-route-track xai-mission-pipeline" role="list">
-              {pipelineStages.map((stage) => (
-                <details
-                  className={`explainability-route-step xai-mission-stage${stage.available ? ' is-available' : ' is-unavailable'}`}
-                  key={stage.key}
-                  role="listitem"
-                  open={stage.key === 'question'}
-                >
-                  <summary className="xai-mission-stage-summary">
-                    <span className="explainability-route-marker xai-stage-marker">{stage.code}</span>
-                    <span className="xai-stage-copy">
-                      <span className="xai-stage-kicker">{stage.title}</span>
-                      <strong>{stage.headline}</strong>
-                    </span>
-                    <span className="xai-stage-state">{stage.status}</span>
-                  </summary>
+            {/* LEFT BOARD: MISSION CONTROL */}
 
-                  <div className="xai-stage-details">
-                    <span className="xai-stage-detail-caption">
-                      {isArabic ? 'بيانات التتبع' : 'TRACE DETAILS'}
-                    </span>
-                    <dl>
-                      {stage.details
-                        .filter(([, value]) =>
-                          value !== null &&
-                          value !== undefined &&
-                          value !== ''
-                        )
-                        .map(([label, value], index) => (
-                          <div className="xai-stage-detail-row" key={`${stage.key}-${index}`}>
-                            <dt>{label}</dt>
-                            <dd dir="auto">{String(value)}</dd>
-                          </div>
-                        ))}
-                    </dl>
-                  </div>
-                </details>
-              ))}
-            </div>
-          </section>
-          <section className="explainability-section explainability-evidence-section">
-            <div className="explainability-section-heading">
-              <span className="explainability-section-index">02</span>
-              <div>
-                <h4>{t.explainabilityEvidence}</h4>
-                <p>{isArabic ? '\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u0631\u062c\u0629 \u0645\u0646 \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.' : 'Measured indicators returned by the executed analysis.'}</p>
-              </div>
-              <span className="explainability-evidence-count" dir="auto">
-                {formatNumber(evidence.length)} {isArabic ? '\u0645\u0624\u0634\u0631\u0627\u062a' : 'INDICATORS'}
-              </span>
-            </div>
+            <section className="xai-mission-board" aria-label={isArabic ? 'مركز قيادة رُشد' : 'RUSHD AI Mission Control'}>
 
-            {evidence.length ? (
-              <div className="explainability-evidence-grid">
-                {evidence.map((item, index) => (
-                  <div
-                    className={`explainability-evidence-card${index === 0 ? ' is-featured' : ''}`}
-                    key={`${item.metric}-${index}`}
-                  >
-                    <div className="explainability-evidence-card-head">
-                      <span>{labelFor(item.metric, metricLabels)}</span>
-                      <bdi>{String(index + 1).padStart(2, '0')}</bdi>
-                    </div>
-                    <strong dir="auto">{formatValue(item)}</strong>
-                    {item.details && (
-                      <div className="explainability-detail-list">
-                        {Object.entries(item.details).map(([key, value]) => (
-                          <span key={key}>{formatDetail(key, value)}</span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p>{t.explainabilityNoEvidence}</p>
-            )}
-
-            {rankedChartRows.length > 0 && (
-              <div
-                className="xai-evidence-lab"
-                aria-label={isArabic ? '\u0645\u062e\u062a\u0628\u0631 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0623\u062f\u0644\u0629' : 'Evidence ranking lab'}
-              >
-                <div className="xai-evidence-lab-heading">
-                  <div>
-                    <span className="xai-evidence-lab-kicker">
-                      {isArabic ? '\u062a\u062d\u0644\u064a\u0644 \u0628\u0635\u0631\u064a \u0644\u0644\u0623\u062f\u0644\u0629' : 'VISUAL EVIDENCE ANALYSIS'}
-                    </span>
-                    <h5>
-                      {isArabic ? '\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0631\u062a\u0628\u0629' : 'Ranked results comparison'}
-                    </h5>
-                    <p>
-                      {isArabic
-                        ? '\u0645\u0642\u0627\u0631\u0646\u0629 \u0642\u064a\u0645 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0639\u0627\u062f\u0629 \u0645\u0646 \u0645\u062d\u0631\u0643 \u0627\u0644\u0623\u062f\u0644\u0629.'
-                        : 'Compare the ranked values returned by the evidence engine.'}
-                    </p>
-                  </div>
-
-                  <span className="xai-evidence-lab-metric">
-                    {rankedChartMetricLabel}
-                  </span>
+              <div className="xai-board-heading">
+                <div>
+                  <span className="xai-board-eyebrow">RUSHD AI / MISSION CONTROL</span>
+                  <h4>{isArabic ? '\u0645\u0631\u0643\u0632 \u0642\u064a\u0627\u062f\u0629 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a' : 'Mission Control'}</h4>
+                  <p>{isArabic ? '\u0631\u062d\u0644\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644 \u0645\u0646 \u0627\u0644\u0633\u0624\u0627\u0644 \u0625\u0644\u0649 \u0627\u0644\u0623\u062f\u0644\u0629 \u0627\u0644\u0641\u0639\u0644\u064a\u0629' : 'From the original question to traceable evidence'}</p>
                 </div>
 
-                <div className="xai-evidence-ranking-list">
-                  {rankedChartRows.map((row) => {
-                    const barWidth = rankedChartMaximum > 0
-                      ? `${Math.max(2, Math.min(100, Math.abs(row.numericValue) / rankedChartMaximum * 100))}%`
-                      : '0%'
+                <span className="xai-board-state">
+                  <i />
+                  {formatNumber(pipelineStages.filter((stage) => stage.available).length)} / 6
+                  {' '}{isArabic ? '\u0645\u0631\u0627\u062d\u0644 \u0645\u062a\u0627\u062d\u0629' : 'TRACE STAGES'}
+                </span>
+              </div>
 
-                    const formattedValue = rankedChartMetric === 'total_spending'
-                      ? formatAmount(row.numericValue)
-                      : formatNumber(row.numericValue)
+              <div className="xai-mission-route-line">
+                <span>{isArabic ? '\u0631\u062d\u0644\u0629 \u0627\u0644\u0642\u0631\u0627\u0631 \u0627\u0644\u062a\u062d\u0644\u064a\u0644\u064a' : 'ANALYTICAL EXECUTION ROUTE'}</span>
+                <span className="xai-route-endpoint">
+                  {isArabic ? '\u0627\u0644\u0623\u062f\u0644\u0629 \u0627\u0644\u0641\u0639\u0644\u064a\u0629' : 'EVIDENCE OUTPUT'}
+                </span>
+              </div>
 
-                    const rank = row.item.details?.rank ?? row.index + 1
+              <div className="xai-mission-stations" role="list">
 
-                    return (
-                      <details
-                        className={`xai-evidence-row${row.numericValue < 0 ? ' is-negative' : ''}`}
-                        key={row.item.source_path || `${row.item.metric}-${row.index}`}
-                      >
-                        <summary className="xai-evidence-row-summary">
-                          <div className="xai-evidence-row-heading">
-                            <span className="xai-evidence-row-rank">
-                              {String(rank).padStart(2, '0')}
+                {pipelineStations.map((station) => (
+                  <div className="xai-mission-station" key={station.code} role="listitem">
+
+                    <div className="xai-mission-station-heading">
+                      <span className="xai-mission-station-number">{station.code}</span>
+
+                      <div>
+                        <strong>{station.title}</strong>
+                        <small>{station.summary}</small>
+                      </div>
+                    </div>
+
+                    <div className="xai-mission-stage-stack">
+                      {station.stages.map((stage) => (
+                        <details
+                          className={`xai-mission-stage${stage.available ? ' is-available' : ' is-unavailable'}`}
+                          key={stage.key}
+                          open={stage.key === 'question'}
+                        >
+                          <summary className="xai-mission-stage-summary">
+                            <span className="explainability-route-marker xai-stage-marker">
+                              {stage.code}
                             </span>
 
-                            <bdi className="xai-evidence-row-name">
-                              {row.displayLabel}
-                            </bdi>
+                            <span className="xai-stage-copy">
+                              <span className="xai-stage-kicker">{stage.title}</span>
+                              <strong>{stage.headline}</strong>
+                            </span>
 
-                            <strong className="xai-evidence-row-value" dir="auto">
-                              {formattedValue}
-                            </strong>
+                            <span className="xai-stage-state">
+                              {stage.available
+                                ? (isArabic ? '\u0645\u062a\u0627\u062d' : 'READY')
+                                : (isArabic ? '\u063a\u064a\u0631 \u0645\u062a\u0627\u062d' : 'N/A')}
+                            </span>
+                          </summary>
+
+                          <div className="xai-stage-details">
+                            <span className="xai-stage-detail-caption">
+                              {isArabic ? '\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u062a\u0628\u0639' : 'TRACE DETAILS'}
+                            </span>
+
+                            <dl>
+                              {stage.details
+                                .filter(([, value]) =>
+                                  value !== null &&
+                                  value !== undefined &&
+                                  value !== ''
+                                )
+                                .map(([label, value], index) => (
+                                  <div className="xai-stage-detail-row" key={`${stage.key}-${index}`}>
+                                    <dt>{label}</dt>
+                                    <dd dir="auto">{String(value)}</dd>
+                                  </div>
+                                ))}
+                            </dl>
                           </div>
+                        </details>
+                      ))}
+                    </div>
+
+                  </div>
+                ))}
+
+              </div>
+
+              <div className="xai-mission-metrics-heading">
+                <span>{isArabic ? '\u0645\u0624\u0634\u0631\u0627\u062a \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644' : 'ANALYSIS OUTPUT METRICS'}</span>
+                <bdi>{formatNumber(evidence.length)} {isArabic ? '\u0623\u062f\u0644\u0629' : 'EVIDENCE ITEMS'}</bdi>
+              </div>
+
+              {missionMetricItems.length > 0 ? (
+                <div className="xai-mission-metrics">
+                  {missionMetricItems.map((item, index) => (
+                    <article className={`xai-mission-metric-card metric-${index + 1}`} key={item.metric}>
+                      <div className="xai-metric-card-top">
+                        <span>{item.displayLabel}</span>
+                        <bdi>{item.shortCode}</bdi>
+                      </div>
+
+                      <strong dir="auto">{item.displayValue}</strong>
+
+                      {item.source_path && (
+                        <small dir="ltr">{item.source_path}</small>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="xai-empty-state">{t.explainabilityNoEvidence}</p>
+              )}
+
+              <div className="xai-transparency-strip">
+                <span className="xai-transparency-check" aria-hidden="true">✓</span>
+
+                <div>
+                  <strong>
+                    {isArabic ? '\u0634\u0641\u0627\u0641\u064a\u0629 \u0643\u0627\u0645\u0644\u0629: \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0645\u0631\u062a\u0628\u0637\u0629 \u0628\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u062d\u0644\u064a\u0644' : 'Evidence-linked analytical output'}
+                  </strong>
+
+                  <small>
+                    {formatNumber(evidence.length)}
+                    {' '}{isArabic ? '\u0645\u0624\u0634\u0631\u0627\u062a \u0645\u0633\u062a\u0644\u0645\u0629 \u0645\u0646 \u0645\u062d\u0631\u0643 \u0627\u0644\u0623\u062f\u0644\u0629' : 'indicators received from the evidence engine'}
+                  </small>
+                </div>
+              </div>
+
+            </section>
+
+            {/* RIGHT BOARD: ANALYTICAL EVIDENCE */}
+
+            <section className="xai-evidence-board" aria-label={isArabic ? 'لوحة الأدلة التحليلية' : 'Analytical Evidence Board'}>
+
+              <div className="xai-board-heading">
+                <div>
+                  <span className="xai-board-eyebrow">RUSHD AI / EVIDENCE INTELLIGENCE</span>
+                  <h4>{isArabic ? '\u0644\u0648\u062d\u0629 \u0627\u0644\u0623\u062f\u0644\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644\u064a\u0629' : 'Analytical Evidence Board'}</h4>
+                  <p>{isArabic ? '\u0627\u0644\u0623\u062f\u0644\u0629 \u0648\u0627\u0644\u0645\u0646\u0647\u062c\u064a\u0629 \u0648\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a' : 'Evidence, methodology and data lineage'}</p>
+                </div>
+
+                <span className="xai-board-evidence-count">
+                  {formatNumber(evidence.length)}
+                </span>
+              </div>
+
+              <div className="xai-evidence-tabs" role="tablist" aria-label={isArabic ? '\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u0623\u062f\u0644\u0629' : 'Evidence board sections'}>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${panelId}-tab-analysis`}
+                  aria-selected={activeExplainabilityTab === 'analysis'}
+                  aria-controls={`${panelId}-analysis`}
+                  className={`xai-evidence-tab${activeExplainabilityTab === 'analysis' ? ' is-active' : ''}`}
+                  onClick={() => selectExplainabilityTab('analysis')}
+                >
+                  {isArabic ? '\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0646\u062a\u0627\u0626\u062c' : 'RESULT ANALYSIS'}
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${panelId}-tab-method`}
+                  aria-selected={activeExplainabilityTab === 'method'}
+                  aria-controls={`${panelId}-method`}
+                  className={`xai-evidence-tab${activeExplainabilityTab === 'method' ? ' is-active' : ''}`}
+                  onClick={() => selectExplainabilityTab('method')}
+                >
+                  {isArabic ? '\u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0645\u0646\u0647\u062c\u064a\u0629' : 'METHODOLOGY'}
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${panelId}-tab-source`}
+                  aria-selected={activeExplainabilityTab === 'source'}
+                  aria-controls={`${panelId}-source`}
+                  className={`xai-evidence-tab${activeExplainabilityTab === 'source' ? ' is-active' : ''}`}
+                  onClick={() => selectExplainabilityTab('source')}
+                >
+                  {isArabic ? '\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a' : 'DATA SOURCE'}
+                </button>
+
+                <button
+                  type="button"
+                  role="tab"
+                  id={`${panelId}-tab-audit`}
+                  aria-selected={activeExplainabilityTab === 'audit'}
+                  aria-controls={`${panelId}-audit`}
+                  className={`xai-evidence-tab${activeExplainabilityTab === 'audit' ? ' is-active' : ''}`}
+                  onClick={() => selectExplainabilityTab('audit')}
+                >
+                  {isArabic ? '\u0633\u062c\u0644 \u0627\u0644\u062a\u062f\u0642\u064a\u0642' : 'AUDIT TRACE'}
+                </button>
+
+              </div>
+
+              {/* TAB 1: RESULT ANALYSIS */}
+
+              <div
+                id={`${panelId}-analysis`}
+                className="xai-tab-panel"
+                role="tabpanel"
+                aria-labelledby={`${panelId}-tab-analysis`}
+                hidden={activeExplainabilityTab !== 'analysis'}
+              >
+
+                <section className="explainability-section explainability-evidence-section xai-tab-section">
+
+                  <div className="explainability-section-heading">
+                    <span className="explainability-section-index">01</span>
+
+                    <div>
+                      <h4>{t.explainabilityEvidence}</h4>
+                      <p>
+                        {isArabic
+                          ? '\u0627\u0644\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u0641\u0639\u0644\u064a\u0629 \u0627\u0644\u0645\u0633\u062a\u062e\u0631\u062c\u0629 \u0645\u0646 \u0646\u062a\u064a\u062c\u0629 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.'
+                          : 'Measured indicators returned by the executed analysis.'}
+                      </p>
+                    </div>
+                  </div>
+
+                  {evidence.length ? (
+                    <div className="xai-evidence-context-list">
+                      {evidence
+                        .map((item, index) => ({ item, index }))
+                        .filter(({ item }) =>
+                          rankedChartRows.length === 0 ||
+                          !['ranked_category', 'ranked_line_item'].includes(item.metric)
+                        )
+                        .map(({ item, index }) => (
+                          <article
+                            className="xai-evidence-context-row"
+                            key={item.source_path || `${item.metric}-${index}`}
+                          >
+                            <span className="xai-evidence-context-rank">
+                              {String(index + 1).padStart(2, '0')}
+                            </span>
+
+                            <div className="xai-evidence-context-main">
+                              <div className="xai-evidence-context-heading">
+                                <span>{labelFor(item.metric, metricLabels)}</span>
+                                <strong dir="auto">{formatValue(item)}</strong>
+                              </div>
+
+                              {item.details && Object.keys(item.details).length > 0 && (
+                                <div className="xai-evidence-context-details">
+                                  {Object.entries(item.details).map(([key, value]) => (
+                                    <span key={key}>{formatDetail(key, value)}</span>
+                                  ))}
+                                </div>
+                              )}
+
+                              {item.source_path && (
+                                <code className="xai-evidence-context-source" dir="ltr">
+                                  {item.source_path}
+                                </code>
+                              )}
+                            </div>
+                          </article>
+                        ))}
+
+                      {rankedChartRows.length > 0 && (
+                        <div className="xai-evidence-context-note">
+                          <strong>{formatNumber(rankedChartRows.length)}</strong>
+                          <span>
+                            {isArabic
+                              ? '\u0646\u062a\u0627\u0626\u062c \u0645\u0631\u062a\u0628\u0629 \u0645\u0639\u0631\u0648\u0636\u0629 \u0623\u062f\u0646\u0627\u0647 \u0645\u0639 \u0627\u0644\u0645\u0628\u0644\u063a \u0648\u0645\u0624\u0634\u0631\u0627\u062a \u0627\u0644\u0634\u0631\u0627\u0621.'
+                              : 'Ranked results are presented below with spending and purchase indicators.'}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="xai-empty-state">{t.explainabilityNoEvidence}</p>
+                  )}
+
+                </section>
+
+                {rankedChartRows.length > 0 && (
+                  <div
+                    className="xai-evidence-lab"
+                    aria-label={isArabic ? '\u0645\u062e\u062a\u0628\u0631 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0623\u062f\u0644\u0629' : 'Evidence ranking lab'}
+                  >
+
+                    <div className="xai-evidence-lab-heading">
+                      <div>
+                        <span className="xai-evidence-lab-kicker">
+                          {isArabic ? '\u062a\u062d\u0644\u064a\u0644 \u0628\u0635\u0631\u064a \u0644\u0644\u0623\u062f\u0644\u0629' : 'VISUAL EVIDENCE ANALYTICS'}
+                        </span>
+
+                        <h5>
+                          {isArabic ? '\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0631\u062a\u0628\u0629' : 'Ranked results comparison'}
+                        </h5>
+
+                        <p>
+                          {isArabic
+                            ? '\u0645\u0642\u0627\u0631\u0646\u0629 \u0627\u0644\u0642\u064a\u0645 \u0627\u0644\u0645\u0639\u0627\u062f\u0629 \u0645\u0646 \u0645\u062d\u0631\u0643 \u0627\u0644\u0623\u062f\u0644\u0629.'
+                            : 'Compare the ranked values returned by the evidence engine.'}
+                        </p>
+                      </div>
+
+                      <span className="xai-evidence-lab-metric">
+                        {rankedChartMetricLabel}
+                      </span>
+                    </div>
+
+                    <div className="xai-evidence-visual-grid">
+
+                      {rankedDonutSegments.length > 1 ? (
+                        <div className="xai-evidence-share-card">
+                          <span className="xai-evidence-share-title">
+                            {isArabic ? '\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0642\u064a\u0645 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629' : 'DISPLAYED VALUE DISTRIBUTION'}
+                          </span>
 
                           <div
-                            className="xai-evidence-bar-track"
+                            className="xai-evidence-donut"
                             role="img"
-                            aria-label={`${row.displayLabel}: ${rankedChartMetricLabel} ${formattedValue}`}
+                            aria-label={isArabic ? '\u062a\u0648\u0632\u064a\u0639 \u0642\u064a\u0645 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629' : 'Distribution of displayed ranked values'}
+                            style={{ background: rankedDonutGradient }}
                           >
-                            <span
-                              className="xai-evidence-bar"
-                              style={{ width: barWidth }}
-                            />
-                          </div>
-                        </summary>
-
-                        <div className="xai-evidence-row-details">
-                          <div className="xai-evidence-row-detail-list">
-                            {Object.entries(row.item.details || {}).map(([key, value]) => (
-                              <span key={key}>
-                                {formatDetail(key, value)}
+                            <div className="xai-evidence-donut-center">
+                              <strong>
+                                {formatNumber(rankedDonutSegments.length)}
+                              </strong>
+                              <span>
+                                {isArabic ? '\u0646\u062a\u0627\u0626\u062c' : 'RESULTS'}
                               </span>
+                            </div>
+                          </div>
+
+                          <div className="xai-evidence-share-list">
+                            {rankedDonutSegments.slice(0, 5).map((segment) => (
+                              <div className="xai-evidence-share-row" key={segment.item.source_path || segment.index}>
+                                <span
+                                  className="xai-evidence-share-dot"
+                                  style={{ backgroundColor: segment.color }}
+                                />
+
+                                <bdi>{segment.displayLabel}</bdi>
+                                <strong>{formatShare(segment.share)}</strong>
+                              </div>
                             ))}
                           </div>
 
-                          {row.item.source_path && (
-                            <div className="xai-evidence-source-path">
-                              <span>
-                                {isArabic ? '\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0635\u062f\u0631' : 'SOURCE PATH'}
-                              </span>
-                              <code dir="ltr">{row.item.source_path}</code>
-                            </div>
-                          )}
+                          <p className="xai-evidence-share-note">
+                            {isArabic
+                              ? '\u0627\u0644\u0646\u0633\u0628 \u0645\u062d\u0633\u0648\u0628\u0629 \u0645\u0646 \u0645\u062c\u0645\u0648\u0639 \u0627\u0644\u0642\u064a\u0645 \u0627\u0644\u0645\u0648\u062c\u0628\u0629 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0641\u0642\u0637.'
+                              : 'Shares use positive values among the displayed ranked results only.'}
+                          </p>
                         </div>
-                      </details>
-                    )
-                  })}
-                </div>
+                      ) : (
+                        <div className="xai-evidence-share-card xai-evidence-share-empty">
+                          <span className="xai-evidence-share-title">
+                            {isArabic ? '\u0627\u0644\u062a\u0648\u0632\u064a\u0639 \u0627\u0644\u0646\u0633\u0628\u064a' : 'RELATIVE DISTRIBUTION'}
+                          </span>
 
-                <p className="xai-evidence-lab-footnote">
-                  {isArabic
-                    ? '\u0637\u0648\u0644 \u0627\u0644\u0634\u0631\u064a\u0637 \u0646\u0633\u0628\u064a \u0625\u0644\u0649 \u0623\u0643\u0628\u0631 \u0642\u064a\u0645\u0629 \u0641\u064a \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629\u060c \u0645\u0639 \u0627\u0644\u062d\u0641\u0627\u0638 \u0639\u0644\u0649 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0645\u0635\u062f\u0631.'
-                    : 'Bar lengths are relative to the largest returned value. Original backend ranking order is preserved.'}
-                </p>
+                          <p>
+                            {isArabic
+                              ? '\u064a\u062a\u0637\u0644\u0628 \u0627\u0644\u0631\u0633\u0645 \u0642\u064a\u0645\u062a\u064a\u0646 \u0645\u0648\u062c\u0628\u062a\u064a\u0646 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644 \u0645\u0646 \u0627\u0644\u0646\u062a\u0627\u0626\u062c \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629.'
+                              : 'At least two positive ranked values are required to display a meaningful distribution.'}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="xai-evidence-ranking-list">
+                        {rankedChartRows.map((row) => {
+                          const barWidth = rankedChartMaximum > 0
+                            ? `${Math.max(2, Math.min(100, Math.abs(row.numericValue) / rankedChartMaximum * 100))}%`
+                            : '0%'
+
+                          const formattedValue = rankedChartMetric === 'total_spending'
+                            ? formatAmount(row.numericValue)
+                            : formatNumber(row.numericValue)
+
+                          const rank = row.item.details?.rank ?? row.index + 1
+                          const lineItems = row.item.details?.line_items
+                          const compositeIdentityCount = row.item.details?.order_count
+                          const recordedSpending = row.item.details?.total_spending
+
+                          const hasRecordedSpending =
+                            recordedSpending !== null &&
+                            recordedSpending !== undefined &&
+                            recordedSpending !== '' &&
+                            Number.isFinite(Number(recordedSpending))
+
+                          const hasLineItems =
+                            lineItems !== null &&
+                            lineItems !== undefined &&
+                            lineItems !== '' &&
+                            Number.isFinite(Number(lineItems))
+
+                          const hasCompositeIdentityCount =
+                            compositeIdentityCount !== null &&
+                            compositeIdentityCount !== undefined &&
+                            compositeIdentityCount !== '' &&
+                            Number.isFinite(Number(compositeIdentityCount))
+
+                          return (
+                            <details
+                              className={`xai-evidence-row${row.numericValue < 0 ? ' is-negative' : ''}${Number(rank) === 1 ? ' is-top-ranked' : ''}`}
+                              key={row.item.source_path || `${row.item.metric}-${row.index}`}
+                            >
+                              <summary className="xai-evidence-row-summary">
+                                <div className="xai-evidence-row-heading">
+                                  <span className="xai-evidence-row-rank">
+                                    {String(rank).padStart(2, '0')}
+                                  </span>
+
+                                  <bdi className="xai-evidence-row-name">
+                                    {row.displayLabel}
+                                  </bdi>
+
+                                  <strong className="xai-evidence-row-value" dir="auto">
+                                    {formattedValue}
+                                  </strong>
+                                </div>
+
+                                <div
+                                  className="xai-evidence-bar-track"
+                                  role="img"
+                                  aria-label={`${row.displayLabel}: ${rankedChartMetricLabel}${formattedValue}`}
+                                >
+                                  <span
+                                    className="xai-evidence-bar"
+                                    style={{ width: barWidth }}
+                                  />
+                                </div>
+                              <div className="xai-evidence-row-meta">
+                                {hasRecordedSpending && rankedChartMetric !== 'total_spending' && (
+                                  <span>
+                                    <strong>{formatAmount(Number(recordedSpending))}</strong>
+                                    <small>{isArabic ? '\u0627\u0644\u0645\u0628\u0644\u063a \u0627\u0644\u0645\u0633\u062c\u0644' : 'Recorded spending'}</small>
+                                  </span>
+                                )}
+
+                                {hasLineItems && (
+                                  <span>
+                                    <strong>{formatNumber(lineItems)}</strong>
+                                    <small>{isArabic ? '\u0628\u0646\u0648\u062f \u0627\u0644\u0634\u0631\u0627\u0621' : 'Purchase line items'}</small>
+                                  </span>
+                                )}
+
+                                {hasCompositeIdentityCount && (
+                                  <span>
+                                    <strong>{formatNumber(compositeIdentityCount)}</strong>
+                                    <small>{isArabic ? '\u0647\u0648\u064a\u0627\u062a \u0634\u0631\u0627\u0621 \u0645\u0631\u0643\u0628\u0629' : 'Composite purchase identities'}</small>
+                                  </span>
+                                )}
+                              </div>
+                              </summary>
+
+                              <div className="xai-evidence-row-details">
+
+                                <div className="xai-evidence-row-detail-list">
+                                  {Object.entries(row.item.details || {}).map(([key, value]) => (
+                                    <span key={key}>{formatDetail(key, value)}</span>
+                                  ))}
+                                </div>
+
+                                {row.item.source_path && (
+                                  <div className="xai-evidence-source-path">
+                                    <span>
+                                      {isArabic ? '\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0635\u062f\u0631' : 'SOURCE PATH'}
+                                    </span>
+
+                                    <code dir="ltr">{row.item.source_path}</code>
+                                  </div>
+                                )}
+
+                              </div>
+                            </details>
+                          )
+                        })}
+                      </div>
+
+                    </div>
+
+                    <p className="xai-evidence-lab-footnote">
+                      {isArabic
+                        ? '\u0637\u0648\u0644 \u0627\u0644\u0634\u0631\u064a\u0637 \u0646\u0633\u0628\u064a \u0625\u0644\u0649 \u0623\u0643\u0628\u0631 \u0642\u064a\u0645\u0629\u060c \u0645\u0639 \u0627\u0644\u062d\u0641\u0627\u0638 \u0639\u0644\u0649 \u062a\u0631\u062a\u064a\u0628 \u0627\u0644\u0645\u0635\u062f\u0631.'
+                        : 'Bar lengths are relative to the largest returned value. Original backend ranking order is preserved.'}
+                    </p>
+
+                  </div>
+                )}
+
               </div>
-            )}
-          </section>
 
-          <section className="explainability-section explainability-provenance-section">
-            <div className="explainability-section-heading">
-              <span className="explainability-section-index">03</span>
-              <div>
-                <h4>{t.explainabilityProvenance}</h4>
-                <p>{isArabic ? '\u0628\u0637\u0627\u0642\u0629 \u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u062d\u0642\u0648\u0644 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.' : 'Source registry and analytical field lineage.'}</p>
-              </div>
-              <span className="explainability-source-stamp" dir="ltr">
-                <i />
-                {provenance.source_type === 'mongodb_collection' ? 'MONGODB' : provenance.source_type}
-              </span>
-            </div>
+              {/* TAB 2: CALCULATION METHODOLOGY */}
 
-            <div className="explainability-provenance-grid">
-              {provenanceRows.map(([label, value]) => (
-                <div className="explainability-provenance-field" key={label}>
-                  <span>{label}</span>
-                  <bdi>{value}</bdi>
-                </div>
-              ))}
+              <div
+                id={`${panelId}-method`}
+                className="xai-tab-panel"
+                role="tabpanel"
+                aria-labelledby={`${panelId}-tab-method`}
+                hidden={activeExplainabilityTab !== 'method'}
+              >
 
-              {Array.isArray(provenance.order_identity_fields) && provenance.order_identity_fields.length > 0 && (
-                <div className="explainability-provenance-field is-wide">
-                  <span>{t.explainabilityIdentityFields}</span>
-                  <bdi>{provenance.order_identity_fields.join('  +  ')}</bdi>
-                </div>
-              )}
+                <section className="explainability-section explainability-method-section xai-tab-section">
 
-              {Array.isArray(provenance.category_field_priority) && provenance.category_field_priority.length > 0 && (
-                <div className="explainability-provenance-field is-wide">
-                  <span>{t.explainabilityCategoryFields}</span>
-                  <bdi>{provenance.category_field_priority.join('  ?  ')}</bdi>
-                </div>
-              )}
-            </div>
-          </section>
-
-          <section className="explainability-section explainability-method-section">
-            <div className="explainability-section-heading">
-              <span className="explainability-section-index">04</span>
-              <div>
-                <h4>{t.explainabilityMethod}</h4>
-                <p>{isArabic ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628\u064a \u0627\u0644\u0645\u0637\u0628\u0651\u0642 \u0644\u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0646\u062a\u064a\u062c\u0629.' : 'The calculation procedure used to produce the result.'}</p>
-              </div>
-              <span className="explainability-method-tag" dir="ltr">METHOD TRACE</span>
-            </div>
-
-            <div className="explainability-method-readout">
-              <span>{isArabic ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u0645\u0646\u0641\u0651\u0630' : 'EXECUTED METHOD'}</span>
-              <strong>{labelFor(method.method_code, methodLabels)}</strong>
-              <small>
-                {isArabic ? '\u0627\u0644\u0645\u0624\u0634\u0631 \u0627\u0644\u0631\u0626\u064a\u0633\u064a' : 'Primary metric'}:
-                {' '}{labelFor(method.primary_metric, metricLabels)}
-              </small>
-            </div>
-          </section>
-
-          {(recommendations.length > 0 || limitations.length > 0) && (
-            <div className="explainability-insight-rail">
-              {recommendations.length > 0 && (
-                <section className="explainability-section explainability-recommendations">
                   <div className="explainability-section-heading">
-                    <span className="explainability-section-index">05</span>
+                    <span className="explainability-section-index">02</span>
+
                     <div>
-                      <h4>{t.explainabilityRecommendations}</h4>
+                      <h4>{t.explainabilityMethod}</h4>
+                      <p>
+                        {isArabic
+                          ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628\u064a \u0627\u0644\u0645\u0637\u0628\u0651\u0642 \u0644\u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0646\u062a\u064a\u062c\u0629.'
+                          : 'The calculation procedure used to produce the result.'}
+                      </p>
+                    </div>
+
+                    <span className="explainability-method-tag" dir="ltr">METHOD TRACE</span>
+                  </div>
+
+                  <div className="explainability-method-readout">
+                    <span>{isArabic ? '\u0627\u0644\u0625\u062c\u0631\u0627\u0621 \u0627\u0644\u0645\u0646\u0641\u0651\u0630' : 'EXECUTED METHOD'}</span>
+
+                    <strong>{labelFor(method.method_code, methodLabels)}</strong>
+
+                    <small>
+                      {isArabic ? '\u0627\u0644\u0645\u0624\u0634\u0631 \u0627\u0644\u0631\u0626\u064a\u0633\u064a' : 'Primary metric'}:
+                      {' '}{labelFor(method.primary_metric, metricLabels)}
+                    </small>
+                  </div>
+
+                  {Array.isArray(method.order_identity_fields) && method.order_identity_fields.length > 0 && (
+                    <div className="xai-method-fields">
+                      <span>{t.explainabilityIdentityFields}</span>
+                      <code dir="ltr">{method.order_identity_fields.join(' + ')}</code>
+                    </div>
+                  )}
+
+                  {appliedFilterEntries.length > 0 && (
+                    <div className="xai-method-fields">
+                      <span>{isArabic ? '\u0645\u0639\u0627\u064a\u064a\u0631 \u0627\u0644\u062a\u0646\u0641\u064a\u0630' : 'APPLIED EXECUTION FILTERS'}</span>
+
+                      {appliedFilterEntries.map(([key, value]) => (
+                        <code key={key}>
+                          {labelFor(key, appliedFilterKeyLabels)}: {
+                            Array.isArray(value)
+                              ? value.map((item) => formatAppliedFilterValue(key, item)).join(', ')
+                              : formatAppliedFilterValue(key, value)
+                          }
+                        </code>
+                      ))}
+                    </div>
+                  )}
+
+                </section>
+
+              </div>
+
+              {/* TAB 3: DATA SOURCE AND LINEAGE */}
+
+              <div
+                id={`${panelId}-source`}
+                className="xai-tab-panel"
+                role="tabpanel"
+                aria-labelledby={`${panelId}-tab-source`}
+                hidden={activeExplainabilityTab !== 'source'}
+              >
+
+                <section className="explainability-section explainability-provenance-section xai-tab-section">
+
+                  <div className="explainability-section-heading">
+                    <span className="explainability-section-index">03</span>
+
+                    <div>
+                      <h4>{t.explainabilityProvenance}</h4>
+                      <p>
+                        {isArabic
+                          ? '\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u062d\u0642\u0648\u0644 \u0627\u0644\u062a\u062d\u0644\u064a\u0644.'
+                          : 'Source registry and analytical field lineage.'}
+                      </p>
+                    </div>
+
+                    <span className="explainability-source-stamp" dir="ltr">
+                      <i />
+                      {provenance.source_type === 'mongodb_collection'
+                        ? 'MONGODB'
+                        : provenance.source_type || 'NOT SPECIFIED'}
+                    </span>
+                  </div>
+
+                  <div className="explainability-provenance-grid">
+                    {provenanceRows.map(([label, value]) => (
+                      <div className="explainability-provenance-field" key={label}>
+                        <span>{label}</span>
+                        <bdi>{value}</bdi>
+                      </div>
+                    ))}
+
+                    {Array.isArray(provenance.order_identity_fields) && provenance.order_identity_fields.length > 0 && (
+                      <div className="explainability-provenance-field is-wide">
+                        <span>{t.explainabilityIdentityFields}</span>
+                        <bdi dir="ltr">{provenance.order_identity_fields.join(' + ')}</bdi>
+                      </div>
+                    )}
+
+                    {Array.isArray(provenance.category_field_priority) && provenance.category_field_priority.length > 0 && (
+                      <div className="explainability-provenance-field is-wide">
+                        <span>{t.explainabilityCategoryFields}</span>
+                        <bdi dir="ltr">{provenance.category_field_priority.join(' / ')}</bdi>
+                      </div>
+                    )}
+                  </div>
+
+                </section>
+
+              </div>
+
+              {/* TAB 4: AUDIT TRACE */}
+
+              <div
+                id={`${panelId}-audit`}
+                className="xai-tab-panel"
+                role="tabpanel"
+                aria-labelledby={`${panelId}-tab-audit`}
+                hidden={activeExplainabilityTab !== 'audit'}
+              >
+
+                <section className="explainability-section xai-audit-section xai-tab-section">
+
+                  <div className="explainability-section-heading">
+                    <span className="explainability-section-index">04</span>
+
+                    <div>
+                      <h4>{isArabic ? '\u0633\u062c\u0644 \u0627\u0644\u062a\u062f\u0642\u064a\u0642 \u0648\u0645\u0633\u0627\u0631 \u0627\u0644\u062a\u0646\u0641\u064a\u0630' : 'Audit trail & execution trace'}</h4>
+                      <p>
+                        {isArabic
+                          ? '\u062a\u062a\u0628\u0639 \u0627\u0644\u0633\u064a\u0627\u0642 \u0648\u0627\u0644\u062a\u062e\u0637\u064a\u0637 \u0648\u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0623\u062f\u0644\u0629.'
+                          : 'Trace the interpretation, planning, scope and evidence references.'}
+                      </p>
                     </div>
                   </div>
-                  <ul>
-                    {recommendations.map((item, index) => (
-                      <li key={`${item.code}-${index}`}>
-                        {labelFor(item.code, recommendationLabels)}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              )}
 
-              {limitations.length > 0 && (
-                <section className="explainability-section explainability-cautions">
-                  <div className="explainability-section-heading">
-                    <span className="explainability-section-index">06</span>
+                  <div className="xai-audit-grid">
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0623\u0635\u0644\u064a' : 'ORIGINAL QUESTION'}</span>
+                      <strong dir="auto">{interpretation.question || unavailableLabel}</strong>
+                    </div>
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0627\u0644\u0646\u064a\u0629 \u0627\u0644\u0645\u062d\u062f\u062f\u0629' : 'DETECTED INTENT'}</span>
+                      <strong>{intentLabel}</strong>
+                    </div>
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0645\u0635\u062f\u0631 \u0627\u0644\u062a\u062e\u0637\u064a\u0637' : 'PLANNER SOURCE'}</span>
+                      <strong>{plannerSourceLabel}</strong>
+                    </div>
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u0632\u0645\u0646\u064a' : 'ANALYSIS DATE SCOPE'}</span>
+                      <strong>{dateScopeLabel || (isArabic ? '\u0644\u0645 \u064a\u062d\u062f\u062f' : 'Not specified')}</strong>
+                    </div>
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0627\u0644\u0641\u0644\u0627\u062a\u0631 \u0627\u0644\u0645\u0637\u0628\u0642\u0629' : 'APPLIED FILTERS'}</span>
+                      <strong>{appliedFiltersLabel || (isArabic ? '\u0644\u0627 \u062a\u0648\u062c\u062f \u0641\u0644\u0627\u062a\u0631 \u0625\u0636\u0627\u0641\u064a\u0629 \u0645\u0633\u062c\u0644\u0629' : 'No additional filters recorded')}</strong>
+                    </div>
+
+                    <div className="xai-audit-field">
+                      <span>{isArabic ? '\u0645\u0633\u0627\u0631\u0627\u062a \u0645\u0635\u0627\u062f\u0631 \u0627\u0644\u0623\u062f\u0644\u0629' : 'EVIDENCE SOURCE PATHS'}</span>
+                      <strong dir="ltr">{evidenceSources || unavailableLabel}</strong>
+                    </div>
+
+                  </div>
+
+                  <div className="xai-audit-execution-note">
+                    <span className="xai-audit-note-indicator" />
+
                     <div>
-                      <h4>{t.explainabilityLimitations}</h4>
+                      <strong>{isArabic ? '\u0634\u0641\u0627\u0641\u064a\u0629 \u062d\u062f\u0648\u062f \u0627\u0644\u062a\u0646\u0641\u064a\u0630' : 'EXECUTION TRACE AVAILABILITY'}</strong>
+                      <p>
+                        {isArabic
+                          ? '\u062a\u0641\u0627\u0635\u064a\u0644 \u0627\u0644\u0627\u0633\u062a\u0639\u0644\u0627\u0645 \u0627\u0644\u0645\u0646\u062e\u0641\u0636 \u0627\u0644\u0645\u0633\u062a\u0648\u0649 \u0644\u0642\u0627\u0639\u062f\u0629 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u063a\u064a\u0631 \u0645\u0636\u0645\u0646\u0629 \u0641\u064a \u0627\u0644\u0627\u0633\u062a\u062c\u0627\u0628\u0629 \u0627\u0644\u062d\u0627\u0644\u064a\u0629.'
+                          : 'The low-level database execution trace is not included in the current response.'}
+                      </p>
                     </div>
                   </div>
-                  <ul>
-                    {limitations.map((item) => (
-                      <li key={item}>{labelFor(item, limitationLabels)}</li>
-                    ))}
-                  </ul>
+
+                  {(recommendations.length > 0 || limitations.length > 0) && (
+                    <div className="xai-audit-notes">
+
+                      {recommendations.length > 0 && (
+                        <div className="xai-audit-note-group is-recommendation">
+                          <h5>{t.explainabilityRecommendations}</h5>
+                          <ul>
+                            {recommendations.map((item, index) => (
+                              <li key={`${item.code}-${index}`}>
+                                {labelFor(item.code, recommendationLabels)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {limitations.length > 0 && (
+                        <div className="xai-audit-note-group is-limitation">
+                          <h5>{t.explainabilityLimitations}</h5>
+                          <ul>
+                            {limitations.map((item) => (
+                              <li key={item}>{labelFor(item, limitationLabels)}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                    </div>
+                  )}
+
                 </section>
-              )}
-            </div>
-          )}
-        </div>
+
+              </div>
+
+            </section>
+
+          </div>        </div>
       </details>
     )
   }
