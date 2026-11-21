@@ -11230,3 +11230,489 @@ textarea:focus-visible {
     transform: none;
   }
 }
+
+/* RUSHD AI MISSION CONTROL - INTERACTIVE EXECUTION PIPELINE V1 */
+
+.explainability-command-center .xai-mission-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 13px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-mission-stage {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(74, 166, 220, 0.24);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(8, 48, 72, 0.94), rgba(7, 28, 53, 0.82));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.explainability-command-center .xai-mission-stage:hover {
+  border-color: rgba(74, 166, 220, 0.52);
+  transform: translateY(-2px);
+}
+
+.explainability-command-center .xai-mission-stage.is-available {
+  border-inline-start: 2px solid #00b878;
+}
+
+.explainability-command-center .xai-mission-stage.is-unavailable {
+  border-inline-start: 2px solid rgba(168, 189, 202, 0.35);
+}
+
+.explainability-command-center .xai-mission-stage > summary {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 11px;
+  min-width: 0;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.explainability-command-center .xai-mission-stage > summary::-webkit-details-marker {
+  display: none;
+}
+
+.explainability-command-center .xai-mission-stage > summary::marker {
+  content: "";
+}
+
+.explainability-command-center .xai-mission-stage > summary:focus-visible {
+  outline: 2px solid #4aa6dc;
+  outline-offset: -3px;
+  border-radius: 13px;
+}
+
+.explainability-command-center .xai-stage-marker {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(74, 166, 220, 0.35);
+  border-radius: 10px;
+  color: #bce9ff;
+  background: linear-gradient(145deg, rgba(74, 166, 220, 0.18), rgba(0, 84, 89, 0.24));
+  box-shadow: 0 0 18px rgba(74, 166, 220, 0.08);
+}
+
+.explainability-command-center .xai-mission-stage.is-available .xai-stage-marker {
+  border-color: rgba(0, 184, 120, 0.48);
+  color: #8ce6c3;
+  background: rgba(0, 184, 120, 0.11);
+}
+
+.explainability-command-center .xai-stage-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-stage-kicker {
+  color: #7fc9e9;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-stage-copy > strong {
+  color: #f4f8f6;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.explainability-command-center .xai-stage-state {
+  grid-column: 2;
+  justify-self: start;
+  max-width: 100%;
+  padding: 5px 8px;
+  border: 1px solid rgba(0, 184, 120, 0.25);
+  border-radius: 6px;
+  color: #80dfbd;
+  background: rgba(0, 184, 120, 0.075);
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-mission-stage.is-unavailable .xai-stage-state {
+  border-color: rgba(168, 189, 202, 0.18);
+  color: #a8bdca;
+  background: rgba(168, 189, 202, 0.055);
+}
+
+.explainability-command-center .xai-mission-stage[open] {
+  border-color: rgba(74, 166, 220, 0.48);
+  background: linear-gradient(145deg, rgba(7, 74, 118, 0.25), rgba(7, 28, 53, 0.92));
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.explainability-command-center .xai-stage-details {
+  padding: 0 16px 15px;
+  animation: xai-stage-reveal 180ms ease-out;
+}
+
+.explainability-command-center .xai-stage-detail-caption {
+  display: block;
+  margin-bottom: 9px;
+  color: #69d8b3;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+}
+
+.explainability-command-center .xai-stage-details dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.explainability-command-center .xai-stage-detail-row {
+  display: grid;
+  grid-template-columns: minmax(90px, 0.72fr) minmax(0, 1.28fr);
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(174, 207, 223, 0.10);
+}
+
+.explainability-command-center .xai-stage-detail-row dt {
+  color: #8faebe;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.65;
+}
+
+.explainability-command-center .xai-stage-detail-row dd {
+  min-width: 0;
+  margin: 0;
+  color: #e6f0f4;
+  font-size: 10px;
+  font-weight: 650;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@keyframes xai-stage-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 900px) {
+  .explainability-command-center .xai-mission-pipeline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .explainability-command-center .xai-mission-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .explainability-command-center .xai-stage-detail-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .explainability-command-center .xai-mission-stage:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainability-command-center .xai-mission-stage,
+  .explainability-command-center .xai-stage-details {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* RUSHD AI MISSION CONTROL - EVIDENCE LAB V1 */
+
+.explainability-command-center .xai-evidence-lab {
+  display: grid;
+  gap: 15px;
+  min-width: 0;
+  margin-top: 16px;
+  padding: 17px;
+  border: 1px solid rgba(74, 166, 220, 0.22);
+  border-radius: 13px;
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(0, 84, 89, 0.20), transparent 46%),
+    rgba(4, 23, 43, 0.58);
+}
+
+.explainability-command-center .xai-evidence-lab-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-lab-heading > div {
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-lab-kicker {
+  color: #69d8b3;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.13em;
+  line-height: 1.5;
+}
+
+.explainability-command-center .xai-evidence-lab-heading h5 {
+  margin: 5px 0 4px;
+  color: #f4f8f6;
+  font-size: 14px;
+  font-weight: 850;
+  line-height: 1.6;
+}
+
+.explainability-command-center .xai-evidence-lab-heading p {
+  margin: 0;
+  color: #8faebe;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.explainability-command-center .xai-evidence-lab-metric {
+  flex: 0 0 auto;
+  max-width: 45%;
+  padding: 7px 10px;
+  border: 1px solid rgba(0, 184, 120, 0.28);
+  border-radius: 7px;
+  color: #8ce6c3;
+  background: rgba(0, 184, 120, 0.08);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-ranking-list {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-row {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(174, 207, 223, 0.12);
+  border-radius: 9px;
+  background: rgba(7, 28, 53, 0.52);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.explainability-command-center .xai-evidence-row:hover,
+.explainability-command-center .xai-evidence-row[open] {
+  border-color: rgba(74, 166, 220, 0.40);
+  background: rgba(7, 74, 118, 0.16);
+}
+
+.explainability-command-center .xai-evidence-row > summary {
+  display: block;
+  min-width: 0;
+  padding: 11px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.explainability-command-center .xai-evidence-row > summary::-webkit-details-marker {
+  display: none;
+}
+
+.explainability-command-center .xai-evidence-row > summary::marker {
+  content: "";
+}
+
+.explainability-command-center .xai-evidence-row > summary:focus-visible {
+  outline: 2px solid #4aa6dc;
+  outline-offset: -2px;
+  border-radius: 8px;
+}
+
+.explainability-command-center .xai-evidence-row-heading {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-row-rank {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid rgba(74, 166, 220, 0.26);
+  border-radius: 8px;
+  color: #9edaf4;
+  background: rgba(74, 166, 220, 0.09);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.explainability-command-center .xai-evidence-row-name {
+  min-width: 0;
+  color: #e8f2f5;
+  font-size: 11px;
+  font-weight: 750;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.explainability-command-center .xai-evidence-row-value {
+  max-width: 100%;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.5;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-bar-track {
+  height: 7px;
+  margin-top: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(174, 207, 223, 0.08);
+  border-radius: 99px;
+  background: rgba(174, 207, 223, 0.08);
+}
+
+.explainability-command-center .xai-evidence-bar {
+  display: block;
+  height: 100%;
+  margin-inline-end: auto;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #005459, #00b878 72%, #4aa6dc);
+  box-shadow: 0 0 12px rgba(0, 184, 120, 0.18);
+  transition: width 260ms ease;
+}
+
+.explainability-command-center .xai-evidence-row.is-negative .xai-evidence-bar {
+  background: linear-gradient(90deg, #986c40, #d08a58, #c66e79);
+  box-shadow: none;
+}
+
+.explainability-command-center .xai-evidence-row-details {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+  animation: xai-evidence-detail-reveal 160ms ease-out;
+}
+
+.explainability-command-center .xai-evidence-row-detail-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.explainability-command-center .xai-evidence-row-detail-list > span {
+  padding: 5px 7px;
+  border: 1px solid rgba(174, 207, 223, 0.12);
+  border-radius: 5px;
+  color: #c3d5df;
+  background: rgba(7, 28, 53, 0.58);
+  font-size: 9px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.explainability-command-center .xai-evidence-source-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(174, 207, 223, 0.12);
+}
+
+.explainability-command-center .xai-evidence-source-path > span {
+  color: #7fc9e9;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+}
+
+.explainability-command-center .xai-evidence-source-path > code {
+  max-width: 100%;
+  color: #a8d9c8;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.explainability-command-center .xai-evidence-lab-footnote {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(174, 207, 223, 0.09);
+  color: #829eae;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+@keyframes xai-evidence-detail-reveal {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 560px) {
+  .explainability-command-center .xai-evidence-lab {
+    padding: 12px;
+  }
+
+  .explainability-command-center .xai-evidence-lab-heading {
+    flex-direction: column;
+  }
+
+  .explainability-command-center .xai-evidence-lab-metric {
+    max-width: 100%;
+  }
+
+  .explainability-command-center .xai-evidence-row-heading {
+    grid-template-columns: 29px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .explainability-command-center .xai-evidence-row-value {
+    grid-column: 2;
+    justify-self: start;
+    text-align: start;
+  }
+
+  .explainability-command-center .xai-evidence-source-path {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explainability-command-center .xai-evidence-row,
+  .explainability-command-center .xai-evidence-bar,
+  .explainability-command-center .xai-evidence-row-details {
+    animation: none;
+    transition: none;
+  }
+}

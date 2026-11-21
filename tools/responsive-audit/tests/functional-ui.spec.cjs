@@ -781,19 +781,26 @@ test('10 - Procurement insights report renders in English and Arabic', async ({ 
     const panel = assistant.locator('.explainability-panel')
 
     await expect(panel).toBeVisible()
-    await expect(panel.locator('summary')).toContainText('How RUSHD reached this result')
-    await panel.locator('summary').click()
+    await expect(panel.locator(':scope > summary')).toContainText('How RUSHD reached this result')
+    await panel.locator(':scope > summary').click()
     await expect(panel).toContainText('Procurement records')
     await expect(panel).toContainText('346,018')
     await expect(panel).toContainText('Data source and fields')
     await expect(panel).toContainText('procurements')
 
+    const missionStages = panel.locator('.xai-mission-stage')
+    await expect(missionStages).toHaveCount(6)
+    await expect(missionStages.nth(0)).toContainText('USER QUESTION')
+    await expect(missionStages.nth(5)).toContainText('FINAL RESULT')
+    await expect(missionStages.nth(0).locator('.xai-stage-details')).toBeVisible()
+
     await page.locator('.language-button').click()
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar')
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl')
-    await expect(panel.locator('summary')).toContainText('\u0643\u064a\u0641 \u062a\u0648\u0635\u0644 RUSHD')
+    await expect(panel.locator(':scope > summary')).toContainText('\u0643\u064a\u0641 \u062a\u0648\u0635\u0644 RUSHD')
     await expect(panel).toContainText('\u0633\u062c\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a')
     await expect(panel).toContainText('\u0645\u0635\u062f\u0631 \u0627\u0644\u0628\u064a\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u062d\u0642\u0648\u0644')
+    await expect(missionStages.nth(0)).toContainText('\u0633\u0624\u0627\u0644 \u0627\u0644\u0645\u0633\u062a\u062e\u062f\u0645')
 
     // Remove the local rich-result cache to verify server-history restoration.
     await page.evaluate(() => {
@@ -807,8 +814,8 @@ test('10 - Procurement insights report renders in English and Arabic', async ({ 
 
     await expect(restoredAssistant).toBeVisible({ timeout: 90000 })
     await expect(restoredPanel).toBeVisible({ timeout: 30000 })
-    await expect(restoredPanel.locator('summary')).toContainText('How RUSHD reached this result')
-    await restoredPanel.locator('summary').click()
+    await expect(restoredPanel.locator(':scope > summary')).toContainText('How RUSHD reached this result')
+    await restoredPanel.locator(':scope > summary').click()
     await expect(restoredPanel).toContainText('346,018')
     await expect(restoredPanel).toContainText('procurements')
   })
@@ -946,12 +953,199 @@ test('10 - Procurement insights report renders in English and Arabic', async ({ 
       .first()
       .locator('.explainability-panel')
 
-    await panel.locator('summary').click()
+    await panel.locator(':scope > summary').click()
 
     await expect(panel).toContainText('Ranking')
     await expect(panel).toContainText('Recorded amount')
     await expect(panel).not.toContainText('total_spending')
     await expect(panel).toContainText('Gasoline or Petrol')
+
+    const evidenceLab = panel.locator('.xai-evidence-lab')
+    await expect(evidenceLab).toBeVisible()
+    await expect(evidenceLab).toContainText('Recorded amount')
+
+    const rankedEvidenceRow = evidenceLab.locator('.xai-evidence-row').first()
+    await expect(rankedEvidenceRow).toContainText('Gasoline or Petrol')
+    await expect(rankedEvidenceRow).toContainText('1,250')
+
+    await rankedEvidenceRow.locator(':scope > summary').click()
+    await expect(rankedEvidenceRow).toContainText('top_categories[0]')
+
+    const missionStages = panel.locator('.xai-mission-stage')
+    await expect(missionStages).toHaveCount(6)
+    await expect(missionStages.nth(2)).toContainText('AI PLANNER')
+
+    const evidenceResponsiveProfiles = [
+      { width: 560, height: 900 },
+      { width: 561, height: 900 },
+      { width: 768, height: 900 },
+      { width: 800, height: 900 },
+      { width: 1024, height: 900 },
+      { width: 1280, height: 900 },
+      { width: 1366, height: 900 },
+      { width: 1920, height: 900 },
+      { width: 2560, height: 900 },
+    ]
+
+    const evidenceResponsiveResults = []
+
+    const auditEvidenceLabResponsive = async (direction) => {
+      for (const profile of evidenceResponsiveProfiles) {
+        await page.setViewportSize(profile)
+
+        await page.evaluate(() => new Promise((resolve) => {
+          requestAnimationFrame(() => requestAnimationFrame(resolve))
+        }))
+
+        const result = await evidenceLab.evaluate((lab, directionName) => {
+          const viewportWidth = document.documentElement.clientWidth
+          const labRect = lab.getBoundingClientRect()
+
+          const isVisible = (element) => {
+            const style = getComputedStyle(element)
+            const rect = element.getBoundingClientRect()
+
+            return (
+              style.display !== 'none' &&
+              style.visibility !== 'hidden' &&
+              Number(style.opacity) !== 0 &&
+              rect.width > 0 &&
+              rect.height > 0
+            )
+          }
+
+          const escapedElements = []
+
+          for (const element of lab.querySelectorAll('*')) {
+            if (!isVisible(element)) continue
+
+            const rect = element.getBoundingClientRect()
+
+            if (
+              rect.left < labRect.left - 1 ||
+              rect.right > labRect.right + 1
+            ) {
+              escapedElements.push({
+                tag: element.tagName.toLowerCase(),
+                className: String(element.className || '').slice(0, 80),
+                left: Math.round(rect.left),
+                right: Math.round(rect.right),
+              })
+            }
+          }
+
+          const overlaps = []
+
+          for (const heading of lab.querySelectorAll('.xai-evidence-row-heading')) {
+            const elements = [
+              '.xai-evidence-row-rank',
+              '.xai-evidence-row-name',
+              '.xai-evidence-row-value',
+            ]
+              .map((selector) => heading.querySelector(selector))
+              .filter(Boolean)
+              .filter(isVisible)
+
+            for (let i = 0; i < elements.length; i++) {
+              for (let j = i + 1; j < elements.length; j++) {
+                const a = elements[i].getBoundingClientRect()
+                const b = elements[j].getBoundingClientRect()
+
+                const overlapX = Math.min(a.right, b.right) - Math.max(a.left, b.left)
+                const overlapY = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top)
+
+                if (overlapX > 2 && overlapY > 2) {
+                  overlaps.push({
+                    first: elements[i].className,
+                    second: elements[j].className,
+                  })
+                }
+              }
+            }
+          }
+
+          const headingContainer = lab.querySelector('.xai-evidence-lab-heading')
+          const headingText = headingContainer?.querySelector(':scope > div')
+          const metricLabel = headingContainer?.querySelector('.xai-evidence-lab-metric')
+
+          let headingOverlap = false
+
+          if (
+            headingText &&
+            metricLabel &&
+            isVisible(headingText) &&
+            isVisible(metricLabel)
+          ) {
+            const a = headingText.getBoundingClientRect()
+            const b = metricLabel.getBoundingClientRect()
+
+            headingOverlap = (
+              Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 &&
+              Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2
+            )
+          }
+
+          return {
+            direction: directionName,
+            viewportWidth,
+            labLeft: Math.round(labRect.left),
+            labRight: Math.round(labRect.right),
+            labWidth: Math.round(labRect.width),
+            labInsideViewport: (
+              labRect.left >= -1 &&
+              labRect.right <= viewportWidth + 1
+            ),
+            internalOverflow: lab.scrollWidth > lab.clientWidth + 1,
+            escapedElements,
+            overlaps,
+            headingOverlap,
+          }
+        }, direction)
+
+        evidenceResponsiveResults.push({
+          ...result,
+          viewport: profile,
+        })
+
+        console.log(
+          `[EVIDENCE LAB ${direction}] ${profile.width}x${profile.height}` +
+          ` | inside=${result.labInsideViewport}` +
+          ` | overflow=${result.internalOverflow}` +
+          ` | escaped=${result.escapedElements.length}` +
+          ` | overlaps=${result.overlaps.length}` +
+          ` | headingOverlap=${result.headingOverlap}`
+        )
+
+        expect(
+          result.labInsideViewport,
+          `${direction} ${profile.width}px: Evidence Lab outside viewport`
+        ).toBe(true)
+
+        expect(
+          result.internalOverflow,
+          `${direction} ${profile.width}px: Evidence Lab horizontal overflow`
+        ).toBe(false)
+
+        expect(
+          result.escapedElements,
+          `${direction} ${profile.width}px: Evidence Lab escaped elements`
+        ).toEqual([])
+
+        expect(
+          result.overlaps,
+          `${direction} ${profile.width}px: Evidence rows overlap`
+        ).toEqual([])
+
+        expect(
+          result.headingOverlap,
+          `${direction} ${profile.width}px: Evidence heading overlap`
+        ).toBe(false)
+      }
+    }
+
+    console.log('\n========== EVIDENCE LAB RESPONSIVE LTR ==========')
+
+    await auditEvidenceLabResponsive('LTR')
 
     await page.locator('.language-button').click()
 
@@ -961,6 +1155,23 @@ test('10 - Procurement insights report renders in English and Arabic', async ({ 
     await expect(panel).toContainText('\u0627\u0644\u0628\u0646\u0632\u064a\u0646 (\u0648\u0642\u0648\u062f \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a)')
     await expect(panel).not.toContainText('Gasoline or Petrol')
     await expect(panel).not.toContainText('total_spending')
+    await expect(evidenceLab).toContainText('\u0627\u0644\u0645\u0628\u0644\u063a \u0627\u0644\u0645\u0633\u062c\u0644')
+    await expect(evidenceLab).toContainText('\u0645\u0633\u0627\u0631 \u0627\u0644\u0645\u0635\u062f\u0631')
+    await expect(missionStages.nth(2)).toContainText('\u0645\u062e\u0637\u0637 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a')
+
+    console.log('\n========== EVIDENCE LAB RESPONSIVE RTL ==========')
+
+    await auditEvidenceLabResponsive('RTL')
+
+    expect(evidenceResponsiveResults).toHaveLength(
+      evidenceResponsiveProfiles.length * 2
+    )
+
+    console.log(
+      `Evidence Lab responsive audits completed: ${evidenceResponsiveResults.length}`
+    )
+
+    await page.setViewportSize({ width: 1366, height: 768 })
   })
 
 });
