@@ -1,0 +1,1115 @@
+RUSHD AI
+PROPRIETARY SOFTWARE LICENCE
+ALL RIGHTS RESERVED
+
+VERSION 1.1 – DRAFT
+Draft date: 27 November 2026
+Effective Date: The Activation Date determined in accordance with Clause 1.6.
+
+Copyright (c) 2026 Abdulrahman M. Shukr
+Project: RUSHD AI – Government Procurement Intelligence Assistant
+
+PROPRIETARY AND RESTRICTED-USE NOTICE
+
+This is a proprietary software licence. It is not an open-source
+licence and does not grant the public any general right to use,
+reproduce, modify, distribute, sublicense or commercially exploit
+the Licensed Materials.
+
+========================================================================
+PART I – ENGLISH VERSION
+========================================================================
+
+1. PARTIES AND DEFINITIONS
+
+1.1 Licensor
+
+The Licensor is Abdulrahman M. Shukr, solely in respect of the
+materials and intellectual property rights that he owns or is
+legally authorised to license.
+
+1.2 Licensee
+
+The Licensee is the specific individual or legal entity identified
+in a written or electronic Access Authorisation issued by the Licensor
+and which has expressly accepted this Licence.
+
+Where the Licensee is a legal entity or organisation, the Access
+Authorisation must identify that entity or organisation and, where
+applicable, the individual authorised to accept this Licence and act
+on its behalf, in accordance with Clause 5.4.
+
+1.3 Licensed Materials
+
+"Licensed Materials" means only those original materials forming
+part of RUSHD AI that are owned or lawfully controlled by the
+Licensor, or for which the Licensor has documented authority to
+grant permission. These may include:
+
+(a) original source code and object code;
+(b) original scripts, modules and project-specific implementations;
+(c) original software architecture and technical documentation;
+(d) original interface designs, layouts, graphics and visual assets;
+(e) original diagrams, written documentation and project materials;
+and
+(f) other original elements in respect of which the Licensor holds
+the relevant rights or authority.
+
+1.4 Excluded Materials
+
+The Licensed Materials exclude materials owned by third parties
+or governed by separate legal or contractual terms. These include,
+without limitation:
+
+(a) open-source software and third-party libraries;
+(b) frameworks, APIs, fonts, models and external tools;
+(c) datasets, public records and government information;
+(d) official documents and materials whose rights belong to others;
+(e) externally sourced content, stock assets and other third-party
+materials.
+
+1.5 Access Authorisation
+
+"Access Authorisation" means a written or electronic notice issued
+by the Licensor that identifies the Licensee, the permitted purpose,
+the authorised materials or repository, the access method and the
+authorised period.
+
+1.6 Activation Date
+
+"Activation Date" means the later of:
+
+(a) the date and time on which the Licensee's express acceptance
+of this Licence is recorded; and
+
+(b) the date and time on which the corresponding Access
+Authorisation becomes effective or is activated by the Licensor.
+
+2. OWNERSHIP AND RESERVATION OF RIGHTS
+
+2.1 All rights, title and interest in the Licensed Materials remain
+with the Licensor or the relevant lawful rights holder.
+
+2.2 This Licence does not sell, assign, transfer or convey ownership
+of any intellectual property rights to the Licensee.
+
+2.3 All rights not expressly granted under this Licence are reserved.
+
+2.4 Rights in jointly created works, employee-created works and
+commissioned works shall be determined in accordance with
+applicable law, including Articles 16 and 18 of the Saudi
+Copyright Law, Article 15 of its Implementing Regulations,
+and any valid employment, commissioning, assignment or
+other relevant agreement.
+
+2.5 The Licensor claims ownership and grants permission only
+to the extent that the relevant rights are vested in the
+Licensor or that the Licensor is legally authorised to
+exercise or license those rights.
+
+2.6 No provision of this Licence asserts ownership over
+employer-owned works, another author's contributions,
+commissioned materials or third-party content merely because
+such materials appear in, are incorporated into or are used
+by the RUSHD AI project.
+
+2.7 Nothing in this Licence transfers, waives or purports to waive
+any non-transferable moral right or other right that cannot lawfully
+be assigned or waived.
+
+
+3. LIMITED LICENCE AND PERMITTED PURPOSE
+
+3.1 Subject to express acceptance and the issuance of an Access
+Authorisation, the Licensor grants the Licensee a limited,
+non-exclusive, non-transferable, non-sublicensable and revocable
+permission.
+
+3.2 The permitted purpose is strictly limited to private,
+non-commercial review, inspection and technical evaluation of
+the RUSHD AI project, within the scope stated in the Access
+Authorisation.
+
+3.3 The permitted access method and materials must be those
+expressly identified in the Access Authorisation.
+
+3.4 No permission is granted for production deployment, operational
+use, commercial exploitation, public distribution or the provision
+of services based on the Licensed Materials.
+
+3.5 This Licence does not grant a general licence to the public.
+The mere publication, availability or technical accessibility of
+this Licence or any repository does not grant permission to use
+the Licensed Materials.
+
+4. DURATION AND EXPIRY
+
+4.1 Unless a separate written Access Authorisation expressly
+provides a different period, the permission under Clause 3 is
+granted for thirty (30) consecutive calendar days from the
+Activation Date.
+
+4.2 For calculating the thirty-day period, the Activation Date
+is day one. The permission expires automatically at 23:59:59
+Saudi Arabia local time on the thirtieth calendar day, unless
+the Access Authorisation specifies a different expiry time.
+
+4.3 The permission does not renew automatically.
+
+4.4 Any extension or renewal requires the Licensor's prior
+express written or electronic approval, identifying the renewed
+period.
+
+4.5 Expiry or renewal does not amend the terms applicable to
+another Licensee or another separately authorised access period.
+
+5. EXPRESS ACCEPTANCE AND FORMATION
+
+5.1 Before accessing or using the Licensed Materials under this
+Licence, the Licensee must expressly accept the specific version
+of this Licence applicable to the relevant Access Authorisation.
+
+5.2 Acceptance must be given through a signed document,
+electronic signature, affirmative electronic acceptance mechanism
+requiring an intentional action by the Licensee, or other written
+or electronic confirmation that is attributable to the Licensee,
+capable of being retained and retrieved, and approved by the Licensor.
+
+5.3 Mere receipt of a repository link, access invitation, viewing
+or downloading of a Licence file, creation of an account, or
+technical ability to access a repository does not, by itself,
+constitute express acceptance of this Licence.
+
+5.4 The acceptance record and the Access Authorisation must,
+separately or within a combined document or electronic record,
+identify and record, as applicable:
+
+(a) the Licensee's legal name and sufficient identifying details;
+
+(b) where the Licensee is a legal entity or organisation, the name
+and capacity of the individual accepting this Licence on its behalf,
+together with confirmation or evidence of that individual's
+authority to do so, where reasonably required;
+
+(c) the version number of this Licence and, where available,
+a file identifier or cryptographic hash identifying the accepted version;
+
+(d) the date and time of express acceptance, including the
+applicable time zone;
+
+(e) the authorised purpose and scope of the Licence;
+
+(f) the Licensed Materials or repository covered by the Access
+Authorisation and the authorised method of access;
+
+(g) the date and time on which the Access Authorisation is issued
+and, where different, the date and time on which it becomes
+effective or is activated;
+
+(h) the Activation Date determined in accordance with Clause 1.6; and
+
+(i) the expiry date and time, including the applicable time zone,
+or the expressly authorised duration and the basis for calculating
+its expiry.
+
+The Licensor must retain an acceptance record and the corresponding
+Access Authorisation in a form that can be retrieved and used as
+evidence of the relevant acceptance and authorisation, subject
+to applicable law.
+
+The acceptance record and the Access Authorisation serve distinct
+purposes: the former records the Licensee's express agreement to
+this Licence, while the latter records the Licensor's authorisation
+of access to the Licensed Materials. They may be contained in a
+single document or electronic record, provided that both purposes
+are clearly recorded.
+
+5.5 Express acceptance of this Licence does not, by itself, grant
+the Licensee access to or permission to use the Licensed Materials.
+Such access and permission are granted only upon the issuance
+and activation of the corresponding Access Authorisation by the Licensor.
+
+5.6 If the Licensee does not expressly accept this Licence, or if
+the corresponding Access Authorisation is not issued and activated,
+no permission is granted under this Licence and the Licensee must
+not access or use the Licensed Materials.
+
+6. RESTRICTIONS ON USE
+
+6.1 Except where the Licensor has given prior express written
+permission, the Licensee must not, to the extent permitted by
+applicable law:
+
+(a) reproduce, copy, download, clone, fork, mirror, scrape,
+extract or retain copies of the Licensed Materials;
+
+(b) modify, adapt, translate, port, transform or create derivative
+works based on the Licensed Materials;
+
+(c) publish, distribute, disclose, transmit, sell, rent, sublicense
+or otherwise make the Licensed Materials available to a third party;
+
+(d) execute, deploy, host, integrate, commercialise or use the
+Licensed Materials in a production or business environment;
+
+(e) use the Licensed Materials or any substantial part of them
+to develop, market or provide a competing product or service;
+
+(f) remove, conceal or alter copyright notices, attribution
+statements or other proprietary notices;
+
+(g) circumvent technical access controls or security measures;
+
+(h) reverse engineer, decompile or disassemble the Licensed
+Materials, except to the extent expressly permitted by mandatory law;
+
+(i) use the Licensed Materials to train, fine-tune, evaluate or
+develop machine learning or artificial intelligence systems,
+or to create training datasets, except to the extent that
+applicable mandatory law expressly permits such use.
+
+6.2 Temporary technical copies strictly necessary for authorised
+viewing or operation of the relevant access platform are not
+treated as an independent grant of reproduction or retention rights.
+
+6.3 Nothing in this Clause restricts an act that applicable
+mandatory law expressly permits and that cannot lawfully be
+excluded by contract.
+
+7. CONFIDENTIALITY AND PROTECTION
+
+7.1 The Licensee must keep non-public Licensed Materials and
+non-public technical, commercial or security information obtained
+through authorised access confidential.
+
+7.2 The confidentiality obligations do not apply to information
+that the Licensee can demonstrate:
+
+(a) was lawfully available to the public without breach of this
+Licence or another confidentiality obligation;
+
+(b) was lawfully known to the Licensee before disclosure;
+
+(c) was lawfully received from a third party without a duty
+of confidentiality; or
+
+(d) was independently developed without using or referring
+to the confidential information.
+
+7.3 The Licensee must not disclose confidential information
+without the Licensor's prior written consent, except where
+disclosure is required by applicable law. Where legally permitted
+and reasonably practicable, the Licensee must give the Licensor
+prior notice and limit the disclosure to the information legally
+required.
+
+7.4 The Licensee must take reasonable measures to prevent
+unauthorised access, disclosure, copying or use of confidential
+information.
+
+7.5 The confidentiality obligations continue for five (5) years
+after expiry or termination of this Licence. Information that
+qualifies as a trade secret under applicable law must remain
+protected for as long as it retains that legal status.
+
+8. THIRD-PARTY AND OPEN-SOURCE COMPONENTS
+
+8.1 This Licence does not replace, override or restrict any
+third-party or open-source licence applicable to a component.
+Nothing in this Licence is intended to grant rights in, or impose
+restrictions inconsistent with, such component licence.
+
+8.2 Third-party components remain subject to their respective
+copyright notices, licence terms and conditions.
+
+8.3 Where a third-party licence applies to a component,
+that licence governs the component to the extent of its
+applicable terms, including the rights it grants and the
+obligations and conditions it imposes.
+
+8.4 Nothing in this Licence transfers to the Licensor rights
+belonging to another person or organisation.
+
+8.5 Each party remains responsible for complying with
+the third-party licence obligations that apply to it.
+Nothing in this Licence transfers an obligation from one
+party to another.
+
+9. DATA, PUBLIC RECORDS AND EXTERNAL CONTENT
+
+9.1 This Licence does not claim ownership of raw facts, public
+procurement records, government information, official documents
+or other materials that are not legally owned by the Licensor.
+
+9.2 Such data and materials remain subject to their applicable
+source terms, access conditions, rights and restrictions.
+
+9.3 Any protection in an original selection, arrangement,
+classification, presentation or software implementation applies
+only to the extent recognised by applicable law. It does not
+transfer ownership of the underlying data or records.
+
+10. PROJECT NAME, BRANDING AND TRADE MARKS
+
+10.1 No right or licence to use the RUSHD AI name, logo, branding,
+trade marks or other identifying elements is granted by implication.
+
+10.2 Any authorised use of those elements requires the Licensor's
+prior written permission, except where applicable law provides
+otherwise.
+
+11. STATUTORY RIGHTS AND EXCEPTIONS
+
+11.1 This Licence is intended to accompany and govern the
+authorised use of the computer programs, applications and
+databases included in the Licensed Materials, in accordance
+with Article 12 of the Saudi Copyright Law and Article 29 of its Implementing Regulations.
+
+The Licensee's rights and obligations, and the scope, duration,
+purpose and material restrictions of this Licence, are set
+out in the relevant clauses of this document.
+
+Upon valid acceptance, the Licensee is bound by its terms,
+except to the extent that a term conflicts with public order,
+morals or a mandatory statutory right or permitted use.
+
+11.2 Nothing in this Licence excludes, restricts or waives any
+statutory right, exception, limitation or protection that cannot
+lawfully be excluded, restricted or waived.
+
+11.3 COMPUTER PROGRAMS – STATUTORY EXCEPTIONS
+
+Nothing in this Licence is intended to prohibit an act expressly
+permitted under Article 33 of the Saudi Copyright Law.
+
+Subject to the statutory conditions, the lawful owner of a lawful
+copy of a computer program may make a new copy only to the extent
+necessary for the following purposes:
+
+(a) making one backup copy;
+(b) maintaining an authorised copy, or providing maintenance
+services to a person who lawfully owns a copy, where such
+maintenance is necessary for the use of the software;
+(c) correcting technical errors, or studying, analysing or
+monitoring the performance or functioning of the software
+to identify the ideas and theories underlying it;
+(d) obtaining information necessary for interoperability
+with a different computer system or program, by a person
+licensed to do so, and subject to the statutory conditions; or
+(e) testing data security and correcting security vulnerabilities.
+
+Any such new copy must be limited to what is necessary and
+destroyed when the relevant purpose ends or when ownership
+of the lawful copy ends, as applicable under the Law.
+
+11.4 ARTIFICIAL INTELLIGENCE DEVELOPMENT EXCEPTION
+
+Article 26(4) of the Saudi Copyright Law permits copying
+an original work for the purpose of developing artificial
+intelligence products and algorithms only where:
+
+(a) the work has been lawfully published;
+(b) the original copy has been lawfully acquired; and
+(c) copying is limited to the extent that serves the
+stated development purpose.
+
+The additional safeguards in Article 30 of the Implementing Regulations include the following:
+
+(a) copying and analysis must be limited to the extent
+necessary for developing artificial intelligence products
+or algorithms, and must not extend to republication,
+distribution or direct commercial exploitation of the work;
+
+(b) the work must not be used in a purely commercial setting,
+unless the use is non-substantial in relation to the work
+or does not affect its normal exploitation;
+
+(c) the developing entity must maintain records identifying
+the type and source of the work, the purpose of its use
+and the date of use, and provide those records to the
+competent authority considering a relevant dispute upon request;
+
+(d) use must not unreasonably prejudice the author's
+legitimate interests or affect the author's opportunity
+to exploit the work or obtain financial return from it;
+
+(e) the work must not be adapted, republished, made available to
+the public or unnecessarily incorporated into final
+products without the rights holder's permission, unless
+the work has entered the public domain; and
+
+(f) separately protected elements within a work must be
+treated in accordance with the rights applicable to those elements.
+11.5 GENERAL STATUTORY SAFEGUARDS
+
+Any statutory exception or limitation applies only within its
+legally prescribed scope, purpose and conditions.
+
+In particular, the applicable statutory safeguards must be
+respected, including the requirement that an authorised use
+does not conflict with the normal exploitation of the work
+or unreasonably prejudice the legitimate interests of
+the rights holder.
+
+Nothing in this Licence creates a broader statutory exception
+or grants permission beyond what applicable law allows.
+
+12. AMENDMENTS AND VERSION CONTROL
+
+12.1 This Licence is Version 1.1.
+
+12.2 Subject to mandatory law, the version applicable to
+a Licensee for a particular Access Authorisation is the
+specific version identified in the acceptance record under
+Clause 5.4 and expressly accepted by the Licensee for
+that Access Authorisation. Any later version applies only
+in accordance with Clause 12.3.
+
+12.3 A later amendment or replacement version does not apply
+to an existing Licensee unless the Licensee has first been
+notified of the change and has expressly accepted the revised
+terms, except where mandatory law provides otherwise.
+
+12.4 No amendment is effective merely because a revised file
+has been uploaded to a repository or website.
+
+12.5 Any additional permission or variation must be documented
+in writing or by a traceable electronic record.
+
+13. TERMINATION AND CONSEQUENCES
+
+13.1 The permission expires in accordance with Clause 4.
+The Licensor may suspend or revoke the permission before
+expiry by written or electronic notice where:
+
+(a) the Licensee commits a material breach of this Licence;
+
+(b) suspension or revocation is reasonably necessary to
+address a security risk, unlawful use or legal requirement; or
+
+(c) another ground for early suspension or revocation is
+expressly stated in the Access Authorisation or a separate
+written agreement.
+
+The notice must state the effective date and time and,
+where legally permissible, the reason for the suspension
+or revocation.
+
+13.2 Where a material breach is capable of remedy, the
+Licensor may give the Licensee written or electronic notice
+specifying the breach and a reasonable period to remedy it.
+If the breach is not remedied within that period, the Licensor
+may terminate the permission. No cure period is required
+where the breach cannot reasonably be remedied or where
+immediate action is reasonably necessary to address a serious
+security risk, unlawful use or unauthorised disclosure.
+
+13.3 Upon expiry or termination, the Licensee must immediately
+cease all use of the Licensed Materials and, within ten (10)
+calendar days or such other period specified in the notice,
+delete or return all copies under the Licensee's control.
+Upon written request, the Licensee must confirm completion
+of the deletion or return.
+
+This obligation does not require the destruction of materials
+that must be retained under mandatory law. Copies retained
+under a legal retention requirement must remain protected
+under the applicable confidentiality obligations and must not
+be used for any other purpose.
+
+13.4 Termination does not affect rights, liabilities or remedies
+that accrued before termination. Any provision which by
+its nature is intended to survive expiry or termination,
+including the provisions concerning ownership, confidentiality,
+third-party rights, statutory safeguards and accrued liability,
+continues to apply to the extent necessary to give it effect.
+
+14. DISCLAIMER AND LIMITATION OF LIABILITY
+
+14.1 To the maximum extent permitted by applicable law, the
+Licensed Materials are provided "AS IS" and "AS AVAILABLE".
+
+14.2 The Licensor makes no representation or warranty that the
+Licensed Materials are error-free, uninterrupted, fit for a
+particular purpose or suitable for a particular deployment.
+
+14.3 To the maximum extent permitted by applicable law, the
+Licensor shall not be liable for indirect, incidental, special
+or consequential loss arising from use of the Licensed Materials.
+
+14.4 Nothing in this Licence excludes or limits liability that
+cannot lawfully be excluded or limited.
+
+15. GOVERNING LAW, LANGUAGE AND JURISDICTION
+
+15.1 This Licence is governed by the laws and regulations of
+the Kingdom of Saudi Arabia.
+
+15.2 Disputes relating to this Licence shall be submitted to
+the competent courts and authorities in the Kingdom of Saudi
+Arabia, subject to applicable rules of jurisdiction.
+
+15.3 This Licence is issued in English and Arabic. Both versions
+are intended to express the same terms.
+
+15.4 If a material inconsistency arises between the English
+and Arabic versions, the Arabic version shall prevail for
+interpretation and enforcement within the Kingdom of Saudi Arabia.
+
+16. ACCEPTANCE
+
+By expressly accepting this Licence in accordance with Clause 5
+and receiving the corresponding Access Authorisation, the Licensee
+acknowledges that they have been given the opportunity to read
+and understand the applicable version of this Licence and agrees
+to be bound by and comply with its terms, subject to applicable
+mandatory law.
+
+If the Licensee does not expressly accept this Licence, or if
+the corresponding Access Authorisation is not issued and activated,
+no permission is granted under this Licence and the Licensee must
+not access or use the Licensed Materials.
+
+========================================================================
+PART II – النسخة العربية
+========================================================================
+
+رُشد AI
+الترخيص البرمجي الخاص
+جميع الحقوق محفوظة
+
+الإصدار 1.1 – مسودة
+تاريخ إعداد المسودة: 27 نوفمبر 2026
+تاريخ سريان الترخيص: تاريخ بدء الترخيص (Activation Date) المحدد وفقاً للبند 1.6.
+
+حقوق النشر © 2026 محفوظة لعبدالرحمن م. شكر
+المشروع: RUSHD AI – المساعد الذكي للمشتريات الحكومية
+
+إشعار الملكية والقيود
+
+هذا ترخيص برمجي خاص ومقيّد الاستخدام، وليس ترخيصاً مفتوح المصدر.
+ولا يمنح الجمهور حقاً عاماً في استخدام المواد المرخّصة أو نسخها
+أو تعديلها أو توزيعها أو الترخيص بها من الباطن أو استغلالها تجارياً.
+
+========================================================================
+
+1. الأطراف والتعريفات
+
+1.1 المرخِّص
+
+المرخِّص هو عبدالرحمن م. شكر، وذلك حصراً فيما يتعلق بالمواد
+وحقوق الملكية الفكرية التي يملكها أو يملك الصلاحية النظامية
+لمنح ترخيص بشأنها.
+
+1.2 المرخَّص له
+
+هو الشخص الطبيعي أو الاعتباري المحدد في إذن وصول كتابي أو
+إلكتروني يصدره المرخِّص، والذي يوافق صراحةً على هذا الترخيص.
+
+إذا كان المرخَّص له شخصاً اعتبارياً أو منشأة أو جهة، فيجب أن
+يحدد إذن الوصول ذلك الشخص الاعتباري أو المنشأة أو الجهة،
+وأن يحدد، عند الاقتضاء، الشخص المخوّل بقبول هذا الترخيص
+والتصرف نيابةً عنه، وفقاً للبند 5.4.
+
+1.3 المواد المرخّصة
+
+يقصد بالمواد المرخّصة العناصر الأصلية التي تشكل جزءاً من مشروع
+RUSHD AI والتي يملكها المرخِّص أو يسيطر عليها نظاماً، أو يملك
+مستنداً يثبت صلاحيته لمنح الإذن بشأنها، وقد تشمل:
+
+أ. الشيفرة المصدرية والبرمجية الأصلية.
+ب. النصوص البرمجية والوحدات والتنفيذات الخاصة بالمشروع.
+ج. البنية المعمارية البرمجية والوثائق الفنية الأصلية.
+د. التصميمات الأصلية للواجهات والتخطيطات والرسومات والعناصر البصرية.
+هـ. المخططات والوثائق المكتوبة ومواد المشروع الأصلية.
+و. أي عناصر أصلية أخرى يملك المرخِّص الحقوق أو الصلاحية النظامية
+لمنح الإذن بشأنها.
+
+1.4 المواد المستثناة
+
+لا تشمل المواد المرخّصة المواد المملوكة للغير أو الخاضعة
+لأحكام قانونية أو تعاقدية مستقلة، بما في ذلك، دون حصر:
+
+أ. البرمجيات مفتوحة المصدر والمكتبات الخارجية.
+ب. الأطر البرمجية وواجهات برمجة التطبيقات والخطوط والنماذج والأدوات الخارجية.
+ج. مجموعات البيانات والسجلات العامة والمعلومات الحكومية.
+د. الوثائق الرسمية والمواد التي تعود حقوقها إلى الغير.
+هـ. المحتوى المستمد من مصادر خارجية والأصول والمواد التابعة لأطراف ثالثة.
+
+1.5 إذن الوصول
+
+يقصد بإذن الوصول الإشعار الكتابي أو الإلكتروني الصادر عن
+المرخِّص، والذي يحدد هوية المرخَّص له والغرض المسموح به والمواد
+أو المستودع المشمول وطريقة الوصول والمدة المصرح بها.
+
+1.6 تاريخ بدء الترخيص
+
+يُقصد بـ«تاريخ بدء الترخيص» (Activation Date) التاريخ والوقت اللاحقان من بين:
+
+(أ) تاريخ ووقت توثيق القبول الصريح لهذا الترخيص من قبل المرخَّص له؛ و
+
+(ب) تاريخ ووقت دخول إذن الوصول المقابل حيز النفاذ أو تفعيله من قبل المرخِّص.
+
+2. الملكية والاحتفاظ بالحقوق
+
+2.1 تظل جميع الحقوق والمصالح والملكية المتعلقة بالمواد المرخّصة
+للمرخِّص أو لصاحب الحق النظامي المعني.
+
+2.2 لا يُعد هذا الترخيص بيعاً أو تنازلاً أو نقلاً لملكية أي
+من حقوق الملكية الفكرية إلى المرخَّص له.
+
+2.3 يحتفظ المرخِّص بجميع الحقوق التي لم تُمنح صراحةً بموجب هذا الترخيص.
+
+2.4 تُحدد حقوق المصنفات المشتركة والمصنفات التي يبتكرها العامل
+والمصنفات المنفذة بناءً على التكليف وفقاً للأنظمة المعمول بها،
+بما في ذلك المادتان السادسة عشرة والثامنة عشرة من نظام حقوق
+المؤلف والمادة الخامسة عشرة من لائحته التنفيذية، وأي اتفاقية
+عمل أو تكليف أو تنازل أو اتفاق آخر ذي صلة مستوفٍ لمتطلباته النظامية.
+
+2.5 لا يدّعي المرخِّص ملكية أي حق، ولا يمنح أي إذن بشأنه،
+إلا بالقدر الذي يكون فيه الحق عائداً إليه أو تكون لديه
+الصلاحية النظامية لمباشرته أو الترخيص به.
+
+2.6 لا يُفسر أي حكم في هذا الترخيص على أنه ادعاء بملكية
+مصنفات صاحب العمل أو مساهمات المؤلفين الآخرين أو المواد
+المنفذة بناءً على تكليف أو المحتوى المملوك للغير، لمجرد
+ظهور تلك المواد في مشروع RUSHD AI أو دمجها فيه أو استخدامها معه.
+
+2.7 لا يُفسر أي حكم في هذا الترخيص على أنه نقل أو إسقاط أو محاولة إسقاط لأي حق أدبي غير قابل للنقل أو لأي حق آخر لا يجوز نظاماً التنازل عنه.
+
+
+3. الترخيص المحدود والغرض المسموح به
+
+3.1 مع مراعاة القبول الصريح وإصدار إذن الوصول، يمنح المرخِّص
+المرخَّص له إذناً محدوداً وغير حصري وغير قابل للتحويل أو
+الترخيص من الباطن، ويجوز سحبه وفقاً لأحكام هذا الترخيص.
+
+3.2 يقتصر الغرض المسموح به على المراجعة الخاصة والفحص والتقييم
+الفني غير التجاري لمشروع RUSHD AI، وفي حدود النطاق المحدد
+في إذن الوصول.
+
+3.3 تقتصر صلاحية الوصول على المواد وطريقة الوصول المحددتين
+صراحةً في إذن الوصول.
+
+3.4 لا يمنح الترخيص حق نشر المشروع في بيئة إنتاجية أو تشغيلية،
+ولا استخدامه تجارياً أو توزيعه للجمهور أو تقديم خدمات مبنية
+على المواد المرخّصة.
+
+3.5 لا يمنح هذا الترخيص إذناً عاماً للجمهور. ولا يُعد مجرد
+نشر هذا الترخيص أو إتاحته أو إمكانية الوصول التقنية إلى
+المستودع إذناً باستخدام المواد المرخّصة.
+
+4. مدة الترخيص وانتهاؤه
+
+4.1 ما لم ينص إذن وصول كتابي مستقل وصريح على مدة أخرى،
+يُمنح الإذن المنصوص عليه في البند الثالث لمدة ثلاثين (30)
+يوماً تقويمياً متتالياً تبدأ من تاريخ بدء الترخيص.
+
+4.2 يُحتسب تاريخ بدء الترخيص اليوم الأول من مدة الثلاثين يوماً.
+وينتهي الإذن تلقائياً عند الساعة 11:59:59 مساءً بتوقيت
+المملكة العربية السعودية في اليوم التقويمي الثلاثين، ما لم
+يحدد إذن الوصول وقت انتهاء مختلفاً.
+
+4.3 لا يتجدد الإذن تلقائياً.
+
+4.4 يتطلب أي تمديد أو تجديد موافقة كتابية أو إلكترونية صريحة
+ومسبقة من المرخِّص، مع تحديد مدة التمديد أو التجديد.
+
+4.5 لا يؤدي انتهاء الترخيص أو تجديده إلى تعديل الشروط المطبقة
+على مرخَّص له آخر أو على فترة وصول مستقلة.
+
+5. القبول الصريح وتكوين الترخيص
+
+5.1 يجب على المرخَّص له، قبل الوصول إلى المواد المرخّصة أو
+استخدامها بموجب هذا الترخيص، أن يوافق صراحةً على النسخة
+المحددة من هذا الترخيص والمنطبقة على إذن الوصول المعني.
+
+5.2 يجب تقديم القبول بموجب مستند موقع أو توقيع إلكتروني
+أو وسيلة قبول إلكترونية صريحة تتطلب إجراءً إرادياً من
+المرخَّص له، أو أي تأكيد كتابي أو إلكتروني آخر يمكن نسبته
+إلى المرخَّص له وحفظه واسترجاعه، ويوافق عليه المرخِّص.
+
+5.3 لا يُعد مجرد استلام رابط المستودع أو دعوة الوصول أو
+الاطلاع على ملف الترخيص أو تنزيله أو إنشاء حساب أو القدرة
+التقنية على الوصول إلى المستودع، قبولاً صريحاً لهذا الترخيص
+في حد ذاته.
+
+5.4 يجب أن يحدد سجل القبول وإذن الوصول، كلٌّ على حدة أو
+ضمن مستند أو سجل إلكتروني موحّد، البيانات الآتية ويوثقها
+بحسب الاقتضاء:
+
+أ. الاسم القانوني للمرخَّص له والبيانات الكافية لتحديد هويته.
+
+ب. إذا كان المرخَّص له شخصاً اعتبارياً أو منشأة أو جهة،
+فيجب تحديد اسم الشخص الذي يقبل هذا الترخيص نيابةً عنه
+وصفته، مع تأكيد أو إثبات صلاحيته للقيام بذلك، متى كان
+ذلك مطلوباً بصورة معقولة.
+
+ج. رقم إصدار هذا الترخيص، ومعرّف الملف أو بصمته الرقمية
+التشفيرية، متى توفرت، بما يحدد النسخة التي جرت الموافقة عليها.
+
+د. تاريخ ووقت القبول الصريح، مع تحديد المنطقة الزمنية المعمول بها.
+
+هـ. الغرض والنطاق المصرح بهما بموجب الترخيص.
+
+و. المواد المرخّصة أو المستودع المشمول بإذن الوصول،
+وطريقة الوصول المصرح بها.
+
+ز. تاريخ ووقت إصدار إذن الوصول، وتاريخ ووقت دخوله حيز
+النفاذ أو تفعيله إذا كان مختلفاً.
+
+ح. تاريخ بدء الترخيص (Activation Date)، وفقاً لما هو
+محدد في البند 1.6.
+
+ط. تاريخ ووقت انتهاء الإذن، مع تحديد المنطقة الزمنية
+المعمول بها، أو المدة المصرح بها صراحةً والأساس المعتمد
+لحساب تاريخ انتهائها.
+
+ويلتزم المرخِّص بالاحتفاظ بسجل القبول وإذن الوصول المقابل
+في صيغة قابلة للاسترجاع والاستناد إليها لإثبات القبول والإذن
+المعنيين، مع مراعاة الأنظمة المعمول بها.
+
+ويؤدي سجل القبول وإذن الوصول وظيفتين متميزتين؛ إذ يوثق
+الأول موافقة المرخَّص له الصريحة على هذا الترخيص، بينما
+يوثق الثاني تصريح المرخِّص بالوصول إلى المواد المرخّصة.
+ويجوز تضمينهما في مستند واحد أو سجل إلكتروني واحد،
+شريطة توثيق كل من الوظيفتين بوضوح.
+
+5.5 لا يمنح القبول الصريح لهذا الترخيص، في حد ذاته،
+المرخَّص له حق الوصول إلى المواد المرخّصة أو الإذن باستخدامها.
+ولا يُمنح هذا الوصول والإذن إلا عند إصدار إذن الوصول
+المقابل وتفعيله من قبل المرخِّص.
+
+5.6 إذا لم يقبل المرخَّص له هذا الترخيص صراحةً، أو لم
+يصدر إذن الوصول المقابل ويُفعّل، فلا يُمنح بموجب هذا
+الترخيص أي إذن، ويجب على المرخَّص له عدم الوصول إلى
+المواد المرخّصة أو استخدامها.
+
+6. القيود على الاستخدام
+
+6.1 ما لم يمنح المرخِّص موافقة كتابية صريحة ومسبقة، يُحظر
+على المرخَّص له، في الحدود التي يسمح بها النظام:
+
+أ. نسخ المواد المرخّصة أو تنزيلها أو استنساخ المستودع أو إنشاء
+تفرعات أو نسخ مرآة أو استخراج المحتوى أو الاحتفاظ بنسخ منه.
+
+ب. تعديل المواد المرخّصة أو تكييفها أو ترجمتها أو تحويلها أو
+إنشاء أعمال مشتقة منها.
+
+ج. نشر المواد المرخّصة أو توزيعها أو إفشاؤها أو نقلها أو بيعها
+أو تأجيرها أو الترخيص بها من الباطن أو إتاحتها لأي طرف ثالث.
+
+د. تشغيل المواد المرخّصة أو نشرها تشغيلياً أو استضافتها
+أو دمجها أو استغلالها تجارياً في بيئة إنتاجية أو تجارية.
+
+هـ. استخدام المواد المرخّصة أو أي جزء جوهري منها لتطوير منتج
+أو خدمة منافسة أو تسويقها أو تقديمها.
+
+و. إزالة أو إخفاء أو تغيير إشعارات حقوق النشر أو نسب التأليف
+أو إشعارات الملكية الأخرى.
+
+ز. تجاوز ضوابط الوصول التقنية أو تدابير الحماية الأمنية.
+
+ح. إجراء هندسة عكسية أو فك ترجمة أو تفكيك للمواد المرخّصة،
+إلا في الحدود التي يسمح بها النظام الإلزامي صراحةً.
+
+ط. استخدام المواد المرخّصة لتدريب أنظمة تعلم الآلة أو الذكاء
+الاصطناعي أو ضبطها الدقيق أو تقييمها أو تطويرها، أو لإنشاء
+مجموعات بيانات تدريبية، إلا في الحدود التي يسمح بها النظام
+الإلزامي صراحةً.
+
+6.2 لا تُعد النسخ التقنية المؤقتة اللازمة حصراً لعرض المواد
+أو تشغيل منصة الوصول المصرح بها منحاً مستقلاً لحقوق النسخ
+أو الاحتفاظ بالمواد.
+
+6.3 لا يقيد أي حكم في هذا البند فعلاً يسمح به نص نظامي إلزامي
+صراحةً ولا يجوز استبعاده تعاقدياً.
+
+7. السرية والحماية
+
+7.1 يلتزم المرخَّص له بالمحافظة على سرية المواد المرخّصة
+غير المتاحة للعامة والمعلومات الفنية أو التجارية أو الأمنية
+غير المنشورة التي يحصل عليها من خلال الوصول المصرح به.
+
+7.2 لا تسري التزامات السرية على المعلومات التي يستطيع
+المرخَّص له إثبات أنها:
+
+أ. كانت متاحة للجمهور بصورة مشروعة دون إخلال بهذا الترخيص
+أو بأي التزام آخر بالسرية.
+
+ب. كانت معلومة لديه بصورة مشروعة قبل الإفصاح عنها.
+
+ج. حصل عليها بصورة مشروعة من طرف ثالث دون التزام بالسرية.
+
+د. طورها بصورة مستقلة دون استخدام المعلومات السرية
+أو الرجوع إليها.
+
+7.3 لا يجوز للمرخَّص له إفشاء المعلومات السرية دون موافقة
+كتابية مسبقة من المرخِّص، ما لم يكن الإفشاء مطلوباً بموجب
+الأنظمة المعمول بها. ومتى كان الإخطار المسبق جائزاً نظاماً
+وممكناً بصورة معقولة، يلتزم المرخَّص له بإخطار المرخِّص
+قبل الإفشاء، وقصر الإفشاء على المعلومات التي يقتضيها
+الالتزام النظامي.
+
+7.4 يلتزم المرخَّص له باتخاذ التدابير المعقولة لمنع الوصول
+غير المصرح به إلى المعلومات السرية أو إفشائها أو نسخها
+أو استخدامها.
+
+7.5 تستمر التزامات السرية لمدة خمس (5) سنوات بعد انتهاء
+هذا الترخيص أو إنهائه. أما المعلومات التي تستوفي شروط
+اعتبارها أسراراً تجارية بموجب الأنظمة المعمول بها، فتظل
+محمية طوال استمرار اكتسابها لهذه الصفة النظامية.
+
+8. مكونات الأطراف الثالثة والبرمجيات مفتوحة المصدر
+
+8.1 لا يحل هذا الترخيص محل أي ترخيص خاص بطرف ثالث أو
+برمجية مفتوحة المصدر، ولا يلغيه أو يقيد الحقوق الممنوحة
+بموجبه. ولا يُقصد بأي حكم في هذا الترخيص منح حقوق في
+تلك المكونات أو فرض قيود تتعارض مع شروط تراخيصها.
+
+8.2 تظل مكونات الأطراف الثالثة خاضعة لإشعارات حقوق النشر
+وشروط وأحكام التراخيص الخاصة بها.
+
+8.3 عند انطباق ترخيص خاص بطرف ثالث على أحد المكونات،
+تسري أحكام ذلك الترخيص على المكون في حدود شروطه المنطبقة،
+بما في ذلك الحقوق التي يمنحها والالتزامات والقيود التي يفرضها.
+
+8.4 لا ينقل هذا الترخيص إلى المرخِّص أي حقوق مملوكة لشخص
+أو جهة أخرى.
+
+8.5 يظل كل طرف مسؤولاً عن الالتزامات المفروضة عليه
+بموجب تراخيص الأطراف الثالثة المنطبقة عليه، ولا يُفسر
+أي حكم في هذا الترخيص على أنه ينقل التزاماً من طرف
+إلى طرف آخر.
+
+9. البيانات والسجلات العامة والمحتوى الخارجي
+
+9.1 لا يدّعي هذا الترخيص ملكية الحقائق أو بيانات المشتريات
+الحكومية الخام أو المعلومات الحكومية أو الوثائق الرسمية
+أو أي مواد أخرى لا يملك المرخِّص حقوقها نظاماً.
+
+9.2 تظل هذه البيانات والمواد خاضعة لشروط مصادرها وضوابط
+الوصول إليها وحقوقها وقيود استخدامها المطبقة عليها.
+
+9.3 تقتصر أي حماية قانونية للاختيار أو الترتيب أو التصنيف
+أو العرض أو التنفيذ البرمجي على ما يتوافر فيه من أصالة،
+وبالقدر الذي يقرره النظام. ولا تمتد تلك الحماية إلى ملكية
+البيانات أو السجلات الأساسية ذاتها.
+
+10. اسم المشروع والعلامات التجارية والهوية البصرية
+
+10.1 لا يمنح هذا الترخيص، ضمناً، أي حق في استخدام اسم
+RUSHD AI أو شعاره أو هويته البصرية أو علاماته التجارية
+أو أي عناصر تعريفية أخرى.
+
+10.2 يتطلب أي استخدام مصرح به لهذه العناصر موافقة كتابية
+مسبقة من المرخِّص، ما لم ينص النظام على خلاف ذلك.
+
+11. الحقوق والاستثناءات النظامية
+
+11.1 يقصد بهذا الترخيص أن يكون الترخيص المرافق والمنظّم
+للاستخدام المصرح به لبرامج الحاسب الآلي وتطبيقاته وقواعد
+البيانات الداخلة ضمن المواد المرخّصة، وفقاً للمادة (12)
+من نظام حقوق المؤلف والمادة (29) من لائحته التنفيذية.
+
+وترد حقوق المرخَّص له والتزاماته ونطاق الترخيص ومدته
+وغرضه والقيود الجوهرية على استخدامه في البنود ذات الصلة
+من هذه الوثيقة.
+
+ويلتزم المرخَّص له بشروط هذا الترخيص بعد قبوله قبولاً
+صحيحاً، ما لم يخالف أي شرط منها النظام العام أو الآداب
+أو حقاً نظامياً إلزامياً أو استعمالاً مباحاً بموجب النظام.
+
+11.2 لا يُفسر أي حكم في هذا الترخيص على أنه استبعاد أو تقييد
+أو تنازل عن أي حق أو استثناء أو حماية نظامية لا يجوز
+استبعادها أو تقييدها أو التنازل عنها.
+
+11.3 الاستثناءات النظامية المتعلقة ببرامج الحاسب الآلي
+
+لا يقصد بأي حكم في هذا الترخيص حظر أي فعل تجيزه صراحةً
+المادة الثالثة والثلاثون من نظام حقوق المؤلف.
+
+ومع مراعاة الشروط والضوابط النظامية، يجوز للمالك النظامي
+لنسخة مشروعة من برنامج الحاسب الآلي إنشاء نسخة جديدة،
+بالقدر اللازم حصراً لتحقيق أي من الأغراض الآتية:
+
+أ. إنشاء نسخة احتياطية واحدة.
+ب. صيانة النسخة المصرح بها، أو تقديم خدمة الصيانة
+لشخص يمتلك نسخة مشروعة، متى كانت الصيانة ضرورية
+لاستخدام البرنامج.
+ج. تصحيح الأخطاء التقنية أو دراسة وتحليل ومراقبة أداء البرنامج
+أو وظيفته لتحديد الأفكار والنظريات التي يقوم عليها.
+د. الحصول على المعلومات اللازمة للتشغيل البيني مع نظام أو
+برنامج حاسب آلي مختلف، على أن يكون ذلك من قِبل الشخص
+المرخَّص له، مع استيفاء الشروط النظامية.
+هـ. فحص أمن البيانات وتصحيح الثغرات الأمنية.
+
+ويجب أن تقتصر النسخة الجديدة على القدر اللازم لتحقيق الغرض،
+وأن تُتلف عند انتهاء ذلك الغرض أو انتهاء ملكية النسخة المشروعة،
+بحسب الأحوال، وفقاً لأحكام النظام.
+
+11.4 الاستثناء النظامي المتعلق بتطوير منتجات وخوارزميات الذكاء الاصطناعي
+
+تجيز الفقرة (4) من المادة (26) من نظام حقوق المؤلف نسخ
+المصنف الأصلي لأغراض تطوير منتجات وخوارزميات الذكاء
+الاصطناعي، شريطة تحقق ما يأتي:
+
+أ. أن يكون المصنف قد نُشر بصورة مشروعة.
+ب. أن يكون الحصول على ملكية النسخة الأصلية قد تم بصورة مشروعة.
+ج. أن يكون النسخ في الحدود التي تلبي غرض التطوير.
+
+وتخضع هذه الإباحة للضوابط الإضافية المنصوص عليها
+في المادة (30) من اللائحة التنفيذية، ومنها ما يأتي:
+
+أ. أن يقتصر النسخ والتحليل على القدر اللازم لتطوير منتجات
+أو خوارزميات الذكاء الاصطناعي، وألا يمتد إلى إعادة نشر
+المصنف أو توزيعه أو استغلاله التجاري المباشر.
+
+ب. ألا يستخدم المصنف في إطار تجاري بحت، ما لم يكن
+الاستخدام غير جوهري بالنسبة إلى المصنف أو لا يؤثر
+في استغلاله العادي.
+
+ج. التزام الجهة المطورة بالاحتفاظ بسجلات توضح نوع المصنف
+المستخدم ومصدره وغرض الاستخدام وتاريخه، وتقديمها إلى
+الجهة المختصة التي تنظر في نزاع يتعلق بذلك الاستخدام
+عند طلبها.
+
+د. ألا يلحق استخدام المصنف ضرراً غير مبرر بالمصالح
+المشروعة للمؤلف، وألا يؤثر في فرصته في استغلال مصنفه
+أو الحصول على عائد مادي منه.
+
+هـ. حظر تحوير المصنف أو إعادة نشره أو إتاحته للجمهور أو تضمينه
+بصورة غير ضرورية في المنتجات النهائية دون إذن صاحب
+الحق، ما لم يكن المصنف قد آل إلى الملك العام.
+
+و. إذا تضمن المصنف عناصر تخضع لحماية أو حقوق مستقلة،
+فيجب مراعاة الأحكام المنظمة لتلك العناصر بحسب الأحوال.
+11.5 الضمانات والاستثناءات النظامية العامة
+
+لا تسري أي استثناءات أو قيود نظامية إلا في حدود نطاقها
+وأغراضها وشروطها وضوابطها المقررة نظاماً.
+
+وبوجه خاص، يجب مراعاة الضمانات النظامية التي تشترط ألا
+يتعارض الاستخدام المسموح به مع الاستغلال العادي للمصنف،
+وألا يلحق ضرراً غير مبرر بالمصالح المشروعة لصاحب الحق.
+
+ولا ينشئ أي حكم في هذا الترخيص استثناءً نظامياً أوسع
+أو إذناً يتجاوز ما تسمح به الأنظمة المعمول بها.
+
+12. التعديلات وإدارة الإصدارات
+
+12.1 هذا الترخيص هو الإصدار 1.1.
+
+12.2 مع مراعاة الأحكام النظامية الآمرة، يكون الإصدار
+المنطبق على المرخَّص له فيما يتعلق بإذن وصول معين هو
+الإصدار المحدد في سجل القبول وفقاً للبند 5.4، والذي
+وافق عليه المرخَّص له صراحةً بشأن إذن الوصول المعني.
+ولا يسري أي إصدار لاحق إلا وفقاً للبند 12.3.
+
+12.3 لا يسري أي تعديل أو إصدار لاحق على مرخَّص له قائم
+إلا بعد إبلاغه بالتعديل وموافقته الصريحة على الشروط
+المعدلة، ما لم ينص النظام الإلزامي على خلاف ذلك.
+
+12.4 لا يصبح أي تعديل نافذاً لمجرد رفع نسخة معدلة إلى
+مستودع أو موقع إلكتروني.
+
+12.5 يجب توثيق أي إذن إضافي أو تعديل كتابةً أو بسجل
+إلكتروني قابل للتتبع.
+
+13. الإنهاء وآثاره
+
+13.1 ينتهي الإذن وفقاً للبند الرابع. ويجوز للمرخِّص تعليق
+الإذن أو سحبه قبل انتهاء مدته بموجب إشعار كتابي أو إلكتروني
+في أي من الحالات الآتية:
+
+أ. ارتكاب المرخَّص له إخلالاً جوهرياً بأحكام هذا الترخيص.
+
+ب. إذا كان تعليق الإذن أو سحبه ضرورياً بصورة معقولة
+لمعالجة خطر أمني أو استخدام غير مشروع أو متطلب نظامي.
+
+ج. وجود سبب آخر للتعليق أو السحب المبكر منصوص عليه
+صراحةً في إذن الوصول أو في اتفاق مكتوب مستقل.
+
+ويجب أن يحدد الإشعار تاريخ ووقت سريان التعليق أو السحب،
+والسبب، متى كان الإفصاح عنه جائزاً نظاماً.
+
+13.2 إذا كان من الممكن معالجة الإخلال الجوهري، فيجوز
+للمرخِّص توجيه إشعار كتابي أو إلكتروني إلى المرخَّص له،
+يحدد فيه الإخلال والمهلة المعقولة لمعالجته. وإذا لم تتم
+معالجة الإخلال خلال تلك المهلة، جاز للمرخِّص إنهاء الإذن.
+ولا يلزم منح مهلة للمعالجة إذا تعذرت معالجة الإخلال بصورة
+معقولة، أو إذا كان اتخاذ إجراء فوري ضرورياً بصورة معقولة
+لمعالجة خطر أمني جسيم أو استخدام غير مشروع أو إفشاء
+غير مصرح به.
+
+13.3 عند انتهاء الإذن أو إنهائه، يجب على المرخَّص له
+التوقف فوراً عن استخدام المواد المرخّصة، وحذف جميع
+النسخ الواقعة تحت سيطرته أو إعادتها خلال عشرة (10)
+أيام تقويمية، أو خلال أي مدة أخرى يحددها الإشعار.
+ويلتزم المرخَّص له، بناءً على طلب كتابي، بتأكيد إتمام
+الحذف أو الإعادة.
+
+ولا يشمل هذا الالتزام إتلاف المواد التي يتطلب النظام
+الإلزامي الاحتفاظ بها. ويجب أن تظل أي نسخ محتفظ بها
+بموجب التزام نظامي خاضعة لأحكام السرية المنطبقة،
+وألا تستخدم لأي غرض آخر.
+
+13.4 لا يؤثر الإنهاء في الحقوق أو المسؤوليات أو المطالبات
+التي نشأت قبل الإنهاء. وتظل الأحكام التي تقتضي طبيعتها
+استمرار سريانها بعد انتهاء الترخيص أو إنهائه نافذة بالقدر
+اللازم لتحقيق أثرها، بما في ذلك الأحكام المتعلقة بالملكية
+والسرية وحقوق الأطراف الثالثة والضمانات النظامية
+والمسؤوليات السابقة على الإنهاء.
+
+14. إخلاء المسؤولية وحدودها
+
+14.1 تُتاح المواد المرخّصة، إلى أقصى حد يسمح به النظام،
+على أساس "كما هي" و"حسب توافرها".
+
+14.2 لا يقدم المرخِّص أي ضمان بأن المواد المرخّصة خالية
+من الأخطاء أو تعمل دون انقطاع أو أنها ملائمة لغرض محدد
+أو مناسبة لبيئة تشغيل معينة.
+
+14.3 إلى أقصى حد يسمح به النظام، لا يكون المرخِّص مسؤولاً
+عن الأضرار غير المباشرة أو العرضية أو الخاصة أو التبعية
+الناشئة عن استخدام المواد المرخّصة.
+
+14.4 لا يستبعد هذا الترخيص أي مسؤولية لا يجوز نظاماً
+استبعادها أو الحد منها.
+
+15. القانون الواجب التطبيق واللغة والاختصاص القضائي
+
+15.1 يخضع هذا الترخيص لأنظمة ولوائح المملكة العربية السعودية.
+
+15.2 تُحال النزاعات المتعلقة بهذا الترخيص إلى المحاكم
+والجهات المختصة في المملكة العربية السعودية، مع مراعاة
+قواعد الاختصاص القضائي المطبقة.
+
+15.3 صدر هذا الترخيص باللغتين الإنجليزية والعربية،
+ويقصد بالنسختين التعبير عن الأحكام ذاتها.
+
+15.4 عند وجود اختلاف جوهري بين النسختين، تكون النسخة
+العربية هي المرجع في التفسير والتطبيق داخل المملكة
+العربية السعودية.
+
+16. القبول والموافقة
+
+من خلال قبول هذا الترخيص صراحةً وفقاً للبند 5 واستلام
+إذن الوصول المقابل، يقر المرخَّص له بأنه أُتيحت له فرصة
+قراءة النسخة المنطبقة من هذا الترخيص وفهم أحكامها،
+ويوافق على الالتزام بشروطها والتقيد بها، مع مراعاة
+الأحكام النظامية الآمرة.
+
+إذا لم يقبل المرخَّص له هذا الترخيص صراحةً، أو لم يصدر
+إذن الوصول المقابل ويُفعّل، فلا يُمنح بموجب هذا الترخيص
+أي إذن، ويجب على المرخَّص له عدم الوصول إلى المواد
+المرخّصة أو استخدامها.
+
+========================================================================
+END OF LICENCE
+نهاية الترخيص
+========================================================================
+
+Copyright (c) 2026 Abdulrahman M. Shukr.
+RUSHD AI – Government Procurement Intelligence Assistant.
+ALL RIGHTS RESERVED – جميع الحقوق محفوظة.
